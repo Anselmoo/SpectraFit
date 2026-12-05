@@ -4,7 +4,7 @@ build_check:
   stage: deploy
   tags:
     - shared
-  image: python:3.13@sha256:52ed248783130e635b76b2eb8430626b2cdb6c5a5ab037193ece2d019632be0f
+  image: python:3.13@sha256:def32d6e9780cf554d693678b68fa7f93c44e667c053cc1332d6407cce4ea902
   before_script:
     - python -m pip install --upgrade pip
     - pip install build
