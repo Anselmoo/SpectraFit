@@ -16,9 +16,10 @@
 
 > Data Analysis Tool for All Kinds of Spectra
 
-> **Warning**
-> SpectraFit v2.0 is currently in development. SpectraFit v1.x is in end-of-life
-> maintenance mode and will receive only critical hotfixes.
+> **Note**
+> SpectraFit 2 is a complete rewrite. A first alpha is planned for early 2027.
+> Version 1 stays supported until six months after the release of 2.1.0. To stay
+> on version 1, pin it: `pip install "spectrafit<2"`.
 
 `SpectraFit` is a Python tool for quick data fitting based on the regular
 expression of distribution and linear functions via the command line (CMD) or

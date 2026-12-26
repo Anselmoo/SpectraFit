@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file.
 
+> **Note**
+> SpectraFit 2 is a complete rewrite. A first alpha is planned for early 2027.
+> Version 1 stays supported until six months after the release of 2.1.0. To stay
+> on version 1, pin it: `pip install "spectrafit<2"`.
+
 ## v1.4.0 🌈 - 2025-06-08
 
 ### :compass: What's Changed
