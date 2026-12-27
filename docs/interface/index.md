@@ -13,10 +13,11 @@ tags:
 
 Welcome to the interface documentation for **SpectraFit**, a comprehensive Python package for spectral analysis and curve fitting.
 
-!!! warning "SpectraFit v1.x lifecycle notice"
+!!! note "SpectraFit 2"
 
-    SpectraFit v2.0 is currently in development. SpectraFit v1.x is in
-    end-of-life maintenance mode and will receive only critical hotfixes.
+    SpectraFit 2 is a complete rewrite. A first alpha is planned for early 2027.
+    Version 1 stays supported until six months after the release of 2.1.0. To
+    stay on version 1, pin it: `pip install "spectrafit<2"`.
 
 ## Overview
 

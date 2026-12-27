@@ -14,10 +14,11 @@ tags:
 
 SpectraFit is available as a Python package and can be installed using various package managers. The recommended Python version is 3.8 or higher.
 
-!!! warning "SpectraFit v1.x lifecycle notice"
+!!! note "SpectraFit 2"
 
-    SpectraFit v2.0 is currently in development. SpectraFit v1.x is in
-    end-of-life maintenance mode and will receive only critical hotfixes.
+    SpectraFit 2 is a complete rewrite. A first alpha is planned for early 2027.
+    Version 1 stays supported until six months after the release of 2.1.0. To
+    stay on version 1, pin it: `pip install "spectrafit<2"`.
 
 ## Quick Install Using UV
 
