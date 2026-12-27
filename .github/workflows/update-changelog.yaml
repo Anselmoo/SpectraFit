@@ -5,10 +5,18 @@ on:
     types:
       - published
   workflow_dispatch:
+    inputs:
+      tag:
+        description: "Existing release tag to process, for example v1.5.2"
+        required: true
+        type: string
+
+env:
+  TAG: ${{ inputs.tag || github.event.release.tag_name }}
 
 jobs:
   Changelog-Update:
-    if: ${{ contains(github.event.release.prerelease, false) }}
+    if: ${{ !github.event.release.prerelease }}
     name: 📋 Update Changelog
     runs-on: ubuntu-latest
     permissions:
@@ -21,21 +29,33 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           fetch-depth: 0
+      - name: 🔎 Read the release
+        id: release
+        run: |
+          delimiter="notes_$(openssl rand -hex 16)"
+          {
+            echo "name=$(gh release view "$TAG" --json name --jq .name)"
+            echo "body<<$delimiter"
+            gh release view "$TAG" --json body --jq .body
+            echo "$delimiter"
+          } >> "$GITHUB_OUTPUT"
+        env:
+          GH_TOKEN: ${{ github.token }}
       - name: 📝 Update Changelog
-        uses: stefanzweifel/changelog-updater-action@a938690fad7edf25368f37e43a1ed1b34303eb36 # v1
+        uses: stefanzweifel/changelog-updater-action@c3660f6019ba507bbd3328a01f623b2b3f7f46ba # v1.13.4
         with:
-          release-notes: ${{ github.event.release.body }}
-          latest-version: ${{ github.event.release.name }}
+          release-notes: ${{ steps.release.outputs.body }}
+          latest-version: ${{ steps.release.outputs.name }}
       - name: 💾 Commit updated CHANGELOG
         uses: stefanzweifel/git-auto-commit-action@d0b01107b5db882071f96de5dd4b54961ea93f4c # v7
         with:
-          branch: release/${{ github.event.release.tag_name }}
-          commit_message: "docs: :card_index_dividers: Update CHANGELOG for release/${{ github.event.release.tag_name }}"
+          branch: release/${{ env.TAG }}
+          commit_message: "docs: :card_index_dividers: Update CHANGELOG for release/${{ env.TAG }}"
           file_pattern: CHANGELOG.md
           create_branch: true
 
   Changelog-Pull-Request:
-    if: ${{ contains(github.event.release.prerelease, false) }}
+    if: ${{ !github.event.release.prerelease }}
     name: 🔄 Create Pull Request for Changelog Update
     needs: Changelog-Update
     runs-on: ubuntu-latest
@@ -49,25 +69,25 @@ jobs:
       - name: 📥 Checkout code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
-          ref: release/${{ github.event.release.tag_name }}
+          ref: release/${{ env.TAG }}
           fetch-depth: 0
       - name: 🔀 Create PR via gh
         run: >-
-          gh pr create --title "docs: :card_index_dividers: Changlog update for ${{ github.event.release.tag_name }}"
-          --body "This is an auto-generated pull request to merge release/${{ github.event.release.tag_name }} with [Changelog](CHANGELOG.md) updates to main."
+          gh pr create --title "docs: :card_index_dividers: Changlog update for $TAG"
+          --body "This is an auto-generated pull request to merge release/$TAG with [Changelog](CHANGELOG.md) updates to main."
           --base main
-          --head release/${{ github.event.release.tag_name }}
+          --head "release/$TAG"
         env:
           GITHUB_TOKEN: ${{ secrets.auto_changelog }}
       - name: 🔁 Set Auto PR
         run: |
-          gh pr merge release/${{ github.event.release.tag_name }} --auto --rebase
+          gh pr merge "release/$TAG" --auto --rebase
         env:
           GITHUB_TOKEN: ${{ secrets.auto_changelog }}
 
   Release-Documentation:
-    if: ${{ contains(github.event.release.prerelease, false) }}
-    name: 📚 Build Documentation from the new ✨ release branch 'release/${{ github.event.release.tag_name }}'
+    if: ${{ !github.event.release.prerelease }}
+    name: 📚 Build Documentation from the new ✨ release branch 'release/${{ inputs.tag || github.event.release.tag_name }}'
     needs: Changelog-Update
     runs-on: ubuntu-latest
     steps:
@@ -75,7 +95,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           fetch-depth: 0
-          ref: release/${{ github.event.release.tag_name }}
+          ref: release/${{ env.TAG }}
       - name: 🐍 Setup Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
         with:
@@ -97,10 +117,10 @@ jobs:
         run: git fetch --tags --prune
       - name: 📝 Determine previous release
         id: previous_release
-        run: echo "::set-output name=previous_tag::$(git describe --tags $(git rev-list --tags --skip=1 --max-count=1) --abbrev=0)"
+        run: echo "previous_tag=$(git describe --tags --abbrev=0 "$(git rev-list --tags --skip=1 --max-count=1)")" >> "$GITHUB_OUTPUT"
       - name: 📝 Determine current release
         id: current_release
-        run: echo "::set-output name=current_tag::$(git describe --tags --abbrev=0)"
+        run: echo "current_tag=$(git describe --tags --abbrev=0)" >> "$GITHUB_OUTPUT"
       - name: 🔍 Check if minor release
         id: is_minor_release
         run: |
@@ -113,5 +133,5 @@ jobs:
           fi
       - name: 📚 Deploy documentation develops
         run: |
-          uv run mike deploy --push --update-aliases ${{ github.event.release.tag_name }} latest --message "Release ${{ github.event.release.tag_name }}"
+          uv run mike deploy --push --update-aliases "$TAG" latest --message "Release $TAG"
           uv run mike set-default --push latest
