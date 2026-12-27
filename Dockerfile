@@ -2,8 +2,11 @@
 # Distributed under the terms of the Modified BSD License.
 # Reference File: https://github.com/jupyter/docker-stacks/blob/main/scipy-notebook/Dockerfile
 # This Dockerfile is modified from the original version to include the SpectraFit package.
+# The images on Docker Hub are no longer updated; the project publishes to quay.io.
+# Python 3.13 is the newest version that SpectraFit 1 supports.
+ARG REGISTRY=quay.io
 ARG OWNER=jupyter
-ARG BASE_CONTAINER=$OWNER/minimal-notebook
+ARG BASE_CONTAINER=$REGISTRY/$OWNER/minimal-notebook:python-3.13
 FROM $BASE_CONTAINER
 
 LABEL maintainer="Anselm Hahn <anselm.hahn@gmail.com>"
@@ -58,13 +61,21 @@ RUN mamba install --yes \
     'scikit-learn' \
     'scipy' \
     'seaborn' \
-    'spectrafit-all' \
     'sqlalchemy' \
     'statsmodels' \
     'sympy' \
     'widgetsnbextension'\
     'xlrd' && \
     mamba clean --all -f -y && \
+    fix-permissions "${CONDA_DIR}" && \
+    fix-permissions "/home/${NB_USER}"
+
+# Install SpectraFit from this repository, so that the image always contains the
+# version it is tagged with.
+COPY --chown=${NB_UID}:${NB_GID} pyproject.toml README.md LICENSE /tmp/spectrafit/
+COPY --chown=${NB_UID}:${NB_GID} spectrafit /tmp/spectrafit/spectrafit
+RUN pip install --no-cache-dir '/tmp/spectrafit[all]' && \
+    rm -rf /tmp/spectrafit && \
     fix-permissions "${CONDA_DIR}" && \
     fix-permissions "/home/${NB_USER}"
 
