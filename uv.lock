@@ -7018,7 +7018,7 @@ wheels = [
 
 [[package]]
 name = "spectrafit"
-version = "1.5.1"
+version = "1.5.2"
 source = { editable = "." }
 default-groups = ["dev", "docs"]
 dependencies = [
