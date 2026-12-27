@@ -7,6 +7,285 @@ All notable changes to this project will be documented in this file.
 > Version 1 stays supported until six months after the release of 2.1.0. To stay
 > on version 1, pin it: `pip install "spectrafit<2"`.
 
+## v1.5.2 🌈 - 2026-12-27
+
+### :compass: What's Changed
+
+SpectraFit 1.5.2 removes the end-of-life warning that appeared on every import. The fitting code does not change.
+
+#### :bug: Bug Fixes
+
+* fix: remove the end-of-life warning at import (#2155) @Anselmoo
+
+#### :card_index_dividers: Documentation
+
+* docs: add a notice about SpectraFit 2 (#2151) @Anselmoo
+
+#### :toolbox: Maintenance
+
+* release: bump to version 1.5.2 (#2158) @Anselmoo
+* test: read the example data from the repository (#2157) @Anselmoo
+* ci: fix the release drafter configuration (#2156) @Anselmoo
+* ci: fix the minimal build and pylint jobs (#2154) @Anselmoo
+
+#### :link: Dependency Updates
+
+* chore: 🔨 Update dependency black to v26 [SECURITY] (#2126) [@renovate[bot]](https://github.com/apps/renovate)
+* chore: 🔨 Update GitHub Actions (major) (#2116) [@renovate[bot]](https://github.com/apps/renovate)
+* chore: 🔨 Update GitHub Actions (#2114) [@renovate[bot]](https://github.com/apps/renovate)
+
+### :package: Full Changelog
+
+**Full Changelog**: https://github.com/Anselmoo/SpectraFit/compare/v1.5.1...v1.5.2
+
+## v1.5.1 🌈 - 2026-03-29
+
+### :compass: What's Changed
+
+#### :computer: Codesspaces
+
+* fix: correct spelling of `SpectraFit` (#2102) @Anselmoo
+
+#### :toolbox: Maintenance
+
+* fix: correct spelling of `SpectraFit` (#2102) @Anselmoo
+
+#### :snake: Python
+
+* fix: correct spelling of `SpectraFit` (#2102) @Anselmoo
+
+#### :card_index_dividers: Documentation
+
+* fix: correct spelling of `SpectraFit` (#2102) @Anselmoo
+
+#### :link: Dependency Updates
+
+* fix: correct spelling of `SpectraFit` (#2102) @Anselmoo
+
+#### :lock: Security
+
+* fix: correct spelling of `SpectraFit` (#2102) @Anselmoo
+
+#### :memo: Changelog
+
+* fix: correct spelling of `SpectraFit` (#2102) @Anselmoo
+
+#### :receipt: Forms
+
+* fix: correct spelling of `SpectraFit` (#2102) @Anselmoo
+
+### :package: Full Changelog
+
+**Full Changelog**: https://github.com/Anselmoo/SpectraFit/compare/v1.5.0...v1.5.1
+
+### :gear: Who Contributes
+
+@Anselmoo
+
+## v1.5.0 🌈 - 2026-03-20
+
+### :compass: What's Changed
+
+#### :toolbox: Maintenance
+
+* release: bump to version 1.5.0 (#2100) @Anselmoo
+* Mark converter tests obsolete and deactivate flaky CI-blocking tests (including test_input on macOS/Windows) (#2091) @[copilot-swe-agent[bot]](https://github.com/apps/copilot-swe-agent)
+* refactor: ♻️ Remove PPTX plugin and models completely (#2064) @[copilot-swe-agent[bot]](https://github.com/apps/copilot-swe-agent)
+
+#### :snake: Python
+
+* release: bump to version 1.5.0 (#2100) @Anselmoo
+* Remove devcontainer CI pipelines and add SpectraFit lifecycle warnings (#2093) @[copilot-swe-agent[bot]](https://github.com/apps/copilot-swe-agent)
+* Mark converter tests obsolete and deactivate flaky CI-blocking tests (including test_input on macOS/Windows) (#2091) @[copilot-swe-agent[bot]](https://github.com/apps/copilot-swe-agent)
+* refactor: ♻️ Remove PPTX plugin and models completely (#2064) @[copilot-swe-agent[bot]](https://github.com/apps/copilot-swe-agent)
+
+#### :octocat: Github Actions
+
+* Remove devcontainer CI pipelines and add SpectraFit lifecycle warnings (#2093) @[copilot-swe-agent[bot]](https://github.com/apps/copilot-swe-agent)
+* chore: 🔨 Update GitHub Actions (#2070) @[renovate[bot]](https://github.com/apps/renovate)
+* chore: 🔨 Update actions/cache action to v5 (#2069) @[renovate[bot]](https://github.com/apps/renovate)
+* chore: 🔨 Update GitHub Actions (major) (#2033) @[renovate[bot]](https://github.com/apps/renovate)
+
+#### :card_index_dividers: Documentation
+
+* Remove devcontainer CI pipelines and add SpectraFit lifecycle warnings (#2093) @[copilot-swe-agent[bot]](https://github.com/apps/copilot-swe-agent)
+* refactor: ♻️ Remove PPTX plugin and models completely (#2064) @[copilot-swe-agent[bot]](https://github.com/apps/copilot-swe-agent)
+
+#### :link: Dependency Updates
+
+* release: bump to version 1.5.0 (#2100) @Anselmoo
+* chore: 🔨 Update GitHub Actions (#2070) @[renovate[bot]](https://github.com/apps/renovate)
+* chore: 🔨 Update actions/cache action to v5 (#2069) @[renovate[bot]](https://github.com/apps/renovate)
+* chore: 🔨 Update alpine:latest Docker digest to 865b95f (#2041) @[renovate[bot]](https://github.com/apps/renovate)
+* chore: 🔨 Pin dependencies (#2029) @[renovate[bot]](https://github.com/apps/renovate)
+* chore: 🔨 Update GitHub Actions (major) (#2033) @[renovate[bot]](https://github.com/apps/renovate)
+
+#### :microscope: Testing & Coverage
+
+* Remove devcontainer CI pipelines and add SpectraFit lifecycle warnings (#2093) @[copilot-swe-agent[bot]](https://github.com/apps/copilot-swe-agent)
+* Mark converter tests obsolete and deactivate flaky CI-blocking tests (including test_input on macOS/Windows) (#2091) @[copilot-swe-agent[bot]](https://github.com/apps/copilot-swe-agent)
+* refactor: ♻️ Remove PPTX plugin and models completely (#2064) @[copilot-swe-agent[bot]](https://github.com/apps/copilot-swe-agent)
+
+### :package: Full Changelog
+
+**Full Changelog**: https://github.com/Anselmoo/spectrafit/compare/v1.4.2...v1.5.0
+
+### :gear: Who Contributes
+
+@Anselmoo, @Copilot, @renovate[bot], [copilot-swe-agent[bot]](https://github.com/apps/copilot-swe-agent) and [renovate[bot]](https://github.com/apps/renovate)
+
+## v1.4.2 🌈 - 2025-11-25
+
+### :compass: What's Changed
+
+#### :computer: Codesspaces
+
+* feat: ✨ modernize .devcontainer configuration for Python 3.12 and current tooling (#2021) @[copilot-swe-agent[bot]](https://github.com/apps/copilot-swe-agent)
+
+#### :toolbox: Maintenance
+
+* release: `v1.4.2` (#2022) @Anselmoo
+* feat: ✨ modernize .devcontainer configuration for Python 3.12 and current tooling (#2021) @[copilot-swe-agent[bot]](https://github.com/apps/copilot-swe-agent)
+
+#### :snake: Python
+
+* refactor: ♻️ Replace floating-point equality checks with isclose() (#2028) @[copilot-swe-agent[bot]](https://github.com/apps/copilot-swe-agent)
+* release: `v1.4.2` (#2022) @Anselmoo
+
+#### :octocat: Github Actions
+
+* chore(deps): update pypa/gh-action-pypi-publish digest to 3317ede (#2011) @[renovate[bot]](https://github.com/apps/renovate)
+* chore(deps): update actions/checkout action to v6 (#2019) @[renovate[bot]](https://github.com/apps/renovate)
+* feat: ✨ modernize .devcontainer configuration for Python 3.12 and current tooling (#2021) @[copilot-swe-agent[bot]](https://github.com/apps/copilot-swe-agent)
+* chore(deps): update actions/checkout action to v5.0.1 (#2015) @[renovate[bot]](https://github.com/apps/renovate)
+* chore(deps): update actions/checkout digest to 93cb6ef (#2016) @[renovate[bot]](https://github.com/apps/renovate)
+* fix: 🐛 correct parameter names in greetings workflow (#2017) @[copilot-swe-agent[bot]](https://github.com/apps/copilot-swe-agent)
+* chore(deps): update docker/metadata-action action to v5.9.0 (#2007) @[renovate[bot]](https://github.com/apps/renovate)
+
+#### :link: Dependency Updates
+
+* release: `v1.4.2` (#2022) @Anselmoo
+
+#### :microscope: Testing & Coverage
+
+* refactor: ♻️ Replace floating-point equality checks with isclose() (#2028) @[copilot-swe-agent[bot]](https://github.com/apps/copilot-swe-agent)
+* release: `v1.4.2` (#2022) @Anselmoo
+
+#### :whale: Docker
+
+* feat: ✨ modernize .devcontainer configuration for Python 3.12 and current tooling (#2021) @[copilot-swe-agent[bot]](https://github.com/apps/copilot-swe-agent)
+
+### :package: Full Changelog
+
+**Full Changelog**: https://github.com/Anselmoo/spectrafit/compare/v1.4.1...v1.4.2
+
+### :gear: Who Contributes
+
+@Anselmoo, @Copilot, @renovate[bot], [copilot-swe-agent[bot]](https://github.com/apps/copilot-swe-agent) and [renovate[bot]](https://github.com/apps/renovate)
+
+## v1.4.1 🌈 - 2025-11-01
+
+### :compass: What's Changed
+
+#### :computer: Codesspaces
+
+* fix: 🐛 resolve devcontainer build failures due to moby package incompatibility (#1965) @[copilot-swe-agent[bot]](https://github.com/apps/copilot-swe-agent)
+
+#### :toolbox: Maintenance
+
+* chore: 🔖 Bump version to 1.4.1 (#2003) @[copilot-swe-agent[bot]](https://github.com/apps/copilot-swe-agent)
+* test: ✅ escape regex metacharacters in pytest.raises(match) and remove unused mypy ignore (#1998) @[copilot-swe-agent[bot]](https://github.com/apps/copilot-swe-agent)
+* Delete .github/dependabot.yml (#1982) @Anselmoo
+* [pre-commit.ci] pre-commit autoupdate (#1948) @[pre-commit-ci[bot]](https://github.com/apps/pre-commit-ci)
+* [pre-commit.ci] pre-commit autoupdate (#1934) @[pre-commit-ci[bot]](https://github.com/apps/pre-commit-ci)
+* fix: 🚑 Exclude `PLC0415` for tests (#1930) @Anselmoo
+* [pre-commit.ci] pre-commit autoupdate (#1929) @[pre-commit-ci[bot]](https://github.com/apps/pre-commit-ci)
+* fix(deps): update dependency kaleido to v1 (#1924) @[renovate[bot]](https://github.com/apps/renovate)
+* [pre-commit.ci] pre-commit autoupdate (#1920) @[pre-commit-ci[bot]](https://github.com/apps/pre-commit-ci)
+
+#### :snake: Python
+
+* chore: 🔖 Bump version to 1.4.1 (#2003) @[copilot-swe-agent[bot]](https://github.com/apps/copilot-swe-agent)
+* test: ✅ escape regex metacharacters in pytest.raises(match) and remove unused mypy ignore (#1998) @[copilot-swe-agent[bot]](https://github.com/apps/copilot-swe-agent)
+
+#### :octocat: Github Actions
+
+* chore(deps): update actions/dependency-review-action digest to 4552948 (#1991) @[renovate[bot]](https://github.com/apps/renovate)
+* chore(deps): update github/codeql-action digest to d198d2f (#1990) @[renovate[bot]](https://github.com/apps/renovate)
+* chore(deps): update stefanzweifel/git-auto-commit-action action to v7 (#1993) @[renovate[bot]](https://github.com/apps/renovate)
+* chore(deps): update sigstore/cosign-installer action to v4 (#1996) @[renovate[bot]](https://github.com/apps/renovate)
+* chore(deps): update astral-sh/setup-uv digest to d0cc045 (#1986) @[renovate[bot]](https://github.com/apps/renovate)
+* chore(deps): update actions/dependency-review-action digest to 56339e5 (#1985) @[renovate[bot]](https://github.com/apps/renovate)
+* chore(deps): update github/codeql-action digest to a8d1ac4 (#1989) @[renovate[bot]](https://github.com/apps/renovate)
+* chore(deps): update codecov/codecov-action digest to 5a10915 (#1987) @[renovate[bot]](https://github.com/apps/renovate)
+* chore(deps): update conda-incubator/setup-miniconda digest to 505e639 (#1988) @[renovate[bot]](https://github.com/apps/renovate)
+* chore: 🔧 convert GitHub Actions from version pinning to SHA pinning (#1984) @[copilot-swe-agent[bot]](https://github.com/apps/copilot-swe-agent)
+* chore(deps): update actions/first-interaction action to v3.1.0 (#1976) @[renovate[bot]](https://github.com/apps/renovate)
+* build(deps): bump sigstore/cosign-installer from 3.9.2 to 3.10.0 (#1971) @[dependabot[bot]](https://github.com/apps/dependabot)
+* chore(deps): update pypa/gh-action-pypi-publish digest to ab69e43 (#1968) @[renovate[bot]](https://github.com/apps/renovate)
+* ci: downgrade devcontainers/ci action version (#1966) @Anselmoo
+* fix: 🐛 resolve devcontainer build failures due to moby package incompatibility (#1965) @[copilot-swe-agent[bot]](https://github.com/apps/copilot-swe-agent)
+* chore(deps): update pypa/gh-action-pypi-publish digest to ed0c539 (#1955) @[renovate[bot]](https://github.com/apps/renovate)
+* build(deps): bump pypa/gh-action-pypi-publish from d417ba7e7683fa9104c42abe611c1f2c93c0727d to ed0c53931b1dc9bd32cbe73a98c7f6766f8a527e (#1962) @[dependabot[bot]](https://github.com/apps/dependabot)
+* build(deps): bump actions/setup-python from 5 to 6 (#1963) @[dependabot[bot]](https://github.com/apps/dependabot)
+* build(deps): bump codecov/codecov-action from 5.5.0 to 5.5.1 (#1960) @[dependabot[bot]](https://github.com/apps/dependabot)
+* chore(deps): update codecov/codecov-action action to v5.5.0 (#1952) @[renovate[bot]](https://github.com/apps/renovate)
+* chore(deps): update actions/checkout action to v5 (#1949) @[renovate[bot]](https://github.com/apps/renovate)
+* chore(deps): update actions/first-interaction action to v3 (#1950) @[renovate[bot]](https://github.com/apps/renovate)
+* build(deps): bump pypa/gh-action-pypi-publish from e9ccbe5a211ba3e8363f472cae362b56b104e796 to d417ba7e7683fa9104c42abe611c1f2c93c0727d (#1944) @[dependabot[bot]](https://github.com/apps/dependabot)
+* chore(deps): update docker/login-action action to v3.5.0 (#1945) @[renovate[bot]](https://github.com/apps/renovate)
+* chore(deps): update docker/metadata-action action to v5.8.0 (#1943) @[renovate[bot]](https://github.com/apps/renovate)
+* build(deps): bump actions/first-interaction from 1.3.0 to 2.0.0 (#1940) @[dependabot[bot]](https://github.com/apps/dependabot)
+* chore(deps): update sigstore/cosign-installer action to v3.9.2 (#1938) @[renovate[bot]](https://github.com/apps/renovate)
+* chore(deps): update sigstore/cosign-installer action to v3.9.1 (#1923) @[renovate[bot]](https://github.com/apps/renovate)
+* build(deps): bump sigstore/cosign-installer from 3.8.2 to 3.9.0 (#1927) @[dependabot[bot]](https://github.com/apps/dependabot)
+* build(deps): bump docker/setup-buildx-action from 3.10.0 to 3.11.1 (#1928) @[dependabot[bot]](https://github.com/apps/dependabot)
+* chore(deps): update stefanzweifel/git-auto-commit-action action to v6 (#1921) @[renovate[bot]](https://github.com/apps/renovate)
+
+#### :link: Dependency Updates
+
+* chore: 🔖 Bump version to 1.4.1 (#2003) @[copilot-swe-agent[bot]](https://github.com/apps/copilot-swe-agent)
+* chore(deps): :arrows_counterclockwise: update dependencies 202510260014 (#1999) @Anselmoo
+* chore(deps): :arrows_counterclockwise: update dependencies 202510120013 (#1992) @Anselmoo
+* chore(deps): :arrows_counterclockwise: update dependencies 202509210013 (#1974) @Anselmoo
+* build(deps): bump sigstore/cosign-installer from 3.9.2 to 3.10.0 (#1971) @[dependabot[bot]](https://github.com/apps/dependabot)
+* chore(deps): :arrows_counterclockwise: update dependencies 202509140013 (#1970) @Anselmoo
+* build(deps): bump pypa/gh-action-pypi-publish from d417ba7e7683fa9104c42abe611c1f2c93c0727d to ed0c53931b1dc9bd32cbe73a98c7f6766f8a527e (#1962) @[dependabot[bot]](https://github.com/apps/dependabot)
+* build(deps): bump actions/setup-python from 5 to 6 (#1963) @[dependabot[bot]](https://github.com/apps/dependabot)
+* build(deps): bump codecov/codecov-action from 5.5.0 to 5.5.1 (#1960) @[dependabot[bot]](https://github.com/apps/dependabot)
+* chore(deps): :arrows_counterclockwise: update dependencies 202509070013 (#1959) @Anselmoo
+* chore(deps): :arrows_counterclockwise: update dependencies 202508310014 (#1954) @Anselmoo
+* chore(deps): :arrows_counterclockwise: update dependencies 202508170014 (#1951) @Anselmoo
+* chore(deps): :arrows_counterclockwise: update dependencies 202508100015 (#1946) @Anselmoo
+* build(deps): bump pypa/gh-action-pypi-publish from e9ccbe5a211ba3e8363f472cae362b56b104e796 to d417ba7e7683fa9104c42abe611c1f2c93c0727d (#1944) @[dependabot[bot]](https://github.com/apps/dependabot)
+* chore(deps): :arrows_counterclockwise: update dependencies 202507270015 (#1941) @Anselmoo
+* build(deps): bump actions/first-interaction from 1.3.0 to 2.0.0 (#1940) @[dependabot[bot]](https://github.com/apps/dependabot)
+* chore(deps): :arrows_counterclockwise: update dependencies 202507200015 (#1939) @Anselmoo
+* chore(deps): :arrows_counterclockwise: update dependencies 202507130015 (#1936) @Anselmoo
+* chore(deps): :arrows_counterclockwise: update dependencies 202507060014 (#1935) @Anselmoo
+* chore(deps): :arrows_counterclockwise: update dependencies 202506290015 (#1931) @Anselmoo
+* build(deps): bump sigstore/cosign-installer from 3.8.2 to 3.9.0 (#1927) @[dependabot[bot]](https://github.com/apps/dependabot)
+* build(deps): bump docker/setup-buildx-action from 3.10.0 to 3.11.1 (#1928) @[dependabot[bot]](https://github.com/apps/dependabot)
+* fix(deps): update dependency kaleido to v1 (#1924) @[renovate[bot]](https://github.com/apps/renovate)
+* chore(deps): :arrows_counterclockwise: update dependencies 202506220014 (#1925) @Anselmoo
+
+#### :microscope: Testing & Coverage
+
+* chore: 🔖 Bump version to 1.4.1 (#2003) @[copilot-swe-agent[bot]](https://github.com/apps/copilot-swe-agent)
+* test: ✅ escape regex metacharacters in pytest.raises(match) and remove unused mypy ignore (#1998) @[copilot-swe-agent[bot]](https://github.com/apps/copilot-swe-agent)
+
+#### :memo: Changelog
+
+* docs: :card_index_dividers: Changlog update for v1.4.0 (#1919) @Anselmoo
+
+### :package: Full Changelog
+
+**Full Changelog**: https://github.com/Anselmoo/spectrafit/compare/v1.4.0...v1.4.1
+
+### :gear: Who Contributes
+
+@Anselmoo, @Copilot, @github-actions[bot], @renovate[bot], [copilot-swe-agent[bot]](https://github.com/apps/copilot-swe-agent) and [renovate[bot]](https://github.com/apps/renovate)
+
 ## v1.4.0 🌈 - 2025-06-08
 
 ### :compass: What's Changed
