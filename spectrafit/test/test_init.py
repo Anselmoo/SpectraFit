@@ -38,19 +38,6 @@ def test_version() -> None:
     assert __version__ == pkg_version("spectrafit")
 
 
-def test_package_lifecycle_warning() -> None:
-    """Test that a lifecycle warning is issued when SpectraFit is imported."""
-    with warnings.catch_warnings(record=True) as captured:
-        warnings.simplefilter("always")
-        module = reload_spectrafit()
-
-    assert any(
-        issubclass(warning.category, FutureWarning)
-        and module.PACKAGE_LIFECYCLE_NOTICE in str(warning.message)
-        for warning in captured
-    )
-
-
 def test_python_end_of_life_warning(monkeypatch: pytest.MonkeyPatch) -> None:
     """Test that a warning is issued for Python 3.9."""
     module = importlib.import_module("spectrafit")
@@ -63,13 +50,8 @@ def test_python_end_of_life_warning(monkeypatch: pytest.MonkeyPatch) -> None:
     with warnings.catch_warnings(record=True) as captured:
         warnings.simplefilter("always")
         # Reload the module to trigger the warning
-        module = reload_spectrafit()
+        reload_spectrafit()
 
-    assert any(
-        issubclass(warning.category, FutureWarning)
-        and module.PACKAGE_LIFECYCLE_NOTICE in str(warning.message)
-        for warning in captured
-    )
     assert any(
         issubclass(warning.category, DeprecationWarning)
         and f"Support for Python {version_str} is approaching its end-of-life."
@@ -79,22 +61,18 @@ def test_python_end_of_life_warning(monkeypatch: pytest.MonkeyPatch) -> None:
 
 
 def test_no_warning_for_other_versions(monkeypatch: pytest.MonkeyPatch) -> None:
-    """Test that only the lifecycle warning is issued for Python versions other than 3.9."""
-    module = importlib.import_module("spectrafit")
+    """Test that the import is silent for Python versions other than 3.9."""
+    importlib.import_module("spectrafit")
 
     # Set the Python version to 3.10
     monkeypatch.setattr(sys, "version_info", (3, 10, 0))
 
     with warnings.catch_warnings(record=True) as captured:
         warnings.simplefilter("always")
-        # Reload the module to ensure only the lifecycle warning is triggered
-        module = reload_spectrafit()
+        # Reload the module to ensure that no warning is triggered
+        reload_spectrafit()
 
-    assert any(
-        issubclass(warning.category, FutureWarning)
-        and module.PACKAGE_LIFECYCLE_NOTICE in str(warning.message)
-        for warning in captured
-    )
     assert not any(
-        issubclass(warning.category, DeprecationWarning) for warning in captured
+        issubclass(warning.category, (DeprecationWarning, FutureWarning))
+        for warning in captured
     )

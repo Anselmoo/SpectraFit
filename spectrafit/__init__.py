@@ -4,6 +4,12 @@
 
     SpectraFit uses [Semantic Versioning](https://semver.org/).
 
+!!! note "SpectraFit 2"
+
+    SpectraFit 2 is a complete rewrite. A first alpha is planned for early 2027.
+    Version 1 stays supported until six months after the release of 2.1.0. To
+    stay on version 1, pin it: `pip install "spectrafit<2"`.
+
 !!! warning "About Python Versions"
 
     Currently, SpectraFit only supports Python 3.9 and above. Soon, Python 3.9
@@ -20,17 +26,6 @@ from typing import Literal
 
 
 PYTHON_END_OF_LIFE: tuple[Literal[3], Literal[9]] = (3, 9)
-PACKAGE_LIFECYCLE_NOTICE = (
-    "SpectraFit v2.0 is currently in development. "
-    "SpectraFit v1.x is in end-of-life maintenance mode and will receive "
-    "only critical hotfixes."
-)
-
-warnings.warn(
-    PACKAGE_LIFECYCLE_NOTICE,
-    FutureWarning,
-    stacklevel=2,
-)
 
 if sys.version_info[:2] == PYTHON_END_OF_LIFE:
     version_str = f"{PYTHON_END_OF_LIFE[0]}.{PYTHON_END_OF_LIFE[1]}"
