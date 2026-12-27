@@ -30,12 +30,12 @@ def assert_no_critical_stderr(ret: Any) -> None:
 class TestCommandLineRunner:
     """Testing the command line interface."""
 
-    def test_help_contains_lifecycle_notice(
+    def test_help_links_to_documentation(
         self,
         monkeypatch: Any,
         capsys: pytest.CaptureFixture[str],
     ) -> None:
-        """Testing help contains the lifecycle notice."""
+        """Testing help links to the documentation."""
         from spectrafit.spectrafit import get_args
 
         monkeypatch.setattr(sys, "argv", ["spectrafit", "--help"])
@@ -45,8 +45,7 @@ class TestCommandLineRunner:
 
         assert exc.value.code == 0
         out = capsys.readouterr().out
-        assert "SpectraFit v2.0 is currently in development." in out
-        assert "will receive only critical hotfixes." in out
+        assert "https://anselmoo.github.io/spectrafit/" in out
 
     @pytest.mark.skip(
         reason="deactivated flaky subprocess version test for CI stability"
