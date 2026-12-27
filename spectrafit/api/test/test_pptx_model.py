@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from math import isclose
+from pathlib import Path
 
 import pandas as pd
 import pytest
@@ -19,6 +20,9 @@ from spectrafit.api.pptx_model import PPTXDataAPI
 from spectrafit.api.pptx_model import PPTXLayoutAPI
 from spectrafit.api.pptx_model import RegressionMetricsAPI
 from spectrafit.api.pptx_model import SolverAPI
+
+
+EXAMPLES = Path(__file__).resolve().parents[3] / "Examples"
 
 
 @pytest.fixture
@@ -124,10 +128,7 @@ def pptx_data(project_name: str) -> tuple[PPTXDataAPI, OutputAPI, InputAPI, Solv
     description = DescriptionAPI(project_name=project_name, version="1.0")
     input_data = InputAPI(method=method, description=description)
     output_data = OutputAPI(
-        df_fit=pd.read_csv(
-            "https://raw.githubusercontent.com/Anselmoo"
-            "/spectrafit/main/Examples/example_1_fit.csv",
-        ).to_dict(orient="list"),
+        df_fit=pd.read_csv(EXAMPLES / "example_1_fit.csv").to_dict(orient="list"),
     )
     goodness_of_fit = GoodnessOfFitAPI(
         chi_square=1.0,

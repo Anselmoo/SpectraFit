@@ -27,32 +27,25 @@ from spectrafit.plugins.notebook import SpectraFitNotebook
 
 
 __plotly_io_show__ = "plotly.io.show"
+EXAMPLES = Path(__file__).resolve().parents[3] / "Examples"
 
 
 @pytest.fixture(name="dataframe")
 def dataframe_fixture() -> pd.DataFrame:
     """Create a DataFrameDisplay object."""
-    return pd.read_csv(
-        "https://raw.githubusercontent.com/Anselmoo/spectrafit/main/Examples/data.csv",
-    )
+    return pd.read_csv(EXAMPLES / "data.csv")
 
 
 @pytest.fixture(name="dataframe_2")
 def dataframe_2_fixture() -> pd.DataFrame:
     """Create a DataFrameDisplay object."""
-    return pd.read_csv(
-        "https://raw.githubusercontent.com/Anselmoo/"
-        "spectrafit/main/Examples/example_1_fit.csv",
-    )
+    return pd.read_csv(EXAMPLES / "example_1_fit.csv")
 
 
 @pytest.fixture(name="dataframe_global")
 def dataframe_global_fixture() -> pd.DataFrame:
     """Create a DataFrameDisplay object."""
-    return pd.read_csv(
-        "https://github.com/Anselmoo/spectrafit/blob/"
-        "9cf51ce020925228be26468763466c7fd91fedf0/Examples/example_6_fit.csv?raw=true",
-    )
+    return pd.read_csv(EXAMPLES / "example_6_fit.csv")
 
 
 @pytest.fixture(name="x_column")
@@ -192,10 +185,7 @@ def class_spectrafit_fixture_fit_global(
     tmp_path: Path,
 ) -> dict[str, SpectraFitNotebook | Path]:
     """Create a SpectraFitNotebook object."""
-    dataframe_init = pd.read_csv(
-        "https://github.com/Anselmoo/spectrafit/blob/"
-        "9cf51ce020925228be26468763466c7fd91fedf0/Examples/data_global.csv?raw=true",
-    )
+    dataframe_init = pd.read_csv(EXAMPLES / "data_global.csv")
 
     sp = SpectraFitNotebook(
         df=dataframe_init,
