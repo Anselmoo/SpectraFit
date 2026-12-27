@@ -20,7 +20,7 @@ categories:
   - title: ":bug: Bug Fixes"
     label: "bug"
   - title: ":toolbox: Maintenance"
-    label: ["maintenance", "codeowners"]
+    labels: ["maintenance", "codeowners"]
   - title: ":snake: Python"
     label: "python"
   - title: ":octocat: Github Actions"
