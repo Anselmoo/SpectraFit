@@ -7,6 +7,26 @@ All notable changes to this project will be documented in this file.
 > Version 1 stays supported until six months after the release of 2.1.0. To stay
 > on version 1, pin it: `pip install "spectrafit<2"`.
 
+## v1.5.3 🌈 - 2026-12-30
+
+### :compass: What's Changed
+
+SpectraFit 1.5.3 is a maintenance release. It changes how releases are built and published. The fitting code and the dependencies do not change, so there is no need to update.
+
+#### :toolbox: Maintenance
+
+* release: bump to version 1.5.3 @Anselmoo
+* ci: publish version 1.5.x to PyPI with trusted publishing @Anselmoo
+* ci: fix the release workflows (#2159) @Anselmoo
+
+#### :card_index_dividers: Documentation
+
+* docs: add the changelog for v1.4.1 to v1.5.2 (#2160) @Anselmoo
+
+### :package: Full Changelog
+
+**Full Changelog**: https://github.com/Anselmoo/SpectraFit/compare/v1.5.2...v1.5.3
+
 ## v1.5.2 🌈 - 2026-12-27
 
 ### :compass: What's Changed
