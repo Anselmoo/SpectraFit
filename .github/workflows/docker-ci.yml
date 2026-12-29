@@ -3,7 +3,7 @@ on:
   push:
     branches: [main]
   pull_request:
-    branches: [main, develop]
+    branches: [main, develop, release/v1.5.x]
   repository_dispatch:
     types: [create-pull-request]
 

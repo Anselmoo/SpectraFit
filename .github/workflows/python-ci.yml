@@ -4,7 +4,7 @@ on:
   push:
     branches: [main, feature/*, release/*, hotfix/*]
   pull_request:
-    branches: [main, develop]
+    branches: [main, develop, release/v1.5.x]
   repository_dispatch:
     types: [create-pull-request]
 

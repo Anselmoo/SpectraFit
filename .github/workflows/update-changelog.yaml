@@ -4,19 +4,13 @@ on:
   release:
     types:
       - published
-  workflow_dispatch:
-    inputs:
-      tag:
-        description: "Existing release tag to process, for example v1.5.2"
-        required: true
-        type: string
 
 env:
-  TAG: ${{ inputs.tag || github.event.release.tag_name }}
+  TAG: ${{ github.event.release.tag_name }}
 
 jobs:
   Changelog-Update:
-    if: ${{ !github.event.release.prerelease }}
+    if: ${{ !github.event.release.prerelease && startsWith(github.event.release.tag_name, 'v1.5.') }}
     name: 📋 Update Changelog
     runs-on: ubuntu-latest
     permissions:
@@ -24,6 +18,9 @@ jobs:
       # updated CHANGELOG back to the repository.
       # https://github.blog/changelog/2023-02-02-github-actions-updating-the-default-github_token-permissions-to-read-only/
       contents: write
+    outputs:
+      # False if the tagged CHANGELOG.md already has the entry: then no branch release/<tag> is made.
+      changed: ${{ steps.commit.outputs.changes_detected }}
     steps:
       - name: 📥 Checkout code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -47,6 +44,7 @@ jobs:
           release-notes: ${{ steps.release.outputs.body }}
           latest-version: ${{ steps.release.outputs.name }}
       - name: 💾 Commit updated CHANGELOG
+        id: commit
         uses: stefanzweifel/git-auto-commit-action@d0b01107b5db882071f96de5dd4b54961ea93f4c # v7
         with:
           branch: release/${{ env.TAG }}
@@ -55,7 +53,7 @@ jobs:
           create_branch: true
 
   Changelog-Pull-Request:
-    if: ${{ !github.event.release.prerelease }}
+    if: ${{ needs.Changelog-Update.outputs.changed == 'true' }}
     name: 🔄 Create Pull Request for Changelog Update
     needs: Changelog-Update
     runs-on: ubuntu-latest
@@ -74,8 +72,8 @@ jobs:
       - name: 🔀 Create PR via gh
         run: >-
           gh pr create --title "docs: :card_index_dividers: Changlog update for $TAG"
-          --body "This is an auto-generated pull request to merge release/$TAG with [Changelog](CHANGELOG.md) updates to main."
-          --base main
+          --body "This is an auto-generated pull request to merge release/$TAG with [Changelog](CHANGELOG.md) updates to release/v1.5.x."
+          --base release/v1.5.x
           --head "release/$TAG"
         env:
           GITHUB_TOKEN: ${{ secrets.auto_changelog }}
@@ -86,16 +84,18 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.auto_changelog }}
 
   Release-Documentation:
-    if: ${{ !github.event.release.prerelease }}
-    name: 📚 Build Documentation from the new ✨ release branch 'release/${{ inputs.tag || github.event.release.tag_name }}'
+    if: ${{ !github.event.release.prerelease && startsWith(github.event.release.tag_name, 'v1.5.') }}
+    name: 📚 Build Documentation for the release '${{ github.event.release.tag_name }}'
     needs: Changelog-Update
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - name: 📥 Checkout code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           fetch-depth: 0
-          ref: release/${{ env.TAG }}
+          ref: ${{ needs.Changelog-Update.outputs.changed == 'true' && format('release/{0}', env.TAG) || format('refs/tags/{0}', env.TAG) }}
       - name: 🐍 Setup Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
         with:
