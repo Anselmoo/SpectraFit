@@ -1,0 +1,51 @@
+name: Review
+
+# Reviews once when a pull request is ready. After more pushes, tick "Run the review again" in
+# its comment. To pay for a review of every push instead, remove the line with `synchronize` from
+# the condition below.
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review, labeled, edited]
+  issue_comment:
+    types: [created, edited]
+  pull_request_review_comment:
+    types: [created]
+
+permissions: {}
+
+jobs:
+  review:
+    # A push starts one only for the authors in `skip_authors`, whose gate passes without a review.
+    # A label starts a run only for a second opinion, an edit only if the target branch changes.
+    # Comments start one only for a command, or if someone ticks a box in a comment of the bot.
+    if: >-
+      (github.event_name == 'pull_request' &&
+        (github.event.action != 'synchronize' || contains(fromJSON('["dependabot[bot]", "renovate[bot]"]'), github.event.pull_request.user.login)) &&
+        (github.event.action != 'labeled' || github.event.label.name == 'second-opinion') &&
+        (github.event.action != 'edited' || github.event.changes.base)) ||
+      (github.event_name == 'pull_request_review_comment' && startsWith(github.event.comment.body, '/dispute')) ||
+      (github.event_name == 'issue_comment' && github.event.issue.pull_request &&
+        (startsWith(github.event.comment.body, '/override') ||
+          (github.event.action == 'edited' && github.event.comment.user.type == 'Bot' && github.event.sender.type == 'User')))
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    concurrency:
+      group: review-${{ github.event.pull_request.number || github.event.issue.number }}
+      queue: max # so that no command gets lost
+    permissions:
+      contents: read
+      id-token: write # to sign in to Claude without a stored key
+      issues: write
+      pull-requests: write
+      statuses: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: Anselmoo/pr-review-gate@5820b4d8d103d5c958155b92b5fcc74e660eb4bb # v1.1.0
+        with:
+          anthropic_federation_rule_id: ${{ secrets.ANTHROPIC_FEDERATION_RULE_ID }}
+          anthropic_organization_id: ${{ secrets.ANTHROPIC_ORGANIZATION_ID }}
+          anthropic_service_account_id: ${{ secrets.ANTHROPIC_SERVICE_ACCOUNT_ID }}
+          anthropic_workspace_id: ${{ secrets.ANTHROPIC_WORKSPACE_ID }}
