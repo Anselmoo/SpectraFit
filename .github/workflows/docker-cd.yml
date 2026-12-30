@@ -11,6 +11,12 @@ on:
     # branches: ["main"]
     # Publish semver tags as releases.
     tags: ["v*.*.*"]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Image tag to publish, for example v1.5.2; must match the package version"
+        required: true
+        type: string
   # pull_request:
   #   branches: ["main"]
 
@@ -36,6 +42,13 @@ jobs:
         with:
           fetch-depth: 1
 
+      - name: 🔎 Check that the tag matches the package version
+        run: |
+          version=$(sed -n 's/^version = "\(.*\)"/\1/p' pyproject.toml)
+          test "v${version}" = "$TAG"
+        env:
+          TAG: ${{ inputs.tag || github.ref_name }}
+
       - name: 📦 Install Cosign
         uses: sigstore/cosign-installer@6f9f17788090df1f26f669e9d70d6ae9567deba6 # v4.1.2
         # with:
@@ -59,8 +72,10 @@ jobs:
         uses: docker/metadata-action@dc802804100637a589fabce1cb79ff13a1411302 # v6.2.0
         with:
           images: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}
-          # tags: |
-          #   type=pep440,pattern={{version}},prefix=v
+          tags: |
+            type=ref,event=tag
+            type=raw,value=${{ inputs.tag }},enable=${{ github.event_name == 'workflow_dispatch' }}
+            type=raw,value=latest,enable=${{ github.event_name == 'workflow_dispatch' }}
 
       - name: 🏗️ Build and Push container images
         uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
