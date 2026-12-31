@@ -1,0 +1,8 @@
+description = "A step of one unit (a PrepStep with --unit prepare): a typed model the doors generate their tools from."
+requires_unit = true
+next_steps = [
+    "The rendered test is red on purpose: write `summary` (one English sentence, the tool description) and `run`, with the step's parameters as fields and its result as fields of the result model.",
+    "For the door test of its MCP tools run `uv run rrt arch new mcp_tool <kind> --unit <unit>` with the same name and unit.",
+]
+
+[variables]

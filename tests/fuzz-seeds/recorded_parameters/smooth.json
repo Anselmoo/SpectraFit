@@ -1,0 +1,1 @@
+{"mask_policy":"raise","method":{"method":"moving_average","window":3},"short_run":"copy_unsmoothed","source":"sha256:abababababababababababababababababababababababababababababababab","step":"smooth"}

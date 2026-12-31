@@ -1,0 +1,14 @@
+"""Errors of the `${unit}` unit are SpectraFitErrors with a next step."""
+
+from spectrafit import errors
+from spectrafit.${unit_package}.errors import ${Name}Error
+
+
+def test_the_error_is_a_spectrafit_error_with_its_builtin_base() -> None:
+    assert issubclass(${Name}Error, errors.SpectraFitError)
+    assert issubclass(${Name}Error, ${builtin})
+
+
+def test_the_error_names_the_problem_and_the_next_step() -> None:
+    error = ${Name}Error("the problem", next_step="the fix")
+    assert str(error) == "the problem. Next step: the fix."

@@ -1,0 +1,105 @@
+/* The design values of SpectraFit. Generated: change the values in the package, then run
+   `python -m tools.design_values`. README.md beside this file says what each is for. */
+:root {
+  color-scheme: light dark;
+  --sf-surface-page: #f2f2f7;
+  --sf-surface-card: #ffffff;
+  --sf-border-subtle: rgba(60,60,67,.29);
+  --sf-border-strong: #c7c7cc;
+  --sf-text-primary: #000000;
+  --sf-text-secondary: rgba(60,60,67,.60);
+  --sf-success: #34c759;
+  --sf-warning: #7f5c1d;
+  --sf-warning-soft: rgba(127,92,29,.10);
+  --sf-danger: #ff3b30;
+  --sf-plot-1: #007aff;
+  --sf-plot-2: #ae5fd4;
+  --sf-plot-3: #04769b;
+  --sf-plot-4: #ff2d55;
+  --sf-plot-5: #59a362;
+  --sf-plot-6: #b38f0a;
+  --sf-plot-7: #4c4dcc;
+  --sf-plot-8: #8e8e93;
+  --sf-scientific-ink: #111111;
+  --sf-scientific-series-1: #0072b2;
+  --sf-scientific-series-2: #d55e00;
+  --sf-scientific-series-3: #008060;
+  --sf-scientific-series-4: #a8558a;
+  --sf-scientific-series-5: #b07800;
+  --sf-scientific-series-6: #2f8ac4;
+  --sf-font-body: 'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --sf-font-mono: 'JetBrains Mono','IBM Plex Mono',ui-monospace,'SFMono-Regular',monospace;
+  --sf-text-xs: 0.75rem;
+  --sf-text-sm: 0.8125rem;
+  --sf-text-base: 1rem;
+  --sf-text-2xl: 1.875rem;
+  --sf-leading-tight: 1.1;
+  --sf-leading-normal: 1.55;
+  --sf-tracking-tight: -0.02em;
+  --sf-tracking-wide: 0.04em;
+  --sf-weight-regular: 400;
+  --sf-weight-semibold: 600;
+  --sf-space-2: 8px;
+  --sf-space-3: 12px;
+  --sf-space-4: 16px;
+  --sf-space-5: 24px;
+  --sf-space-6: 32px;
+  --sf-radius-md: 10px;
+  --sf-radius-lg: 16px;
+  --sf-radius-full: 999px;
+  --sf-layout-content: 1120px;
+  --sf-shadow-sm: 0 1px 3px hsl(0 0% 0% / 0.08),0 1px 2px hsl(0 0% 0% / 0.05);
+  --sf-scientific-width: 84mm;
+  --sf-scientific-height: 63mm;
+  --sf-scientific-text: 7pt;
+  --sf-scientific-text-small: 6pt;
+  --sf-scientific-curve: 1pt;
+  --sf-scientific-axis: 0.5pt;
+  --sf-scientific-tick: 2pt;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --sf-surface-page: #000000;
+    --sf-surface-card: #1c1c1e;
+    --sf-border-subtle: rgba(84,84,88,.65);
+    --sf-border-strong: #48484a;
+    --sf-text-primary: #ffffff;
+    --sf-text-secondary: rgba(235,235,245,.60);
+    --sf-success: #30d158;
+    --sf-warning: #cda76b;
+    --sf-warning-soft: rgba(205,167,107,.16);
+    --sf-danger: #ff453a;
+    --sf-plot-1: #0a84ff;
+    --sf-plot-2: #9e3ed0;
+    --sf-plot-3: #64d2ff;
+    --sf-plot-4: #ff375f;
+    --sf-plot-5: #49ef6c;
+    --sf-plot-6: #ffd60a;
+    --sf-plot-7: #4e57f8;
+    --sf-plot-8: #8e8e93;
+  }
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --sf-surface-page: #000000;
+  --sf-surface-card: #1c1c1e;
+  --sf-border-subtle: rgba(84,84,88,.65);
+  --sf-border-strong: #48484a;
+  --sf-text-primary: #ffffff;
+  --sf-text-secondary: rgba(235,235,245,.60);
+  --sf-success: #30d158;
+  --sf-warning: #cda76b;
+  --sf-warning-soft: rgba(205,167,107,.16);
+  --sf-danger: #ff453a;
+  --sf-plot-1: #0a84ff;
+  --sf-plot-2: #9e3ed0;
+  --sf-plot-3: #64d2ff;
+  --sf-plot-4: #ff375f;
+  --sf-plot-5: #49ef6c;
+  --sf-plot-6: #ffd60a;
+  --sf-plot-7: #4e57f8;
+  --sf-plot-8: #8e8e93;
+}

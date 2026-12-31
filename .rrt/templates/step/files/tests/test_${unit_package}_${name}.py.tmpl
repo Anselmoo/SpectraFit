@@ -1,0 +1,23 @@
+"""The `${name}` step of the `${unit}` unit.
+
+The last two tests fail until the step has its summary and its `run`.
+"""
+
+from spectrafit.${unit_package}.${name} import ${Name}Result, ${Name}Step
+from spectrafit.steps import UNIT_PACKAGE, registered_steps
+
+MODULE = "spectrafit.${unit_package}.${name}"
+
+
+def test_the_step_is_registered_in_its_unit() -> None:
+    assert ${Name}Step in registered_steps()
+    assert ${Name}Step.__module__ == MODULE
+    assert UNIT_PACKAGE[${Name}Step.unit] == "${unit_package}"
+
+
+def test_the_step_has_a_one_sentence_summary() -> None:
+    assert ${Name}Step.summary.endswith(".")
+
+
+def test_the_step_runs() -> None:
+    assert isinstance(${Name}Step().run(), ${Name}Result)

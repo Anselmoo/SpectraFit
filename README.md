@@ -1,258 +1,175 @@
-[![CI - Python Package](https://github.com/Anselmoo/SpectraFit/actions/workflows/python-ci.yml/badge.svg?branch=main)](https://github.com/Anselmoo/SpectraFit/actions/workflows/python-ci.yml)
-[![codecov](https://codecov.io/gh/Anselmoo/SpectraFit/branch/main/graph/badge.svg?token=pNIMKwWsO2)](https://codecov.io/gh/Anselmoo/SpectraFit)
-[![PyPI](https://img.shields.io/pypi/v/SpectraFit?logo=PyPi&logoColor=yellow)](https://pypi.org/project/SpectraFit/)
-[![Conda](https://img.shields.io/conda/v/conda-forge/spectrafit?label=Anaconda.org&logo=anaconda)](https://github.com/conda-forge/spectrafit-feedstock)
-[![PyPI - Python Version](https://img.shields.io/pypi/pyversions/SpectraFit?color=green&logo=Python&logoColor=yellow)](https://pypi.org/project/SpectraFit/)
-[![pre-commit.ci status](https://results.pre-commit.ci/badge/github/Anselmoo/SpectraFit/main.svg)](https://results.pre-commit.ci/latest/github/Anselmoo/SpectraFit/main)
-[![doi](https://img.shields.io/badge/10.1021/acsomega.3c09262-blue?logo=DOI&logoColor=white)](https://pubs.acs.org/doi/full/10.1021/acsomega.3c09262)
+# SpectraFit 2
 
-<p align="center">
-<img src="https://github.com/Anselmoo/spectrafit/blob/c5f7ee05e5610fb8ef4e237a88f62977b6f832e5/docs/images/spectrafit_synopsis.png?raw=true">
-</p>
+Every number SpectraFit gives you comes with the evidence to defend it, or a warning saying why you can't.
 
-# SpectraFit
+This is an alpha version (2.0.0a1). The alphas are called
+2.0.0a1, 2.0.0a2 and so on, and the first beta is 2.1.0b1; there is no version 2.0.0 without a letter.
 
----
+## SpectraFit 1
 
-> Data Analysis Tool for All Kinds of Spectra
+SpectraFit 1 is at its end of life: 1.5.3 is its last planned release. It stays on PyPI, and `pip install spectrafit` installs it until 2.1.0 is out.
 
-> **Note**
-> SpectraFit 2 is a complete rewrite. A first alpha is planned for early 2027.
-> Version 1 stays supported until six months after the release of 2.1.0. To stay
-> on version 1, pin it: `pip install "spectrafit<2"`.
+SpectraFit 2 has no v1 to v2 migration.
 
-`SpectraFit` is a Python tool for quick data fitting based on the regular
-expression of distribution and linear functions via the command line (CMD) or
-[Jupyter Notebook](https://jupyter.org) It is designed to be easy to use and
-supports all common ASCII data formats. SpectraFit runs on **Linux**,
-**Windows**, and **MacOS**.
+The user documentation, with a tutorial and a manual, is in the folder `docs` of the source repository;
+the installed package does not hold it.
 
-## Scope
+## Install
 
-- Fitting of 2D data, also with multiple columns as _global fitting_
-- Using established and advanced solver methods
-- Extensibility of the fitting function
-- Guarantee traceability of the fitting results
-- Saving all results in a _SQL-like-format_ (`CSV`) for publications
-- Saving all results in a _NoSQL-like-format_ (`JSON`) for project management
-- Having an API interface for Graph-databases
-
-`SpectraFit` is a tool designed for researchers and scientists who require
-immediate data fitting to a model. It proves to be especially beneficial for
-individuals working with vast datasets or who need to conduct numerous fits
-within a limited time frame. `SpectraFit's` adaptability to various platforms
-and data formats makes it a versatile tool that caters to a broad spectrum of
-scientific applications.
-
-## Installation
-
-via pip:
+From a checkout of this repository, with [uv](https://docs.astral.sh/uv/):
 
 ```bash
-pip install SpectraFit
-
-# with support for Jupyter Notebook
-
-pip install SpectraFit[jupyter]
-
-# with support for the dashboard in the Jupyter Notebook
-
-pip install SpectraFit[jupyter-dash]
-
-# with support to visualize pkl-files as graph
-
-pip install SpectraFit[graph]
-
-# with all upcomming features
-
-pip install SpectraFit[all]
-
-# Upgrade
-
-pip install SpectraFit --upgrade
+uv sync --locked --no-dev
+uv run --no-dev sf --help
+uv run --no-dev sf --version
 ```
 
-via conda, see also
-[conda-forge](https://github.com/conda-forge/spectrafit-feedstock):
+pip takes an alpha only when you name it. This line installs the alpha:
 
 ```bash
-conda install -c conda-forge spectrafit
-
-# with support for Jupyter Notebook
-
-conda install -c conda-forge spectrafit-jupyter
-
-# with all upcomming features
-
-conda install -c conda-forge spectrafit-all
+pip install "SpectraFit==2.0.0a1"
 ```
 
-## Usage
+Without the version number pip installs version 1, and a normal update never moves you from version 1
+to an alpha; `pip install --pre` does.
 
-`SpectraFit` needs as command line tool only two things:
+Without `--no-dev` uv also installs all development tools, about 1.3 GB more, and with them packages
+of the extras below.
 
-1. The reference data, which should be fitted.
-2. The input file, which contains the initial model.
+`sf --version` prints the version of SpectraFit and of `spectrafit-core`, one line each; give both when
+you report a fault.
 
-As model files [json](https://en.wikipedia.org/wiki/JSON),
-[toml](https://en.wikipedia.org/wiki/TOML), and
-[yaml](https://en.wikipedia.org/wiki/YAML) are supported. By making use of the
-python `**kwargs` feature, the input file can call most of the following
-functions of [LMFIT](https://lmfit.github.io/lmfit-py/index.html). LMFIT is the
-workhorse for the fit optimization, which is macro wrapper based on:
+`sf` is the command-line tool. In Python, the library is `import spectrafit as sf`.
 
-1. [NumPy](https://www.numpy.org/)
-2. [SciPy](https://www.scipy.org/)
-3. [uncertainties](https://pythonhosted.org/uncertainties/)
+Some features need an optional extra. Add it to the install line, for example
+`uv sync --locked --no-dev --extra hdf5`, and repeat `--extra` for each further one.
 
-In case of `SpectraFit`, we have further extend the package by:
+- `arviz`: export an uncertainty result for ArviZ and open it there. The export holds no posterior samples.
+- `doe`: Sobol start points for a fit with many starts.
+- `hdf5`: explain and read HDF5 and NeXus files.
+- `image`: find start values for the peaks of an image, with `find_start_peaks` from
+  `spectrafit.modules.image_start`.
+- `pyarrow`: the pyarrow engine for the tables of a study of many fits.
+- `polars`: the Polars engine for the same tables, as a second choice.
+- `marimo`: a reactive marimo notebook.
+- `pdf`: read parameter tables from PDF files. Reading scanned pages also needs the `tesseract`
+  program, which is not included.
 
-1. [Pandas](https://pandas.pydata.org/)
-2. [statsmodels](https://www.statsmodels.org/stable/index.html)
-3. [numdifftools](https://github.com/pbrod/numdifftools)
-4. [Matplotlib](https://matplotlib.org/) in combination with
-   [Seaborn](https://seaborn.pydata.org/)
+## First steps: from a data file to a report with a plot
+
+SpectraFit reads a measured spectrum, fits the peaks you describe and writes a report with the plot,
+the errors and the warnings.
+
+Put the lines below into a file `first.py` in the folder of your data and run it there. After a pip
+install that is `python first.py`; with a checkout, name its folder:
 
 ```bash
-spectrafit data_file.txt -i input_file.json
+uv run --no-dev --project <folder of the checkout> python first.py
 ```
 
-```bash
-usage: spectrafit [-h] [-o OUTFILE] [-i INPUT] [-ov] [-e0 ENERGY_START]
-                  [-e1 ENERGY_STOP] [-s SMOOTH] [-sh SHIFT] [-c COLUMN COLUMN]
-                  [-sep {       ,,,;,:,|, ,s+}] [-dec {.,,}] [-hd HEADER]
-                  [-g {0,1,2}] [-auto] [-np] [-v] [-vb {0,1,2}]
-                  infile
+In a notebook, put them into cells; it works in the folder the notebook is in.
 
-Fast Fitting Program for ascii txt files.
-
-positional arguments:
-  infile                Filename of the spectra data
-
-optional arguments:
-  -h, --help            show this help message and exit
-  -o OUTFILE, --outfile OUTFILE
-                        Filename for the export, default to set to
-                        'spectrafit_results'.
-  -i INPUT, --input INPUT
-                        Filename for the input parameter, default to set to
-                        'fitting_input.toml'.Supported fileformats are:
-                        '*.json', '*.yml', '*.yaml', and '*.toml'
-  -ov, --oversampling   Oversampling the spectra by using factor of 5;
-                        default to False.
-  -e0 ENERGY_START, --energy_start ENERGY_START
-                        Starting energy in eV; default to start of energy.
-  -e1 ENERGY_STOP, --energy_stop ENERGY_STOP
-                        Ending energy in eV; default to end of energy.
-  -s SMOOTH, --smooth SMOOTH
-                        Number of smooth points for lmfit; default to 0.
-  -sh SHIFT, --shift SHIFT
-                        Constant applied energy shift; default to 0.0.
-  -c COLUMN COLUMN, --column COLUMN COLUMN
-                        Selected columns for the energy- and intensity-values;
-                        default to '0' for energy (x-axis) and '1' for intensity
-                        (y-axis). In case of working with header, the column
-                        should be set to the column names as 'str'; default
-                        to 0 and 1.
-  -sep { ,,,;,:,|, ,s+}, --separator { ,,,;,:,|, ,s+}
-                        Redefine the type of separator; default to ' '.
-  -dec {.,,}, --decimal {.,,}
-                        Type of decimal separator; default to '.'.
-  -hd HEADER, --header HEADER
-                        Selected the header for the dataframe; default to None.
-  -cm COMMENT, --comment COMMENT
-                        Lines with comment characters like '#' should not be
-                        parsed; default to None.
-  -g {0,1,2}, --global_ {0,1,2}
-                        Perform a global fit over the complete dataframe. The
-                        options are '0' for classic fit (default). The
-                        option '1' for global fitting with auto-definition
-                        of the peaks depending on the column size and '2'
-                        for self-defined global fitting routines.
-  -auto, --autopeak     Auto detection of peaks in the spectra based on `SciPy`.
-                        The position, height, and width are used as estimation
-                        for the `Gaussian` models.The default option is 'False'
-                        for  manual peak definition.
-  -np, --noplot         No plotting the spectra and the fit of `SpectraFit`.
-  -v, --version         Display the current version of `SpectraFit`.
-  -vb {0,1,2}, --verbose {0,1,2}
-                        Display the initial configuration parameters and fit
-                        results, as a table '1', as a dictionary '2', or not in
-                        the terminal '0'. The default option is set to 1 for
-                        table `printout`.
-```
-
-### Jupyter Notebook
-
-Open the `Jupyter Notebook` and run the following code:
-
-```bash
-spectrafit-jupyter
-```
-
-or via Docker Image for `<cpu>` with `amd64` and `arm64`:
-
-```bash
-docker pull ghcr.io/anselmoo/spectrafit-<cpu>:latest
-docker run -it -p 8888:8888 spectrafit-<cpu>:latest
-```
-
-or just:
-
-```bash
-docker run -p 8888:8888 ghcr.io/anselmoo/spectrafit-<cpu>:latest
-```
-
-Next define your initial model and the reference data:
+These lines make a file with two peaks, `sample.csv`, to try the way with. Leave them out if you have
+a file of your own.
 
 ```python
-from spectrafit.plugins.notebook import SpectraFitNotebook
-import pandas as pd
+import numpy as np
 
-df = pd.read_csv(
-    "https://raw.githubusercontent.com/Anselmoo/spectrafit/main/Examples/data.csv"
-)
-
-initial_model = [
-    {
-        "pseudovoigt": {
-            "amplitude": {"max": 2, "min": 0, "vary": True, "value": 1},
-            "center": {"max": 2, "min": -2, "vary": True, "value": 0},
-            "fwhmg": {"max": 0.4, "min": 0.1, "vary": True, "value": 0.21},
-            "fwhml": {"max": 0.4, "min": 0.1, "vary": True, "value": 0.21},
-        }
-    },
-    {
-        "pseudovoigt": {
-            "amplitude": {"max": 2, "min": 0, "vary": True, "value": 1},
-            "center": {"max": 2, "min": -2, "vary": True, "value": 1},
-            "fwhmg": {"max": 0.4, "min": 0.1, "vary": True, "value": 0.21},
-            "fwhml": {"max": 0.4, "min": 0.1, "vary": True, "value": 0.21},
-        }
-    },
-    {
-        "pseudovoigt": {
-            "amplitude": {"max": 2, "min": 0, "vary": True, "value": 1},
-            "center": {"max": 2, "min": -2, "vary": True, "value": 1},
-            "fwhmg": {"max": 0.4, "min": 0.1, "vary": True, "value": 0.21},
-            "fwhml": {"max": 0.4, "min": 0.1, "vary": True, "value": 0.21},
-        }
-    },
-]
-spf = SpectraFitNotebook(df=df, x_column="Energy", y_column="Noisy")
-spf.solver_model(initial_model)
+energy = np.linspace(700.0, 720.0, 401)
+counts = 200.0 + 1800.0 * np.exp(-0.5 * ((energy - 707.0) / 0.9) ** 2)
+counts += 900.0 * np.exp(-0.5 * ((energy - 711.5) / 1.1) ** 2)
+rows = np.column_stack([energy, np.random.default_rng(7).poisson(counts)])
+np.savetxt("sample.csv", rows, fmt="%g", delimiter=",", header="energy,counts", comments="")
 ```
 
-Which results in the following output:
+The way itself makes the folder a project, reads the file, fits it from the start values you give, stores
+the result and writes the report:
 
-![img_jupyter](https://github.com/Anselmoo/spectrafit/blob/8962a277b0c3d2aa05970617f0ac323a07de2fec/docs/images/jupyter_plot.png?raw=true)
+```python
+import spectrafit as sf
+from spectrafit.model.components import FitModel, GaussianPeak, LinearBackground
+from spectrafit.model.components import ParameterSpec as P
 
-## Documentation
+sf.init_project(".")
+project = sf.open_project(".")
 
-Please see the [extended documentation](https://anselmoo.github.io/SpectraFit/)
-for the full usage of `SpectraFit`.
+table = {"delimiter": ",", "header_rows": 1}
+options = {"axis_unit": "eV", "value_unit": "counts", "noise": "counts", "table": table}
+sf.read(path="sample.csv", options=options, project=project)
 
-The documentation is generated by
-<a href="https://squidfunk.github.io/mkdocs-material/">
-<img src="https://img.shields.io/badge/Material_for_MkDocs-526CFE?style=for-the-badge&logo=MaterialForMkDocs&logoColor=white" alt="Built with Material for MkDocs" style="vertical-align: middle; height: 20px;">
-</a>.
+background = LinearBackground(id="bg", slope=P(value=0.0), intercept=P(value=250.0))
+first = GaussianPeak(id="p1", amplitude=P(value=1500.0), center=P(value=707.0), sigma=P(value=0.8))
+second = GaussianPeak(id="p2", amplitude=P(value=1000.0), center=P(value=711.0), sigma=P(value=0.8))
+model = FitModel(components=(background, first, second))
+
+result = sf.fit(source="counts", model=model, project=project)  # the header of the column
+sf.commit(target=result.result_id, project=project)
+report = sf.write_report(project=project)
+```
+
+Your folder then holds:
+
+```text
+sample.csv
+.spectrafit/          the project: data, results, how each was made; hidden, copy it along
+report/
+  report.html         open this one: the plot, the parameters with their errors, the warnings
+  report.md
+  report.ipynb
+  report.json
+  report.xlsx
+  figure-1.png
+  figure-1.pdf
+  parameters.csv
+  statistics.csv
+  provenance.json     the versions the numbers were made with
+  environment.lock
+  annotations.jsonl   the notes of the project
+  checksums.sha256
+```
+
+For a file of your own, change:
+
+- `path`, the name of the file;
+- `delimiter` and `header_rows`, how its columns are separated and how many lines stand above the numbers;
+- `axis_unit` and `value_unit`; leave `"noise": "counts"` out unless the values are raw counts;
+- `source="counts"`, the header of the column with the values. The first column is the axis, the others
+  are signals;
+- the peaks and their start values, read off your spectrum by eye.
+
+To run it again with other start values, give the report a new folder name, such as
+`sf.write_report(folder="report-2", project=project)`. An earlier report is never overwritten; without a
+new name the last line stops and says so.
+
+Someone may change a file of a report by mistake: `sha256sum -c checksums.sha256` in its folder names
+every changed file (`shasum -a 256 -c checksums.sha256` on a Mac).
+
+In the table of parameters, `dependency` goes from 0 to 1: close to 1, the other parameters can make up for a change of
+this one, as slope and intercept do here. In a Jupyter notebook, run `%load_ext spectrafit.notebook` once;
+results then show themselves as tables.
+
+The same steps on the command line are `sf project init`, `sf read read`, `sf fit fit`, `sf project commit`
+and `sf report write-report`. Each one prints what comes next, and shows its options with `--help`.
+
+## What may change, and what is fixed from 2.1.0b1 on
+
+Before 2.1.0b1 every name and every stored format may still change. A project may need the version that
+made it, so write down the version with each project; `sf --version` prints it.
+
+From 2.1.0b1, the first beta, on these names are fixed: the `sf` commands and their options, the functions of
+`import spectrafit as sf`, the MCP tools, the words and field names in stored and exported files and in
+results, and the settings. So are the five names that `spectrafit.modules` exports.
+
+Everything else that is imported from below `spectrafit.`, such as `spectrafit.assess.series`, may move
+or be renamed in any release. Some examples here need such imports; they are kept working with each
+release. Technique modules written by others are not promised yet: the types that fill their slots may
+still change. A stored field that no version writes yet may change until a version first writes it.
+
+## A minimal fit in ten lines
+
+The source repository, not the installed package, has a folder `examples/minimal_fit` with one fit of a
+Gaussian peak, written twice: `minimal_fit.py` (10 lines of Python, run in an initialised project folder
+that holds `spectrum.csv`) and `minimal_fit.toml` (8 lines of TOML, a recipe whose input is the raw signal
+that `sf.read` stores for that CSV). The spectrum is computed, not measured. Every other value is a visible default. In a checkout,
+`uv run --no-dev sf model show examples/minimal_fit/minimal_fit.toml --resolved --project <folder>` prints
+the same spec with every default filled in; its SpecKey is the file's.

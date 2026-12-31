@@ -1,0 +1,1 @@
+{"at":101,"combine":"mean","held":"incident_energy","over_transfer":false,"width":0}, {"at":102,"combine":"mean","held":"incident_energy","over_transfer":false,"width":0}

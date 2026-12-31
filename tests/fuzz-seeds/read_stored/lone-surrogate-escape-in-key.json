@@ -1,0 +1,1 @@
+{"body":{"axis":[7000,7001,7002.5],"\ud800":"eV","source":{"path":"raw/fe_kedge.dat","sha256":"sha256:1111111111111111111111111111111111111111111111111111111111111111"},"value_unit":"a.u.","values":[0.1,0.25,0.5]},"doc_type":"raw_signal","schema_version":"1-0-0"}

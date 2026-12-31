@@ -1,0 +1,45 @@
+"""MCP tools of the `${name}` step.
+
+MCP tools are generated from steps and never written by hand; only the adapter
+imports fastmcp, so this test drives the server through an in-memory
+client and finds the step in the registry, the way the door does.
+"""
+
+from collections.abc import AsyncIterator
+
+import pytest
+from fastmcp import Client
+from fastmcp.client.transports import FastMCPTransport
+
+from spectrafit.mcp import build_server
+from spectrafit.project.approval import ApprovalGate
+from spectrafit.steps import registered_steps
+
+pytestmark = [pytest.mark.anyio]
+
+KIND = "${name}"
+VIEW = "${unit_prefix}_${name}"
+
+
+@pytest.fixture
+def anyio_backend() -> str:
+    return "asyncio"
+
+
+@pytest.fixture
+async def client() -> AsyncIterator[Client[FastMCPTransport]]:
+    connected: Client[FastMCPTransport] = Client(build_server(project=None, gate=ApprovalGate()))
+    async with connected:
+        yield connected
+
+
+async def test_the_step_has_a_read_only_view_and_a_commit_tool(
+    client: Client[FastMCPTransport],
+) -> None:
+    (step,) = [step for step in registered_steps() if step.kind == KIND]
+    tools = {tool.name: tool for tool in await client.list_tools()}
+    view = tools[VIEW]
+    assert view.description == step.summary
+    assert view.annotations is not None
+    assert view.annotations.read_only_hint is True
+    assert f"{VIEW}_commit" in tools

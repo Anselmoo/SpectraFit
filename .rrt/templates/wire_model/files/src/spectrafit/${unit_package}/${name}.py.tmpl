@@ -1,0 +1,13 @@
+"""Wire model `${Name}` of the `${unit}` unit.
+
+Frozen and without unknown fields, but not strict: the notebook door may pass a list
+where a field is a tuple.
+"""
+
+from pydantic import BaseModel, ConfigDict
+
+
+class ${Name}(BaseModel):
+    """`${Name}` as it crosses a door: input from TOML, MCP or the notebook."""
+
+    model_config = ConfigDict(frozen=True, extra="forbid")

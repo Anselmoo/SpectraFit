@@ -1,0 +1,156 @@
+{
+  "format": "spectrafit-template/1",
+  "name": "ti_2p_oxide",
+  "description": "Ti 2p spin-orbit doublet of titanium oxide on a binding-energy axis.",
+  "model": {
+    "components": [
+      {
+        "kind": "gaussian",
+        "id": "ti2p_major",
+        "amplitude": {
+          "value": 1.0,
+          "min": 0.0,
+          "max": null,
+          "vary": true
+        },
+        "center": {
+          "value": 458.5,
+          "min": 456.5,
+          "max": 460.5,
+          "vary": true
+        },
+        "sigma": {
+          "value": 0.6,
+          "min": 0.05,
+          "max": 3.0,
+          "vary": true
+        }
+      },
+      {
+        "kind": "gaussian",
+        "id": "ti2p_minor",
+        "amplitude": {
+          "value": 0.5,
+          "min": null,
+          "max": null,
+          "vary": false
+        },
+        "center": {
+          "value": 464.2,
+          "min": null,
+          "max": null,
+          "vary": false
+        },
+        "sigma": {
+          "value": 0.6,
+          "min": null,
+          "max": null,
+          "vary": false
+        }
+      }
+    ],
+    "ties": [
+      {
+        "kind": "offset",
+        "target": {
+          "kind": "gaussian",
+          "id": "ti2p_minor",
+          "param": "center"
+        },
+        "source": {
+          "kind": "gaussian",
+          "id": "ti2p_major",
+          "param": "center"
+        },
+        "delta": 5.7
+      },
+      {
+        "kind": "ratio",
+        "target": {
+          "kind": "gaussian",
+          "id": "ti2p_minor",
+          "param": "sigma"
+        },
+        "source": {
+          "kind": "gaussian",
+          "id": "ti2p_major",
+          "param": "sigma"
+        },
+        "factor": 1.0
+      },
+      {
+        "kind": "area_ratio",
+        "target_component": "ti2p_minor",
+        "source_component": "ti2p_major",
+        "factor": 0.5
+      }
+    ]
+  },
+  "parameter_sources": [
+    {
+      "parameter": {
+        "kind": "gaussian",
+        "id": "ti2p_major",
+        "param": "amplitude"
+      },
+      "source": {
+        "citation": "start value for the fit, not a literature value; scale it to your data",
+        "locator": null
+      }
+    },
+    {
+      "parameter": {
+        "kind": "gaussian",
+        "id": "ti2p_major",
+        "param": "center"
+      },
+      "source": {
+        "citation": "Thermo Fisher Scientific, XPS reference table of elements: Titanium",
+        "locator": "thermofisher.com, materials-science learning center, periodic table, transition metal, titanium (accessed 2026-11-23): TiO2 Ti 2p3/2 at 458.5 eV; splitting by chemical state, oxide 5.7 eV"
+      }
+    },
+    {
+      "parameter": {
+        "kind": "gaussian",
+        "id": "ti2p_major",
+        "param": "sigma"
+      },
+      "source": {
+        "citation": "start value for the fit, not a literature value; scale it to your data",
+        "locator": null
+      }
+    }
+  ],
+  "tie_sources": [
+    {
+      "citation": "Thermo Fisher Scientific, XPS reference table of elements: Titanium",
+      "locator": "thermofisher.com, materials-science learning center, periodic table, transition metal, titanium (accessed 2026-11-23): TiO2 Ti 2p3/2 at 458.5 eV; splitting by chemical state, oxide 5.7 eV"
+    },
+    {
+      "citation": "one width for all lines of a multiplet (template rule)",
+      "locator": null
+    },
+    {
+      "citation": "spin-orbit degeneracy 2j+1 of the levels j = l - 1/2 and j = l + 1/2: S. Huefner, Photoelectron Spectroscopy, 3rd ed., Springer, Berlin, 2003",
+      "locator": "the rule itself: (2j+1) degeneracy of j = l - 1/2 and j = l + 1/2"
+    }
+  ],
+  "origins": [
+    {
+      "component": "ti2p_major",
+      "origin": "literature",
+      "source": {
+        "citation": "Thermo Fisher Scientific, XPS reference table of elements: Titanium",
+        "locator": "thermofisher.com, materials-science learning center, periodic table, transition metal, titanium (accessed 2026-11-23): TiO2 Ti 2p3/2 at 458.5 eV; splitting by chemical state, oxide 5.7 eV"
+      }
+    },
+    {
+      "component": "ti2p_minor",
+      "origin": "literature",
+      "source": {
+        "citation": "Thermo Fisher Scientific, XPS reference table of elements: Titanium",
+        "locator": "thermofisher.com, materials-science learning center, periodic table, transition metal, titanium (accessed 2026-11-23): TiO2 Ti 2p3/2 at 458.5 eV; splitting by chemical state, oxide 5.7 eV"
+      }
+    }
+  ]
+}

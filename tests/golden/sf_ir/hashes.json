@@ -1,0 +1,2752 @@
+{
+ "entries": [
+  {
+   "display": "g1.mu",
+   "document": {
+    "hashes": {
+     "f": "328788dcfca7f5cbe8247c8e81c7d47278eff6a53a56a6dfb0314b5f41934b09"
+    },
+    "nodes": [
+     {
+      "kind": "param",
+      "name": "g1.mu"
+     }
+    ],
+    "outputs": {
+     "f": 0
+    },
+    "schema_version": "sf-ir/0.1"
+   },
+   "formula": "g1.mu",
+   "hash": "328788dcfca7f5cbe8247c8e81c7d47278eff6a53a56a6dfb0314b5f41934b09",
+   "name": "kind:param"
+  },
+  {
+   "display": "x",
+   "document": {
+    "hashes": {
+     "f": "939284e109f8c20475090d5fbf15f89af210255c4c53e0924ef56d3a93a82b17"
+    },
+    "nodes": [
+     {
+      "kind": "axis",
+      "name": "x"
+     }
+    ],
+    "outputs": {
+     "f": 0
+    },
+    "schema_version": "sf-ir/0.1"
+   },
+   "formula": "x",
+   "hash": "939284e109f8c20475090d5fbf15f89af210255c4c53e0924ef56d3a93a82b17",
+   "name": "kind:axis"
+  },
+  {
+   "display": "2.5",
+   "document": {
+    "hashes": {
+     "f": "c6a3c810cc3df33d1fed099a45469ad1db9288b4aaa91d8a899dd1eebf85c5d5"
+    },
+    "nodes": [
+     {
+      "kind": "const",
+      "value": 2.5
+     }
+    ],
+    "outputs": {
+     "f": 0
+    },
+    "schema_version": "sf-ir/0.1"
+   },
+   "formula": "2.5",
+   "hash": "c6a3c810cc3df33d1fed099a45469ad1db9288b4aaa91d8a899dd1eebf85c5d5",
+   "name": "kind:const"
+  },
+  {
+   "display": "x * g1.mu",
+   "document": {
+    "hashes": {
+     "f": "5d3fb265971f0406112e814f554fc87a010b2ef6a811d6372c936ca90f9c7afb"
+    },
+    "nodes": [
+     {
+      "kind": "param",
+      "name": "g1.mu"
+     },
+     {
+      "kind": "axis",
+      "name": "x"
+     },
+     {
+      "args": [
+       0,
+       1
+      ],
+      "kind": "op",
+      "op": "multiply"
+     }
+    ],
+    "outputs": {
+     "f": 2
+    },
+    "schema_version": "sf-ir/0.1"
+   },
+   "formula": "x * g1.mu",
+   "hash": "5d3fb265971f0406112e814f554fc87a010b2ef6a811d6372c936ca90f9c7afb",
+   "name": "kind:op"
+  },
+  {
+   "display": "x + g1.mu",
+   "document": {
+    "hashes": {
+     "f": "16830f04c0f204d4457d2892634c21cbff31f500feef49ed082f2dfb67405ea0"
+    },
+    "nodes": [
+     {
+      "kind": "param",
+      "name": "g1.mu"
+     },
+     {
+      "kind": "axis",
+      "name": "x"
+     },
+     {
+      "args": [
+       0,
+       1
+      ],
+      "kind": "op",
+      "op": "add"
+     }
+    ],
+    "outputs": {
+     "f": 2
+    },
+    "schema_version": "sf-ir/0.1"
+   },
+   "formula": "x + g1.mu",
+   "hash": "16830f04c0f204d4457d2892634c21cbff31f500feef49ed082f2dfb67405ea0",
+   "name": "op:add"
+  },
+  {
+   "display": "x * g1.w",
+   "document": {
+    "hashes": {
+     "f": "1fa86e6db2e78767c25a3f7b26cda3ad958db7e21d0685db1d219bcce20051c1"
+    },
+    "nodes": [
+     {
+      "kind": "axis",
+      "name": "x"
+     },
+     {
+      "kind": "param",
+      "name": "g1.w"
+     },
+     {
+      "args": [
+       0,
+       1
+      ],
+      "kind": "op",
+      "op": "multiply"
+     }
+    ],
+    "outputs": {
+     "f": 2
+    },
+    "schema_version": "sf-ir/0.1"
+   },
+   "formula": "g1.w * x",
+   "hash": "1fa86e6db2e78767c25a3f7b26cda3ad958db7e21d0685db1d219bcce20051c1",
+   "name": "op:multiply"
+  },
+  {
+   "display": "x - g1.mu",
+   "document": {
+    "hashes": {
+     "f": "d68e2157f4d4501b70592adc03f0943a3380c4aa52547d73b0360fe91b0dc507"
+    },
+    "nodes": [
+     {
+      "kind": "param",
+      "name": "g1.mu"
+     },
+     {
+      "args": [
+       0
+      ],
+      "kind": "op",
+      "op": "negative"
+     },
+     {
+      "kind": "axis",
+      "name": "x"
+     },
+     {
+      "args": [
+       1,
+       2
+      ],
+      "kind": "op",
+      "op": "add"
+     }
+    ],
+    "outputs": {
+     "f": 3
+    },
+    "schema_version": "sf-ir/0.1"
+   },
+   "formula": "x - g1.mu",
+   "hash": "d68e2157f4d4501b70592adc03f0943a3380c4aa52547d73b0360fe91b0dc507",
+   "name": "op:subtract"
+  },
+  {
+   "display": "-(x * g1.w)",
+   "document": {
+    "hashes": {
+     "f": "eb40d8b5eda8963dbdfe6747041b476fb18e86024145ad0eb741d5d6872dc323"
+    },
+    "nodes": [
+     {
+      "kind": "axis",
+      "name": "x"
+     },
+     {
+      "kind": "param",
+      "name": "g1.w"
+     },
+     {
+      "args": [
+       0,
+       1
+      ],
+      "kind": "op",
+      "op": "multiply"
+     },
+     {
+      "args": [
+       2
+      ],
+      "kind": "op",
+      "op": "negative"
+     }
+    ],
+    "outputs": {
+     "f": 3
+    },
+    "schema_version": "sf-ir/0.1"
+   },
+   "formula": "-(x * g1.w)",
+   "hash": "eb40d8b5eda8963dbdfe6747041b476fb18e86024145ad0eb741d5d6872dc323",
+   "name": "op:negative"
+  },
+  {
+   "display": "x / g1.w",
+   "document": {
+    "hashes": {
+     "f": "c839ce1655f4fec5d84090ff1d53340b9add75b7d25a5d1f1c28072491c480d5"
+    },
+    "nodes": [
+     {
+      "kind": "axis",
+      "name": "x"
+     },
+     {
+      "kind": "param",
+      "name": "g1.w"
+     },
+     {
+      "args": [
+       0,
+       1
+      ],
+      "kind": "op",
+      "op": "divide"
+     }
+    ],
+    "outputs": {
+     "f": 2
+    },
+    "schema_version": "sf-ir/0.1"
+   },
+   "formula": "x / g1.w",
+   "hash": "c839ce1655f4fec5d84090ff1d53340b9add75b7d25a5d1f1c28072491c480d5",
+   "name": "op:divide"
+  },
+  {
+   "display": "x ** g1.n",
+   "document": {
+    "hashes": {
+     "f": "b47696eb0c6ef0004f805094cb3f6947236a21ff0def6c110986b08f99272cae"
+    },
+    "nodes": [
+     {
+      "kind": "axis",
+      "name": "x"
+     },
+     {
+      "kind": "param",
+      "name": "g1.n"
+     },
+     {
+      "args": [
+       0,
+       1
+      ],
+      "kind": "op",
+      "op": "pow"
+     }
+    ],
+    "outputs": {
+     "f": 2
+    },
+    "schema_version": "sf-ir/0.1"
+   },
+   "formula": "x ** g1.n",
+   "hash": "b47696eb0c6ef0004f805094cb3f6947236a21ff0def6c110986b08f99272cae",
+   "name": "op:pow"
+  },
+  {
+   "display": "exp(-x)",
+   "document": {
+    "hashes": {
+     "f": "64d2d142c0e91a5c2a933e78581f4a3bfc8227cb52059d2ec4c093ef0f56275c"
+    },
+    "nodes": [
+     {
+      "kind": "axis",
+      "name": "x"
+     },
+     {
+      "args": [
+       0
+      ],
+      "kind": "op",
+      "op": "negative"
+     },
+     {
+      "args": [
+       1
+      ],
+      "kind": "op",
+      "op": "exp"
+     }
+    ],
+    "outputs": {
+     "f": 2
+    },
+    "schema_version": "sf-ir/0.1"
+   },
+   "formula": "exp(-x)",
+   "hash": "64d2d142c0e91a5c2a933e78581f4a3bfc8227cb52059d2ec4c093ef0f56275c",
+   "name": "op:exp"
+  },
+  {
+   "display": "log(x)",
+   "document": {
+    "hashes": {
+     "f": "b001ab06f1e2ca2b5a35ba3dd2f384e4e0b5659cf8adf66d28cbbec19a9def7e"
+    },
+    "nodes": [
+     {
+      "kind": "axis",
+      "name": "x"
+     },
+     {
+      "args": [
+       0
+      ],
+      "kind": "op",
+      "op": "log"
+     }
+    ],
+    "outputs": {
+     "f": 1
+    },
+    "schema_version": "sf-ir/0.1"
+   },
+   "formula": "log(x)",
+   "hash": "b001ab06f1e2ca2b5a35ba3dd2f384e4e0b5659cf8adf66d28cbbec19a9def7e",
+   "name": "op:log"
+  },
+  {
+   "display": "sin(x * g1.w)",
+   "document": {
+    "hashes": {
+     "f": "995751a53cb501a5342e3980538d995292c8b9d9eceeb3bd5953c8f2f4105f67"
+    },
+    "nodes": [
+     {
+      "kind": "axis",
+      "name": "x"
+     },
+     {
+      "kind": "param",
+      "name": "g1.w"
+     },
+     {
+      "args": [
+       0,
+       1
+      ],
+      "kind": "op",
+      "op": "multiply"
+     },
+     {
+      "args": [
+       2
+      ],
+      "kind": "op",
+      "op": "sin"
+     }
+    ],
+    "outputs": {
+     "f": 3
+    },
+    "schema_version": "sf-ir/0.1"
+   },
+   "formula": "sin(g1.w * x)",
+   "hash": "995751a53cb501a5342e3980538d995292c8b9d9eceeb3bd5953c8f2f4105f67",
+   "name": "op:sin"
+  },
+  {
+   "display": "cos(x * g1.w)",
+   "document": {
+    "hashes": {
+     "f": "f9a47aa388ce5de695227b688d2f63073fa7888c55897a470ea6197543159eaf"
+    },
+    "nodes": [
+     {
+      "kind": "axis",
+      "name": "x"
+     },
+     {
+      "kind": "param",
+      "name": "g1.w"
+     },
+     {
+      "args": [
+       0,
+       1
+      ],
+      "kind": "op",
+      "op": "multiply"
+     },
+     {
+      "args": [
+       2
+      ],
+      "kind": "op",
+      "op": "cos"
+     }
+    ],
+    "outputs": {
+     "f": 3
+    },
+    "schema_version": "sf-ir/0.1"
+   },
+   "formula": "cos(g1.w * x)",
+   "hash": "f9a47aa388ce5de695227b688d2f63073fa7888c55897a470ea6197543159eaf",
+   "name": "op:cos"
+  },
+  {
+   "display": "sqrt(x)",
+   "document": {
+    "hashes": {
+     "f": "a107aa9ad28a42295d31b4f887784694a98fe2aa204f726ee68a9e20577d95b8"
+    },
+    "nodes": [
+     {
+      "kind": "axis",
+      "name": "x"
+     },
+     {
+      "args": [
+       0
+      ],
+      "kind": "op",
+      "op": "sqrt"
+     }
+    ],
+    "outputs": {
+     "f": 1
+    },
+    "schema_version": "sf-ir/0.1"
+   },
+   "formula": "sqrt(x)",
+   "hash": "a107aa9ad28a42295d31b4f887784694a98fe2aa204f726ee68a9e20577d95b8",
+   "name": "op:sqrt"
+  },
+  {
+   "display": "abs(x - g1.mu)",
+   "document": {
+    "hashes": {
+     "f": "d95f4ee8ad02dafa36778a4b470c6498e2c8266ccaea540472b83ea66ee0a5f4"
+    },
+    "nodes": [
+     {
+      "kind": "param",
+      "name": "g1.mu"
+     },
+     {
+      "args": [
+       0
+      ],
+      "kind": "op",
+      "op": "negative"
+     },
+     {
+      "kind": "axis",
+      "name": "x"
+     },
+     {
+      "args": [
+       1,
+       2
+      ],
+      "kind": "op",
+      "op": "add"
+     },
+     {
+      "args": [
+       3
+      ],
+      "kind": "op",
+      "op": "abs"
+     }
+    ],
+    "outputs": {
+     "f": 4
+    },
+    "schema_version": "sf-ir/0.1"
+   },
+   "formula": "abs(x - g1.mu)",
+   "hash": "d95f4ee8ad02dafa36778a4b470c6498e2c8266ccaea540472b83ea66ee0a5f4",
+   "name": "op:abs"
+  },
+  {
+   "display": "sign(x - g1.mu)",
+   "document": {
+    "hashes": {
+     "f": "30c2f00f2d35cc8cad442dd781171921c5abd3239933296075d8be69cff12af8"
+    },
+    "nodes": [
+     {
+      "kind": "param",
+      "name": "g1.mu"
+     },
+     {
+      "args": [
+       0
+      ],
+      "kind": "op",
+      "op": "negative"
+     },
+     {
+      "kind": "axis",
+      "name": "x"
+     },
+     {
+      "args": [
+       1,
+       2
+      ],
+      "kind": "op",
+      "op": "add"
+     },
+     {
+      "args": [
+       3
+      ],
+      "kind": "op",
+      "op": "sign"
+     }
+    ],
+    "outputs": {
+     "f": 4
+    },
+    "schema_version": "sf-ir/0.1"
+   },
+   "formula": "sign(x - g1.mu)",
+   "hash": "30c2f00f2d35cc8cad442dd781171921c5abd3239933296075d8be69cff12af8",
+   "name": "op:sign"
+  },
+  {
+   "display": "where(x > g1.mu, x, 0.0)",
+   "document": {
+    "hashes": {
+     "f": "0aa33087ef015056a1f14507ded3212f568354a02c397b1cdff20a3225fb6a14"
+    },
+    "nodes": [
+     {
+      "kind": "axis",
+      "name": "x"
+     },
+     {
+      "kind": "param",
+      "name": "g1.mu"
+     },
+     {
+      "args": [
+       0,
+       1
+      ],
+      "kind": "op",
+      "op": "greater"
+     },
+     {
+      "kind": "const",
+      "value": 0.0
+     },
+     {
+      "args": [
+       2,
+       0,
+       3
+      ],
+      "kind": "op",
+      "op": "where"
+     }
+    ],
+    "outputs": {
+     "f": 4
+    },
+    "schema_version": "sf-ir/0.1"
+   },
+   "formula": "where(x > g1.mu, x, 0)",
+   "hash": "0aa33087ef015056a1f14507ded3212f568354a02c397b1cdff20a3225fb6a14",
+   "name": "op:greater"
+  },
+  {
+   "display": "where(x >= g1.mu, 1.0, 0.0)",
+   "document": {
+    "hashes": {
+     "f": "c8bf533922a9873e3fff1391cbf5c7bad1ab49ebbe46a9a3342f88ed717eda70"
+    },
+    "nodes": [
+     {
+      "kind": "axis",
+      "name": "x"
+     },
+     {
+      "kind": "param",
+      "name": "g1.mu"
+     },
+     {
+      "args": [
+       0,
+       1
+      ],
+      "kind": "op",
+      "op": "greater_equal"
+     },
+     {
+      "kind": "const",
+      "value": 1.0
+     },
+     {
+      "kind": "const",
+      "value": 0.0
+     },
+     {
+      "args": [
+       2,
+       3,
+       4
+      ],
+      "kind": "op",
+      "op": "where"
+     }
+    ],
+    "outputs": {
+     "f": 5
+    },
+    "schema_version": "sf-ir/0.1"
+   },
+   "formula": "where(x >= g1.mu, 1, 0)",
+   "hash": "c8bf533922a9873e3fff1391cbf5c7bad1ab49ebbe46a9a3342f88ed717eda70",
+   "name": "op:greater_equal"
+  },
+  {
+   "display": "where(g1.mu > x, x, g1.mu)",
+   "document": {
+    "hashes": {
+     "f": "54272e71966e21c38087c90db7764b950e70dfeff7bbcbc1162b9cfd00b85729"
+    },
+    "nodes": [
+     {
+      "kind": "param",
+      "name": "g1.mu"
+     },
+     {
+      "kind": "axis",
+      "name": "x"
+     },
+     {
+      "args": [
+       0,
+       1
+      ],
+      "kind": "op",
+      "op": "greater"
+     },
+     {
+      "args": [
+       2,
+       1,
+       0
+      ],
+      "kind": "op",
+      "op": "where"
+     }
+    ],
+    "outputs": {
+     "f": 3
+    },
+    "schema_version": "sf-ir/0.1"
+   },
+   "formula": "where(x < g1.mu, x, g1.mu)",
+   "hash": "54272e71966e21c38087c90db7764b950e70dfeff7bbcbc1162b9cfd00b85729",
+   "name": "op:where"
+  },
+  {
+   "display": "erf(x / g1.w)",
+   "document": {
+    "hashes": {
+     "f": "165568ed9d3f878151d16a2ddffedf874577a4e3ed3dfef03b9bde39344ceacd"
+    },
+    "nodes": [
+     {
+      "kind": "axis",
+      "name": "x"
+     },
+     {
+      "kind": "param",
+      "name": "g1.w"
+     },
+     {
+      "args": [
+       0,
+       1
+      ],
+      "kind": "op",
+      "op": "divide"
+     },
+     {
+      "args": [
+       2
+      ],
+      "kind": "op",
+      "op": "erf"
+     }
+    ],
+    "outputs": {
+     "f": 3
+    },
+    "schema_version": "sf-ir/0.1"
+   },
+   "formula": "erf(x / g1.w)",
+   "hash": "165568ed9d3f878151d16a2ddffedf874577a4e3ed3dfef03b9bde39344ceacd",
+   "name": "op:erf"
+  },
+  {
+   "display": "x + 3.0",
+   "document": {
+    "hashes": {
+     "f": "9e8adfe3070f1227d2af3446b9f341c0eb58d97159308c6a7647e994e4ba8e75"
+    },
+    "nodes": [
+     {
+      "kind": "axis",
+      "name": "x"
+     },
+     {
+      "kind": "const",
+      "value": 3.0
+     },
+     {
+      "args": [
+       0,
+       1
+      ],
+      "kind": "op",
+      "op": "add"
+     }
+    ],
+    "outputs": {
+     "f": 2
+    },
+    "schema_version": "sf-ir/0.1"
+   },
+   "formula": "1 + x + 2",
+   "hash": "9e8adfe3070f1227d2af3446b9f341c0eb58d97159308c6a7647e994e4ba8e75",
+   "name": "rule:constant-fold"
+  },
+  {
+   "display": "x ** 2.0",
+   "document": {
+    "hashes": {
+     "f": "c56f1fcaa0b7b71d2234ae09b5b87ab974bc805a2a995fcfe5781f4d8ede8d1c"
+    },
+    "nodes": [
+     {
+      "kind": "axis",
+      "name": "x"
+     },
+     {
+      "kind": "const",
+      "value": 2.0
+     },
+     {
+      "args": [
+       0,
+       1
+      ],
+      "kind": "op",
+      "op": "pow"
+     }
+    ],
+    "outputs": {
+     "f": 2
+    },
+    "schema_version": "sf-ir/0.1"
+   },
+   "formula": "square(x)",
+   "hash": "c56f1fcaa0b7b71d2234ae09b5b87ab974bc805a2a995fcfe5781f4d8ede8d1c",
+   "name": "rule:square"
+  },
+  {
+   "display": "x * 0.25",
+   "document": {
+    "hashes": {
+     "f": "b5cd8081ef449bc141d0e01b31deaca7d392ccb085e08a6747dab0b56b44666a"
+    },
+    "nodes": [
+     {
+      "kind": "const",
+      "value": 0.25
+     },
+     {
+      "kind": "axis",
+      "name": "x"
+     },
+     {
+      "args": [
+       0,
+       1
+      ],
+      "kind": "op",
+      "op": "multiply"
+     }
+    ],
+    "outputs": {
+     "f": 2
+    },
+    "schema_version": "sf-ir/0.1"
+   },
+   "formula": "2 ** -2 * x",
+   "hash": "b5cd8081ef449bc141d0e01b31deaca7d392ccb085e08a6747dab0b56b44666a",
+   "name": "rule:pow-fold"
+  },
+  {
+   "display": "x * 2.0 ** 0.5",
+   "document": {
+    "hashes": {
+     "f": "8d6b714f3f3cdd8d2bb6346af41c52ef802e895ad8dfd10316521f75f686494c"
+    },
+    "nodes": [
+     {
+      "kind": "const",
+      "value": 2.0
+     },
+     {
+      "kind": "const",
+      "value": 0.5
+     },
+     {
+      "args": [
+       0,
+       1
+      ],
+      "kind": "op",
+      "op": "pow"
+     },
+     {
+      "kind": "axis",
+      "name": "x"
+     },
+     {
+      "args": [
+       2,
+       3
+      ],
+      "kind": "op",
+      "op": "multiply"
+     }
+    ],
+    "outputs": {
+     "f": 4
+    },
+    "schema_version": "sf-ir/0.1"
+   },
+   "formula": "2 ** 0.5 * x",
+   "hash": "8d6b714f3f3cdd8d2bb6346af41c52ef802e895ad8dfd10316521f75f686494c",
+   "name": "rule:pow-inexact"
+  },
+  {
+   "display": "x + 0.1 + 0.2 + 0.3",
+   "document": {
+    "hashes": {
+     "f": "3eee63cd38f67c30b1dc1ebb63ea087b663b5c473f743142af37639d2b965533"
+    },
+    "nodes": [
+     {
+      "kind": "axis",
+      "name": "x"
+     },
+     {
+      "kind": "const",
+      "value": 0.1
+     },
+     {
+      "kind": "const",
+      "value": 0.2
+     },
+     {
+      "kind": "const",
+      "value": 0.3
+     },
+     {
+      "args": [
+       0,
+       1,
+       2,
+       3
+      ],
+      "kind": "op",
+      "op": "add"
+     }
+    ],
+    "outputs": {
+     "f": 4
+    },
+    "schema_version": "sf-ir/0.1"
+   },
+   "formula": "x + 0.3 + 0.2 + 0.1",
+   "hash": "3eee63cd38f67c30b1dc1ebb63ea087b663b5c473f743142af37639d2b965533",
+   "name": "rule:exact-fold-only"
+  },
+  {
+   "display": "x * 1e-200 * 1e-200 * 1e+200 * 1e+200",
+   "document": {
+    "hashes": {
+     "f": "872493023f6a208c0f84bc860265d51d1a2fc7b2523e46c9f3e506a53e01fe36"
+    },
+    "nodes": [
+     {
+      "kind": "const",
+      "value": 1e-200
+     },
+     {
+      "kind": "const",
+      "value": 1e+200
+     },
+     {
+      "kind": "axis",
+      "name": "x"
+     },
+     {
+      "args": [
+       0,
+       0,
+       1,
+       1,
+       2
+      ],
+      "kind": "op",
+      "op": "multiply"
+     }
+    ],
+    "outputs": {
+     "f": 3
+    },
+    "schema_version": "sf-ir/0.1"
+   },
+   "formula": "x * 1e-200 * 1e-200 * 1e200 * 1e200",
+   "hash": "872493023f6a208c0f84bc860265d51d1a2fc7b2523e46c9f3e506a53e01fe36",
+   "name": "rule:no-underflow-fold"
+  },
+  {
+   "display": "-(x * g1.w)",
+   "document": {
+    "hashes": {
+     "f": "eb40d8b5eda8963dbdfe6747041b476fb18e86024145ad0eb741d5d6872dc323"
+    },
+    "nodes": [
+     {
+      "kind": "axis",
+      "name": "x"
+     },
+     {
+      "kind": "param",
+      "name": "g1.w"
+     },
+     {
+      "args": [
+       0,
+       1
+      ],
+      "kind": "op",
+      "op": "multiply"
+     },
+     {
+      "args": [
+       2
+      ],
+      "kind": "op",
+      "op": "negative"
+     }
+    ],
+    "outputs": {
+     "f": 3
+    },
+    "schema_version": "sf-ir/0.1"
+   },
+   "formula": "-(-x) * -g1.w",
+   "hash": "eb40d8b5eda8963dbdfe6747041b476fb18e86024145ad0eb741d5d6872dc323",
+   "name": "rule:signs"
+  },
+  {
+   "display": "x * 3.141592653589793",
+   "document": {
+    "hashes": {
+     "f": "543312b358b380c2e45e1408eae2e3e77eb7bb7a8a4c181079659885f55ff7fc"
+    },
+    "nodes": [
+     {
+      "kind": "const",
+      "value": 3.141592653589793
+     },
+     {
+      "kind": "axis",
+      "name": "x"
+     },
+     {
+      "args": [
+       0,
+       1
+      ],
+      "kind": "op",
+      "op": "multiply"
+     }
+    ],
+    "outputs": {
+     "f": 2
+    },
+    "schema_version": "sf-ir/0.1"
+   },
+   "formula": "pi * x",
+   "hash": "543312b358b380c2e45e1408eae2e3e77eb7bb7a8a4c181079659885f55ff7fc",
+   "name": "rule:pi"
+  },
+  {
+   "display": "exp(-((x - g1.mu) ** 2.0 / (g1.w ** 2.0 * 2.0)))",
+   "document": {
+    "hashes": {
+     "f": "aa997dc90b090ac79abbad03b878a598779dab5f067b9116a5bf4a11d7859dd1"
+    },
+    "nodes": [
+     {
+      "kind": "param",
+      "name": "g1.mu"
+     },
+     {
+      "args": [
+       0
+      ],
+      "kind": "op",
+      "op": "negative"
+     },
+     {
+      "kind": "axis",
+      "name": "x"
+     },
+     {
+      "args": [
+       1,
+       2
+      ],
+      "kind": "op",
+      "op": "add"
+     },
+     {
+      "kind": "const",
+      "value": 2.0
+     },
+     {
+      "args": [
+       3,
+       4
+      ],
+      "kind": "op",
+      "op": "pow"
+     },
+     {
+      "kind": "param",
+      "name": "g1.w"
+     },
+     {
+      "args": [
+       6,
+       4
+      ],
+      "kind": "op",
+      "op": "pow"
+     },
+     {
+      "args": [
+       4,
+       7
+      ],
+      "kind": "op",
+      "op": "multiply"
+     },
+     {
+      "args": [
+       5,
+       8
+      ],
+      "kind": "op",
+      "op": "divide"
+     },
+     {
+      "args": [
+       9
+      ],
+      "kind": "op",
+      "op": "negative"
+     },
+     {
+      "args": [
+       10
+      ],
+      "kind": "op",
+      "op": "exp"
+     }
+    ],
+    "outputs": {
+     "f": 11
+    },
+    "schema_version": "sf-ir/0.1"
+   },
+   "formula": "exp(-(x - g1.mu) ** 2 / (2 * g1.w ** 2))",
+   "hash": "aa997dc90b090ac79abbad03b878a598779dab5f067b9116a5bf4a11d7859dd1",
+   "name": "rule:gaussian-formula"
+  },
+  {
+   "display": "gaussian(x, k1.amplitude, k1.center, k1.sigma)",
+   "document": {
+    "hashes": {
+     "f": "fb9b2fdcdbf5b6083192758add0a6b85703271c4b4c175ddf6a247691cecf8ef"
+    },
+    "nodes": [
+     {
+      "kind": "axis",
+      "name": "x"
+     },
+     {
+      "kind": "param",
+      "name": "k1.amplitude"
+     },
+     {
+      "kind": "param",
+      "name": "k1.center"
+     },
+     {
+      "kind": "param",
+      "name": "k1.sigma"
+     },
+     {
+      "args": [
+       0,
+       1,
+       2,
+       3
+      ],
+      "kind": "op",
+      "op": "gaussian"
+     }
+    ],
+    "outputs": {
+     "f": 4
+    },
+    "schema_version": "sf-ir/0.1"
+   },
+   "formula": null,
+   "hash": "fb9b2fdcdbf5b6083192758add0a6b85703271c4b4c175ddf6a247691cecf8ef",
+   "name": "kernel:gaussian"
+  },
+  {
+   "display": "lorentzian(x, k1.amplitude, k1.center, k1.sigma)",
+   "document": {
+    "hashes": {
+     "f": "5ad0daedf79c1b456a1eadaf89668b096c7c72061bf475c34bf61c3853d5b507"
+    },
+    "nodes": [
+     {
+      "kind": "axis",
+      "name": "x"
+     },
+     {
+      "kind": "param",
+      "name": "k1.amplitude"
+     },
+     {
+      "kind": "param",
+      "name": "k1.center"
+     },
+     {
+      "kind": "param",
+      "name": "k1.sigma"
+     },
+     {
+      "args": [
+       0,
+       1,
+       2,
+       3
+      ],
+      "kind": "op",
+      "op": "lorentzian"
+     }
+    ],
+    "outputs": {
+     "f": 4
+    },
+    "schema_version": "sf-ir/0.1"
+   },
+   "formula": null,
+   "hash": "5ad0daedf79c1b456a1eadaf89668b096c7c72061bf475c34bf61c3853d5b507",
+   "name": "kernel:lorentzian"
+  },
+  {
+   "display": "linear(x, k1.slope, k1.intercept)",
+   "document": {
+    "hashes": {
+     "f": "ae19a24fc9d8208ec1fa889e814718d4df869221fc1500fa1867fdab990474de"
+    },
+    "nodes": [
+     {
+      "kind": "axis",
+      "name": "x"
+     },
+     {
+      "kind": "param",
+      "name": "k1.slope"
+     },
+     {
+      "kind": "param",
+      "name": "k1.intercept"
+     },
+     {
+      "args": [
+       0,
+       1,
+       2
+      ],
+      "kind": "op",
+      "op": "linear"
+     }
+    ],
+    "outputs": {
+     "f": 3
+    },
+    "schema_version": "sf-ir/0.1"
+   },
+   "formula": null,
+   "hash": "ae19a24fc9d8208ec1fa889e814718d4df869221fc1500fa1867fdab990474de",
+   "name": "kernel:linear"
+  },
+  {
+   "display": "constant(x, k1.c)",
+   "document": {
+    "hashes": {
+     "f": "2209d740f90ee844ccc9513cddd5775cac15e1fd4a8547ff422482d108f9a0ac"
+    },
+    "nodes": [
+     {
+      "kind": "axis",
+      "name": "x"
+     },
+     {
+      "kind": "param",
+      "name": "k1.c"
+     },
+     {
+      "args": [
+       0,
+       1
+      ],
+      "kind": "op",
+      "op": "constant"
+     }
+    ],
+    "outputs": {
+     "f": 2
+    },
+    "schema_version": "sf-ir/0.1"
+   },
+   "formula": null,
+   "hash": "2209d740f90ee844ccc9513cddd5775cac15e1fd4a8547ff422482d108f9a0ac",
+   "name": "kernel:constant"
+  },
+  {
+   "display": "arctan_step(x, k1.amplitude, k1.center, k1.sigma)",
+   "document": {
+    "hashes": {
+     "f": "d16ee923d1cda7b2c114c582ff6bd3c44fc20bc5efeb2d7f2487693120542b7d"
+    },
+    "nodes": [
+     {
+      "kind": "axis",
+      "name": "x"
+     },
+     {
+      "kind": "param",
+      "name": "k1.amplitude"
+     },
+     {
+      "kind": "param",
+      "name": "k1.center"
+     },
+     {
+      "kind": "param",
+      "name": "k1.sigma"
+     },
+     {
+      "args": [
+       0,
+       1,
+       2,
+       3
+      ],
+      "kind": "op",
+      "op": "arctan_step"
+     }
+    ],
+    "outputs": {
+     "f": 4
+    },
+    "schema_version": "sf-ir/0.1"
+   },
+   "formula": null,
+   "hash": "d16ee923d1cda7b2c114c582ff6bd3c44fc20bc5efeb2d7f2487693120542b7d",
+   "name": "kernel:arctan_step"
+  },
+  {
+   "display": "quadratic(x, k1.amplitude, k1.center, k1.offset)",
+   "document": {
+    "hashes": {
+     "f": "1ad31bb679735cba3743dfdd7a3499ade88cb7f612d3a9c626ba54601beedbbb"
+    },
+    "nodes": [
+     {
+      "kind": "axis",
+      "name": "x"
+     },
+     {
+      "kind": "param",
+      "name": "k1.amplitude"
+     },
+     {
+      "kind": "param",
+      "name": "k1.center"
+     },
+     {
+      "kind": "param",
+      "name": "k1.offset"
+     },
+     {
+      "args": [
+       0,
+       1,
+       2,
+       3
+      ],
+      "kind": "op",
+      "op": "quadratic"
+     }
+    ],
+    "outputs": {
+     "f": 4
+    },
+    "schema_version": "sf-ir/0.1"
+   },
+   "formula": null,
+   "hash": "1ad31bb679735cba3743dfdd7a3499ade88cb7f612d3a9c626ba54601beedbbb",
+   "name": "kernel:quadratic"
+  },
+  {
+   "display": "erfc_step(x, k1.amplitude, k1.center, k1.sigma)",
+   "document": {
+    "hashes": {
+     "f": "8a263c6a26e9e04dc43bc9f3e4495620ec41c4bb5a2cdf92f7d0c46845871514"
+    },
+    "nodes": [
+     {
+      "kind": "axis",
+      "name": "x"
+     },
+     {
+      "kind": "param",
+      "name": "k1.amplitude"
+     },
+     {
+      "kind": "param",
+      "name": "k1.center"
+     },
+     {
+      "kind": "param",
+      "name": "k1.sigma"
+     },
+     {
+      "args": [
+       0,
+       1,
+       2,
+       3
+      ],
+      "kind": "op",
+      "op": "erfc_step"
+     }
+    ],
+    "outputs": {
+     "f": 4
+    },
+    "schema_version": "sf-ir/0.1"
+   },
+   "formula": null,
+   "hash": "8a263c6a26e9e04dc43bc9f3e4495620ec41c4bb5a2cdf92f7d0c46845871514",
+   "name": "kernel:erfc_step"
+  },
+  {
+   "display": "pseudo_voigt(x, k1.amplitude, k1.center, k1.sigma, k1.fraction)",
+   "document": {
+    "hashes": {
+     "f": "fac5ab6e84b726a49b62d1886929eae0951c0bbd46f5f0f5bfcf5f64ce7ad353"
+    },
+    "nodes": [
+     {
+      "kind": "axis",
+      "name": "x"
+     },
+     {
+      "kind": "param",
+      "name": "k1.amplitude"
+     },
+     {
+      "kind": "param",
+      "name": "k1.center"
+     },
+     {
+      "kind": "param",
+      "name": "k1.sigma"
+     },
+     {
+      "kind": "param",
+      "name": "k1.fraction"
+     },
+     {
+      "args": [
+       0,
+       1,
+       2,
+       3,
+       4
+      ],
+      "kind": "op",
+      "op": "pseudo_voigt"
+     }
+    ],
+    "outputs": {
+     "f": 5
+    },
+    "schema_version": "sf-ir/0.1"
+   },
+   "formula": null,
+   "hash": "fac5ab6e84b726a49b62d1886929eae0951c0bbd46f5f0f5bfcf5f64ce7ad353",
+   "name": "kernel:pseudo_voigt"
+  },
+  {
+   "display": "true_voigt(x, k1.amplitude, k1.center, k1.sigma, k1.gamma)",
+   "document": {
+    "hashes": {
+     "f": "4cca02285626e3923c3e7e11297a657b3f31f4ac62ffceb6ff34cdefa22795e3"
+    },
+    "nodes": [
+     {
+      "kind": "axis",
+      "name": "x"
+     },
+     {
+      "kind": "param",
+      "name": "k1.amplitude"
+     },
+     {
+      "kind": "param",
+      "name": "k1.center"
+     },
+     {
+      "kind": "param",
+      "name": "k1.sigma"
+     },
+     {
+      "kind": "param",
+      "name": "k1.gamma"
+     },
+     {
+      "args": [
+       0,
+       1,
+       2,
+       3,
+       4
+      ],
+      "kind": "op",
+      "op": "true_voigt"
+     }
+    ],
+    "outputs": {
+     "f": 5
+    },
+    "schema_version": "sf-ir/0.1"
+   },
+   "formula": null,
+   "hash": "4cca02285626e3923c3e7e11297a657b3f31f4ac62ffceb6ff34cdefa22795e3",
+   "name": "kernel:true_voigt"
+  },
+  {
+   "display": "tanh_step(x, k1.amplitude, k1.center, k1.sigma)",
+   "document": {
+    "hashes": {
+     "f": "f535c80d0d420e300a11361ef7af2b63e5c260a8136b5c5f8b5b935211afed4d"
+    },
+    "nodes": [
+     {
+      "kind": "axis",
+      "name": "x"
+     },
+     {
+      "kind": "param",
+      "name": "k1.amplitude"
+     },
+     {
+      "kind": "param",
+      "name": "k1.center"
+     },
+     {
+      "kind": "param",
+      "name": "k1.sigma"
+     },
+     {
+      "args": [
+       0,
+       1,
+       2,
+       3
+      ],
+      "kind": "op",
+      "op": "tanh_step"
+     }
+    ],
+    "outputs": {
+     "f": 4
+    },
+    "schema_version": "sf-ir/0.1"
+   },
+   "formula": null,
+   "hash": "f535c80d0d420e300a11361ef7af2b63e5c260a8136b5c5f8b5b935211afed4d",
+   "name": "kernel:tanh_step"
+  },
+  {
+   "display": "generalised_logistic(x, k1.amplitude, k1.shift, k1.rate, k1.shape)",
+   "document": {
+    "hashes": {
+     "f": "67d608ab1a21714c76be1c230bc98444656682f3fd779426a0b782029328ac64"
+    },
+    "nodes": [
+     {
+      "kind": "axis",
+      "name": "x"
+     },
+     {
+      "kind": "param",
+      "name": "k1.amplitude"
+     },
+     {
+      "kind": "param",
+      "name": "k1.shift"
+     },
+     {
+      "kind": "param",
+      "name": "k1.rate"
+     },
+     {
+      "kind": "param",
+      "name": "k1.shape"
+     },
+     {
+      "args": [
+       0,
+       1,
+       2,
+       3,
+       4
+      ],
+      "kind": "op",
+      "op": "generalised_logistic"
+     }
+    ],
+    "outputs": {
+     "f": 5
+    },
+    "schema_version": "sf-ir/0.1"
+   },
+   "formula": null,
+   "hash": "67d608ab1a21714c76be1c230bc98444656682f3fd779426a0b782029328ac64",
+   "name": "kernel:generalised_logistic"
+  },
+  {
+   "display": "tauc(x, k1.amplitude, k1.e_gap, k1.exponent)",
+   "document": {
+    "hashes": {
+     "f": "92b77cf1e980644f88338c593e91c2dbc0eccb4cb3fcff102ed714ad4894ab29"
+    },
+    "nodes": [
+     {
+      "kind": "axis",
+      "name": "x"
+     },
+     {
+      "kind": "param",
+      "name": "k1.amplitude"
+     },
+     {
+      "kind": "param",
+      "name": "k1.e_gap"
+     },
+     {
+      "kind": "param",
+      "name": "k1.exponent"
+     },
+     {
+      "args": [
+       0,
+       1,
+       2,
+       3
+      ],
+      "kind": "op",
+      "op": "tauc"
+     }
+    ],
+    "outputs": {
+     "f": 4
+    },
+    "schema_version": "sf-ir/0.1"
+   },
+   "formula": null,
+   "hash": "92b77cf1e980644f88338c593e91c2dbc0eccb4cb3fcff102ed714ad4894ab29",
+   "name": "kernel:tauc"
+  },
+  {
+   "display": "double_exponential(x, k1.A1, k1.lam1, k1.A2, k1.lam2)",
+   "document": {
+    "hashes": {
+     "f": "b794b29fb136fa5e05d7affcd4685f652a8d36dcf549e80878c7cec62fa74672"
+    },
+    "nodes": [
+     {
+      "kind": "axis",
+      "name": "x"
+     },
+     {
+      "kind": "param",
+      "name": "k1.A1"
+     },
+     {
+      "kind": "param",
+      "name": "k1.lam1"
+     },
+     {
+      "kind": "param",
+      "name": "k1.A2"
+     },
+     {
+      "kind": "param",
+      "name": "k1.lam2"
+     },
+     {
+      "args": [
+       0,
+       1,
+       2,
+       3,
+       4
+      ],
+      "kind": "op",
+      "op": "double_exponential"
+     }
+    ],
+    "outputs": {
+     "f": 5
+    },
+    "schema_version": "sf-ir/0.1"
+   },
+   "formula": null,
+   "hash": "b794b29fb136fa5e05d7affcd4685f652a8d36dcf549e80878c7cec62fa74672",
+   "name": "kernel:double_exponential"
+  },
+  {
+   "display": "kww(x, k1.amplitude, k1.tau, k1.beta)",
+   "document": {
+    "hashes": {
+     "f": "d03d65486d4fffd84dd9384dd6956b205da3319e4be39bbc1673c7a2f23bb617"
+    },
+    "nodes": [
+     {
+      "kind": "axis",
+      "name": "x"
+     },
+     {
+      "kind": "param",
+      "name": "k1.amplitude"
+     },
+     {
+      "kind": "param",
+      "name": "k1.tau"
+     },
+     {
+      "kind": "param",
+      "name": "k1.beta"
+     },
+     {
+      "args": [
+       0,
+       1,
+       2,
+       3
+      ],
+      "kind": "op",
+      "op": "kww"
+     }
+    ],
+    "outputs": {
+     "f": 4
+    },
+    "schema_version": "sf-ir/0.1"
+   },
+   "formula": null,
+   "hash": "d03d65486d4fffd84dd9384dd6956b205da3319e4be39bbc1673c7a2f23bb617",
+   "name": "kernel:kww"
+  },
+  {
+   "display": "exp_over_linear(x, k1.rate, k1.lin_const, k1.lin_slope)",
+   "document": {
+    "hashes": {
+     "f": "c05210799e68dc8a13e535c7bc6676ae353acd09d99da7f865377d61b98c4e7b"
+    },
+    "nodes": [
+     {
+      "kind": "axis",
+      "name": "x"
+     },
+     {
+      "kind": "param",
+      "name": "k1.rate"
+     },
+     {
+      "kind": "param",
+      "name": "k1.lin_const"
+     },
+     {
+      "kind": "param",
+      "name": "k1.lin_slope"
+     },
+     {
+      "args": [
+       0,
+       1,
+       2,
+       3
+      ],
+      "kind": "op",
+      "op": "exp_over_linear"
+     }
+    ],
+    "outputs": {
+     "f": 4
+    },
+    "schema_version": "sf-ir/0.1"
+   },
+   "formula": null,
+   "hash": "c05210799e68dc8a13e535c7bc6676ae353acd09d99da7f865377d61b98c4e7b",
+   "name": "kernel:exp_over_linear"
+  },
+  {
+   "display": "power_law_offset(x, k1.amplitude, k1.offset, k1.shape)",
+   "document": {
+    "hashes": {
+     "f": "4b55365aeb007ecc52a5b4842eb24d5fbd4bbb6b793ab5324c85684ecf4da246"
+    },
+    "nodes": [
+     {
+      "kind": "axis",
+      "name": "x"
+     },
+     {
+      "kind": "param",
+      "name": "k1.amplitude"
+     },
+     {
+      "kind": "param",
+      "name": "k1.offset"
+     },
+     {
+      "kind": "param",
+      "name": "k1.shape"
+     },
+     {
+      "args": [
+       0,
+       1,
+       2,
+       3
+      ],
+      "kind": "op",
+      "op": "power_law_offset"
+     }
+    ],
+    "outputs": {
+     "f": 4
+    },
+    "schema_version": "sf-ir/0.1"
+   },
+   "formula": null,
+   "hash": "4b55365aeb007ecc52a5b4842eb24d5fbd4bbb6b793ab5324c85684ecf4da246",
+   "name": "kernel:power_law_offset"
+  },
+  {
+   "display": "pearson7(x, k1.amplitude, k1.center, k1.sigma, k1.m)",
+   "document": {
+    "hashes": {
+     "f": "8869bebdab1a029989c976409a95994b8438535d3bbf3a3668ea4699e2221fb7"
+    },
+    "nodes": [
+     {
+      "kind": "axis",
+      "name": "x"
+     },
+     {
+      "kind": "param",
+      "name": "k1.amplitude"
+     },
+     {
+      "kind": "param",
+      "name": "k1.center"
+     },
+     {
+      "kind": "param",
+      "name": "k1.sigma"
+     },
+     {
+      "kind": "param",
+      "name": "k1.m"
+     },
+     {
+      "args": [
+       0,
+       1,
+       2,
+       3,
+       4
+      ],
+      "kind": "op",
+      "op": "pearson7"
+     }
+    ],
+    "outputs": {
+     "f": 5
+    },
+    "schema_version": "sf-ir/0.1"
+   },
+   "formula": null,
+   "hash": "8869bebdab1a029989c976409a95994b8438535d3bbf3a3668ea4699e2221fb7",
+   "name": "kernel:pearson7"
+  },
+  {
+   "display": "split_pearson7(x, k1.amplitude, k1.center, k1.sigma_l, k1.sigma_r, k1.m_l, k1.m_r)",
+   "document": {
+    "hashes": {
+     "f": "8b182cb4eda445b2a5d24b152c9ac5dd80a016458a36e880a3ff885c55766e72"
+    },
+    "nodes": [
+     {
+      "kind": "axis",
+      "name": "x"
+     },
+     {
+      "kind": "param",
+      "name": "k1.amplitude"
+     },
+     {
+      "kind": "param",
+      "name": "k1.center"
+     },
+     {
+      "kind": "param",
+      "name": "k1.sigma_l"
+     },
+     {
+      "kind": "param",
+      "name": "k1.sigma_r"
+     },
+     {
+      "kind": "param",
+      "name": "k1.m_l"
+     },
+     {
+      "kind": "param",
+      "name": "k1.m_r"
+     },
+     {
+      "args": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6
+      ],
+      "kind": "op",
+      "op": "split_pearson7"
+     }
+    ],
+    "outputs": {
+     "f": 7
+    },
+    "schema_version": "sf-ir/0.1"
+   },
+   "formula": null,
+   "hash": "8b182cb4eda445b2a5d24b152c9ac5dd80a016458a36e880a3ff885c55766e72",
+   "name": "kernel:split_pearson7"
+  },
+  {
+   "display": "moffat(x, k1.amplitude, k1.center, k1.sigma, k1.beta)",
+   "document": {
+    "hashes": {
+     "f": "4ea561be333e3026f2de514e4fd42c4e11f24f4e85677a5b532f61e599cceaaa"
+    },
+    "nodes": [
+     {
+      "kind": "axis",
+      "name": "x"
+     },
+     {
+      "kind": "param",
+      "name": "k1.amplitude"
+     },
+     {
+      "kind": "param",
+      "name": "k1.center"
+     },
+     {
+      "kind": "param",
+      "name": "k1.sigma"
+     },
+     {
+      "kind": "param",
+      "name": "k1.beta"
+     },
+     {
+      "args": [
+       0,
+       1,
+       2,
+       3,
+       4
+      ],
+      "kind": "op",
+      "op": "moffat"
+     }
+    ],
+    "outputs": {
+     "f": 5
+    },
+    "schema_version": "sf-ir/0.1"
+   },
+   "formula": null,
+   "hash": "4ea561be333e3026f2de514e4fd42c4e11f24f4e85677a5b532f61e599cceaaa",
+   "name": "kernel:moffat"
+  },
+  {
+   "display": "students_t(x, k1.amplitude, k1.center, k1.sigma, k1.nu)",
+   "document": {
+    "hashes": {
+     "f": "e8b378cd57d94b6153265858f9378a1783ed9ab257ecc336045692d8b8372960"
+    },
+    "nodes": [
+     {
+      "kind": "axis",
+      "name": "x"
+     },
+     {
+      "kind": "param",
+      "name": "k1.amplitude"
+     },
+     {
+      "kind": "param",
+      "name": "k1.center"
+     },
+     {
+      "kind": "param",
+      "name": "k1.sigma"
+     },
+     {
+      "kind": "param",
+      "name": "k1.nu"
+     },
+     {
+      "args": [
+       0,
+       1,
+       2,
+       3,
+       4
+      ],
+      "kind": "op",
+      "op": "students_t"
+     }
+    ],
+    "outputs": {
+     "f": 5
+    },
+    "schema_version": "sf-ir/0.1"
+   },
+   "formula": null,
+   "hash": "e8b378cd57d94b6153265858f9378a1783ed9ab257ecc336045692d8b8372960",
+   "name": "kernel:students_t"
+  },
+  {
+   "display": "log_normal(x, k1.amplitude, k1.center, k1.sigma)",
+   "document": {
+    "hashes": {
+     "f": "efe1c6b0ca7c5ff48d0dc449c3dc162cd561e37df8abb232fbbb5dbcdefbdc1d"
+    },
+    "nodes": [
+     {
+      "kind": "axis",
+      "name": "x"
+     },
+     {
+      "kind": "param",
+      "name": "k1.amplitude"
+     },
+     {
+      "kind": "param",
+      "name": "k1.center"
+     },
+     {
+      "kind": "param",
+      "name": "k1.sigma"
+     },
+     {
+      "args": [
+       0,
+       1,
+       2,
+       3
+      ],
+      "kind": "op",
+      "op": "log_normal"
+     }
+    ],
+    "outputs": {
+     "f": 4
+    },
+    "schema_version": "sf-ir/0.1"
+   },
+   "formula": null,
+   "hash": "efe1c6b0ca7c5ff48d0dc449c3dc162cd561e37df8abb232fbbb5dbcdefbdc1d",
+   "name": "kernel:log_normal"
+  },
+  {
+   "display": "split_gaussian(x, k1.amplitude, k1.center, k1.sigma_l, k1.sigma_r)",
+   "document": {
+    "hashes": {
+     "f": "0559ab73107acf9f77db89896ef0e8e0c6ae121d15c7e1afce264c39903df80d"
+    },
+    "nodes": [
+     {
+      "kind": "axis",
+      "name": "x"
+     },
+     {
+      "kind": "param",
+      "name": "k1.amplitude"
+     },
+     {
+      "kind": "param",
+      "name": "k1.center"
+     },
+     {
+      "kind": "param",
+      "name": "k1.sigma_l"
+     },
+     {
+      "kind": "param",
+      "name": "k1.sigma_r"
+     },
+     {
+      "args": [
+       0,
+       1,
+       2,
+       3,
+       4
+      ],
+      "kind": "op",
+      "op": "split_gaussian"
+     }
+    ],
+    "outputs": {
+     "f": 5
+    },
+    "schema_version": "sf-ir/0.1"
+   },
+   "formula": null,
+   "hash": "0559ab73107acf9f77db89896ef0e8e0c6ae121d15c7e1afce264c39903df80d",
+   "name": "kernel:split_gaussian"
+  },
+  {
+   "display": "skewed_gaussian(x, k1.amplitude, k1.center, k1.sigma, k1.gamma)",
+   "document": {
+    "hashes": {
+     "f": "58801689ac38c8b989da388360c65c1b229ea06e99ec86432773c45a9e65fd56"
+    },
+    "nodes": [
+     {
+      "kind": "axis",
+      "name": "x"
+     },
+     {
+      "kind": "param",
+      "name": "k1.amplitude"
+     },
+     {
+      "kind": "param",
+      "name": "k1.center"
+     },
+     {
+      "kind": "param",
+      "name": "k1.sigma"
+     },
+     {
+      "kind": "param",
+      "name": "k1.gamma"
+     },
+     {
+      "args": [
+       0,
+       1,
+       2,
+       3,
+       4
+      ],
+      "kind": "op",
+      "op": "skewed_gaussian"
+     }
+    ],
+    "outputs": {
+     "f": 5
+    },
+    "schema_version": "sf-ir/0.1"
+   },
+   "formula": null,
+   "hash": "58801689ac38c8b989da388360c65c1b229ea06e99ec86432773c45a9e65fd56",
+   "name": "kernel:skewed_gaussian"
+  },
+  {
+   "display": "exp_gaussian(x, k1.amplitude, k1.center, k1.sigma, k1.gamma)",
+   "document": {
+    "hashes": {
+     "f": "cb67affb053972d0845d393cff57512271cac1c04bd800b522a384a3c117522c"
+    },
+    "nodes": [
+     {
+      "kind": "axis",
+      "name": "x"
+     },
+     {
+      "kind": "param",
+      "name": "k1.amplitude"
+     },
+     {
+      "kind": "param",
+      "name": "k1.center"
+     },
+     {
+      "kind": "param",
+      "name": "k1.sigma"
+     },
+     {
+      "kind": "param",
+      "name": "k1.gamma"
+     },
+     {
+      "args": [
+       0,
+       1,
+       2,
+       3,
+       4
+      ],
+      "kind": "op",
+      "op": "exp_gaussian"
+     }
+    ],
+    "outputs": {
+     "f": 5
+    },
+    "schema_version": "sf-ir/0.1"
+   },
+   "formula": null,
+   "hash": "cb67affb053972d0845d393cff57512271cac1c04bd800b522a384a3c117522c",
+   "name": "kernel:exp_gaussian"
+  },
+  {
+   "display": "mgh09_rational(x, k1.amplitude, k1.num_lin, k1.den_lin, k1.den_const)",
+   "document": {
+    "hashes": {
+     "f": "98b790a00e4e8fa8d7ae9290d32e71c9e1744252fcabf78a0b5969c1f0a1821d"
+    },
+    "nodes": [
+     {
+      "kind": "axis",
+      "name": "x"
+     },
+     {
+      "kind": "param",
+      "name": "k1.amplitude"
+     },
+     {
+      "kind": "param",
+      "name": "k1.num_lin"
+     },
+     {
+      "kind": "param",
+      "name": "k1.den_lin"
+     },
+     {
+      "kind": "param",
+      "name": "k1.den_const"
+     },
+     {
+      "args": [
+       0,
+       1,
+       2,
+       3,
+       4
+      ],
+      "kind": "op",
+      "op": "mgh09_rational"
+     }
+    ],
+    "outputs": {
+     "f": 5
+    },
+    "schema_version": "sf-ir/0.1"
+   },
+   "formula": null,
+   "hash": "98b790a00e4e8fa8d7ae9290d32e71c9e1744252fcabf78a0b5969c1f0a1821d",
+   "name": "kernel:mgh09_rational"
+  },
+  {
+   "display": "rational_cubic(x, k1.a0, k1.a1, k1.a2, k1.a3, k1.b1, k1.b2, k1.b3)",
+   "document": {
+    "hashes": {
+     "f": "2734013b923297366979d459d73ed80d15fa5227eb07b95bb35e4c9d20b23cb6"
+    },
+    "nodes": [
+     {
+      "kind": "axis",
+      "name": "x"
+     },
+     {
+      "kind": "param",
+      "name": "k1.a0"
+     },
+     {
+      "kind": "param",
+      "name": "k1.a1"
+     },
+     {
+      "kind": "param",
+      "name": "k1.a2"
+     },
+     {
+      "kind": "param",
+      "name": "k1.a3"
+     },
+     {
+      "kind": "param",
+      "name": "k1.b1"
+     },
+     {
+      "kind": "param",
+      "name": "k1.b2"
+     },
+     {
+      "kind": "param",
+      "name": "k1.b3"
+     },
+     {
+      "args": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7
+      ],
+      "kind": "op",
+      "op": "rational_cubic"
+     }
+    ],
+    "outputs": {
+     "f": 8
+    },
+    "schema_version": "sf-ir/0.1"
+   },
+   "formula": null,
+   "hash": "2734013b923297366979d459d73ed80d15fa5227eb07b95bb35e4c9d20b23cb6",
+   "name": "kernel:rational_cubic"
+  },
+  {
+   "display": "power_saturation(x, k1.amplitude, k1.rate)",
+   "document": {
+    "hashes": {
+     "f": "adbdb260eee375a556c4887fc8a37eef6ba638d1432ac4a0b86569c3154ea9bc"
+    },
+    "nodes": [
+     {
+      "kind": "axis",
+      "name": "x"
+     },
+     {
+      "kind": "param",
+      "name": "k1.amplitude"
+     },
+     {
+      "kind": "param",
+      "name": "k1.rate"
+     },
+     {
+      "args": [
+       0,
+       1,
+       2
+      ],
+      "kind": "op",
+      "op": "power_saturation"
+     }
+    ],
+    "outputs": {
+     "f": 3
+    },
+    "schema_version": "sf-ir/0.1"
+   },
+   "formula": null,
+   "hash": "adbdb260eee375a556c4887fc8a37eef6ba638d1432ac4a0b86569c3154ea9bc",
+   "name": "kernel:power_saturation"
+  },
+  {
+   "display": "saturating_exponential(x, k1.amplitude, k1.rate)",
+   "document": {
+    "hashes": {
+     "f": "45d7fc20b5d8f8801a340e96e050c4e9543eb00dcbe450030e1fba4ab4d813ff"
+    },
+    "nodes": [
+     {
+      "kind": "axis",
+      "name": "x"
+     },
+     {
+      "kind": "param",
+      "name": "k1.amplitude"
+     },
+     {
+      "kind": "param",
+      "name": "k1.rate"
+     },
+     {
+      "args": [
+       0,
+       1,
+       2
+      ],
+      "kind": "op",
+      "op": "saturating_exponential"
+     }
+    ],
+    "outputs": {
+     "f": 3
+    },
+    "schema_version": "sf-ir/0.1"
+   },
+   "formula": null,
+   "hash": "45d7fc20b5d8f8801a340e96e050c4e9543eb00dcbe450030e1fba4ab4d813ff",
+   "name": "kernel:saturating_exponential"
+  },
+  {
+   "display": "fano(x, k1.amplitude, k1.center, k1.gamma, k1.q)",
+   "document": {
+    "hashes": {
+     "f": "f1c2eed081fdaaf6becc40d7190f025925a4410f549de42bdf6d3b8280e0f127"
+    },
+    "nodes": [
+     {
+      "kind": "axis",
+      "name": "x"
+     },
+     {
+      "kind": "param",
+      "name": "k1.amplitude"
+     },
+     {
+      "kind": "param",
+      "name": "k1.center"
+     },
+     {
+      "kind": "param",
+      "name": "k1.gamma"
+     },
+     {
+      "kind": "param",
+      "name": "k1.q"
+     },
+     {
+      "args": [
+       0,
+       1,
+       2,
+       3,
+       4
+      ],
+      "kind": "op",
+      "op": "fano"
+     }
+    ],
+    "outputs": {
+     "f": 5
+    },
+    "schema_version": "sf-ir/0.1"
+   },
+   "formula": null,
+   "hash": "f1c2eed081fdaaf6becc40d7190f025925a4410f549de42bdf6d3b8280e0f127",
+   "name": "kernel:fano"
+  },
+  {
+   "display": "breit_wigner(x, k1.amplitude, k1.center, k1.sigma, k1.q)",
+   "document": {
+    "hashes": {
+     "f": "7f4b7d2b316aa06ca1f41cd086c0f1866f2a4c3bec0f388c891c5d91e3a919b0"
+    },
+    "nodes": [
+     {
+      "kind": "axis",
+      "name": "x"
+     },
+     {
+      "kind": "param",
+      "name": "k1.amplitude"
+     },
+     {
+      "kind": "param",
+      "name": "k1.center"
+     },
+     {
+      "kind": "param",
+      "name": "k1.sigma"
+     },
+     {
+      "kind": "param",
+      "name": "k1.q"
+     },
+     {
+      "args": [
+       0,
+       1,
+       2,
+       3,
+       4
+      ],
+      "kind": "op",
+      "op": "breit_wigner"
+     }
+    ],
+    "outputs": {
+     "f": 5
+    },
+    "schema_version": "sf-ir/0.1"
+   },
+   "formula": null,
+   "hash": "7f4b7d2b316aa06ca1f41cd086c0f1866f2a4c3bec0f388c891c5d91e3a919b0",
+   "name": "kernel:breit_wigner"
+  },
+  {
+   "display": "doniach_sunjic(x, k1.amplitude, k1.center, k1.sigma, k1.gamma)",
+   "document": {
+    "hashes": {
+     "f": "b70aa87c28b67dfe843eb534c61229c86a1d08b3bf669f79b48dbf93031202b3"
+    },
+    "nodes": [
+     {
+      "kind": "axis",
+      "name": "x"
+     },
+     {
+      "kind": "param",
+      "name": "k1.amplitude"
+     },
+     {
+      "kind": "param",
+      "name": "k1.center"
+     },
+     {
+      "kind": "param",
+      "name": "k1.sigma"
+     },
+     {
+      "kind": "param",
+      "name": "k1.gamma"
+     },
+     {
+      "args": [
+       0,
+       1,
+       2,
+       3,
+       4
+      ],
+      "kind": "op",
+      "op": "doniach_sunjic"
+     }
+    ],
+    "outputs": {
+     "f": 5
+    },
+    "schema_version": "sf-ir/0.1"
+   },
+   "formula": null,
+   "hash": "b70aa87c28b67dfe843eb534c61229c86a1d08b3bf669f79b48dbf93031202b3",
+   "name": "kernel:doniach_sunjic"
+  },
+  {
+   "display": "harmonic_ir(x, k1.amplitude, k1.center, k1.sigma)",
+   "document": {
+    "hashes": {
+     "f": "19b8a18aee3b4d2becde3b303bfe28e65c169d4d20e25091820e73f0e71b477a"
+    },
+    "nodes": [
+     {
+      "kind": "axis",
+      "name": "x"
+     },
+     {
+      "kind": "param",
+      "name": "k1.amplitude"
+     },
+     {
+      "kind": "param",
+      "name": "k1.center"
+     },
+     {
+      "kind": "param",
+      "name": "k1.sigma"
+     },
+     {
+      "args": [
+       0,
+       1,
+       2,
+       3
+      ],
+      "kind": "op",
+      "op": "harmonic_ir"
+     }
+    ],
+    "outputs": {
+     "f": 4
+    },
+    "schema_version": "sf-ir/0.1"
+   },
+   "formula": null,
+   "hash": "19b8a18aee3b4d2becde3b303bfe28e65c169d4d20e25091820e73f0e71b477a",
+   "name": "kernel:harmonic_ir"
+  },
+  {
+   "display": "asym_ir(x, k1.amplitude, k1.center, k1.sigma, k1.k)",
+   "document": {
+    "hashes": {
+     "f": "c5a57d3fb63eed876ef4944643119da25cf1b1c5963a3f9b36d892c87d3088c4"
+    },
+    "nodes": [
+     {
+      "kind": "axis",
+      "name": "x"
+     },
+     {
+      "kind": "param",
+      "name": "k1.amplitude"
+     },
+     {
+      "kind": "param",
+      "name": "k1.center"
+     },
+     {
+      "kind": "param",
+      "name": "k1.sigma"
+     },
+     {
+      "kind": "param",
+      "name": "k1.k"
+     },
+     {
+      "args": [
+       0,
+       1,
+       2,
+       3,
+       4
+      ],
+      "kind": "op",
+      "op": "asym_ir"
+     }
+    ],
+    "outputs": {
+     "f": 5
+    },
+    "schema_version": "sf-ir/0.1"
+   },
+   "formula": null,
+   "hash": "c5a57d3fb63eed876ef4944643119da25cf1b1c5963a3f9b36d892c87d3088c4",
+   "name": "kernel:asym_ir"
+  },
+  {
+   "display": "cauchy_dispersion(x, k1.a, k1.b, k1.c)",
+   "document": {
+    "hashes": {
+     "f": "97da257ff4d0e7a7e04de1ef81fbbb45c9070cfe7b9efec475c6bea76c87d2a6"
+    },
+    "nodes": [
+     {
+      "kind": "axis",
+      "name": "x"
+     },
+     {
+      "kind": "param",
+      "name": "k1.a"
+     },
+     {
+      "kind": "param",
+      "name": "k1.b"
+     },
+     {
+      "kind": "param",
+      "name": "k1.c"
+     },
+     {
+      "args": [
+       0,
+       1,
+       2,
+       3
+      ],
+      "kind": "op",
+      "op": "cauchy_dispersion"
+     }
+    ],
+    "outputs": {
+     "f": 4
+    },
+    "schema_version": "sf-ir/0.1"
+   },
+   "formula": null,
+   "hash": "97da257ff4d0e7a7e04de1ef81fbbb45c9070cfe7b9efec475c6bea76c87d2a6",
+   "name": "kernel:cauchy_dispersion"
+  },
+  {
+   "display": "kernel_partial(gaussian(x, k1.amplitude, k1.center, k1.sigma), 1.0)",
+   "document": {
+    "hashes": {
+     "f": "c1f21bbb7c7f24c19758ef6ccdec2f41495a091338979648e5479ac063f3370c"
+    },
+    "nodes": [
+     {
+      "kind": "axis",
+      "name": "x"
+     },
+     {
+      "kind": "param",
+      "name": "k1.amplitude"
+     },
+     {
+      "kind": "param",
+      "name": "k1.center"
+     },
+     {
+      "kind": "param",
+      "name": "k1.sigma"
+     },
+     {
+      "args": [
+       0,
+       1,
+       2,
+       3
+      ],
+      "kind": "op",
+      "op": "gaussian"
+     },
+     {
+      "kind": "const",
+      "value": 1.0
+     },
+     {
+      "args": [
+       4,
+       5
+      ],
+      "kind": "op",
+      "op": "kernel_partial"
+     }
+    ],
+    "outputs": {
+     "f": 6
+    },
+    "schema_version": "sf-ir/0.1"
+   },
+   "formula": null,
+   "hash": "c1f21bbb7c7f24c19758ef6ccdec2f41495a091338979648e5479ac063f3370c",
+   "name": "op:kernel_partial"
+  }
+ ],
+ "schema_version": "sf-ir/0.1"
+}

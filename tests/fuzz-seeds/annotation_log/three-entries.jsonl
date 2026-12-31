@@ -1,0 +1,3 @@
+{"body":{"author":"morgan","created":"2026-11-09T10:00:00Z","target":"sha256:1111111111111111111111111111111111111111111111111111111111111111","text":"peak looks odd"},"doc_type":"annotation","schema_version":"1-0-0"}
+{"body":{"author":"morgan","created":"2026-11-09T10:00:00Z","kind":"not_pursued","reason":"glitch","target":"sha256:1111111111111111111111111111111111111111111111111111111111111111","text":"a second component"},"doc_type":"annotation","schema_version":"1-0-1"}
+{"body":{"author":"morgan","created":"2026-11-09T10:00:00Z","entry":"sha256:5eb9709aac8a61af52c867e1b4642d8a44885f6b865e6c222780ccd484fb98e4"},"doc_type":"retraction","schema_version":"1-0-0"}

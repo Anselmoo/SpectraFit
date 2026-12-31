@@ -1,287 +1,579 @@
+# SpectraFit 2 project configuration.
+
 [project]
 name = "SpectraFit"
-version = "1.5.2"
-description = "Fast fitting of 2D- and 3D-Spectra with established routines"
-authors = [{ name = "Anselm Hahn", email = "anselm.hahn@gmail.com" }]
-requires-python = ">=3.9,<3.14"
+version = "2.0.0a1"                  # alphas 2.0.0aN, then 2.1.0b1 (tools/release_names.py)
+description = "Spectrum fitting on spectrafit-core: verified numbers, honest uncertainties, re-runnable."
 readme = "README.md"
-license = "BSD-3-Clause"
-maintainers = [{ name = "Anselm Hahn", email = "anselm.hahn@gmail.com" }]
-keywords = [
-  "2D-Spectra",
-  "3D-Spectra",
-  "fitting",
-  "curve-fitting",
-  "peak-fitting",
-  "spectrum",
+license = "BSD-3-Clause AND OFL-1.1 AND ISC"   # our code; the fonts of the report; the d3 packages in the script of the figure
+license-files = [
+    "LICENSE",
+    "THIRD_PARTY_NOTICES.md",
+    "src/spectrafit/report/fonts/IBMPlexSans-LICENSE.txt",
+    "src/spectrafit/report/fonts/JetBrainsMono-OFL.txt",
 ]
+authors = [{ name = "Anselm W. Hahn", email = "anselm.hahn@gmail.com" }]
+requires-python = ">=3.13"            # same as spectrafit-core
 classifiers = [
-  "Development Status :: 5 - Production/Stable",
-  "Intended Audience :: Science/Research",
-  "License :: OSI Approved :: BSD License",
-  "Environment :: Console",
-  "Framework :: Matplotlib",
-  "Framework :: Jupyter :: JupyterLab",
-  "Operating System :: OS Independent",
-  "Programming Language :: Python :: 3.9",
-  "Programming Language :: Python :: 3.10",
-  "Programming Language :: Python :: 3.11",
-  "Programming Language :: Python :: 3.12",
-  "Programming Language :: Python :: 3.13",
-  "Programming Language :: Python :: Implementation :: CPython",
-  "Topic :: Scientific/Engineering :: Physics",
-  "Topic :: Scientific/Engineering :: Chemistry",
-  "Topic :: Scientific/Engineering :: Information Analysis",
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3 :: Only",
+    "Typing :: Typed",
 ]
-
 dependencies = [
-  "art>=6.5",
-  "emcee>=3.1.6",
-  "eval-type-backport>=0.2.2",
-  "lmfit>=1.3.2",
-  "numdifftools>=0.9.41",
-  "numpy>=1.24.4",
-  "openpyxl>=3.1.5",
-  "pandas>=2.0.3",
-  "pydantic>=2.10.6",
-  "pyyaml>=6.0.2",
-  "scikit-learn>=1.3.2",
-  "scipy>=1.10.1",
-  "seaborn>=0.13.2",
-  "tabulate>=0.9.0",
-  "tomli>=2.2.1",
-  "tomli-w>=1.0.0",
-  "tqdm>=4.67.1",
+    "fastmcp>=4.2.7,<5.0.0",             # behind spectrafit/mcp/_adapter.py; the full distribution, upgrades via the lock
+    "fastmcp-slim>=4.2.7,<5.0.0",        # ships the `fastmcp` module that fastmcp installs; declared for uv check
+    "mcp-types>=2.3.0,<3.0.0",           # imported directly by spectrafit/mcp/_adapter.py
+    "pydantic-core>=2.50.5,<3.0.0",      # imported directly by spectrafit.schema.io; pydantic pins the exact version
+    "spectrafit-core==0.2.0a1",          # the engine, pinned exactly: another version can move a number; uv.lock holds the hashes
+    "pydantic>=2.14.4,<3.0.0",           # models are the source of truth
+    "numpy>=2.5.5,<3.0.0",               # raw little-endian array bytes in revision hashes
+    "rfc8785>=0.1.4,<0.2.0",             # RFC 8785 (JCS) canonical JSON, Apache-2.0; golden ids guard upgrades
+    "typing-extensions>=4.16.0,<5.0.0",  # imported directly by spectrafit.schema.document (alias walk)
+    "matplotlib>=3.11.2,<4.0.0",         # CLI and all static figure export (spectrafit.show)
+    "typer>=0.29.3,<0.30.0",             # the `sf` CLI door, imported only by spectrafit/cli/_adapter.py; MIT
+    "anywidget>=0.11.0,<0.12.0",         # the approve button of the notebook promote display, imported only by spectrafit/project/promote_display.py; pre-1.0, upgrades via the lock; MIT
+    "traitlets>=5.16.1,<6.0.0",          # imported directly by spectrafit/project/promote_display.py for the widget traits; anywidget pulls it through ipywidgets; BSD-3-Clause
 ]
-
-[project.optional-dependencies]
-jupyter = [
-  "dtale>=3.17.0",
-  "itables>=2.3.0",
-  "jupyterlab>=4.3.6",
-  "kaleido==1.0.0",
-  "plotly>=6.0.1",
-  "python-pptx>=1.0.2",
-]
-jupyter-dash = [
-  "dash-bootstrap-components>=1.6.0",
-  "dash-bootstrap-templates>=2.1.0",
-  "ipywidgets>=8.1.6",
-  "jupyter-dash>=0.4.2",
-]
-graph = ["networkx>=3.1", "pydot>=3.0.4"]
-all = [
-  "dash-bootstrap-components>=1.6.0",
-  "dash-bootstrap-templates>=2.1.0",
-  "dtale>=3.17.0",
-  "ipywidgets>=8.1.6",
-  "itables>=2.3.0",
-  "jupyter-dash>=0.4.2",
-  "jupyterlab>=4.3.6",
-  "kaleido>=0.2.1",
-  "networkx>=3.1",
-  "plotly>=6.0.1",
-  "pydot>=3.0.4",
-  "python-pptx>=1.0.2",
-]
-
-[project.urls]
-Homepage = "https://pypi.org/project/spectrafit/"
-Repository = "https://github.com/Anselmoo/spectrafit"
-Documentation = "https://anselmoo.github.io/spectrafit/"
-Changelog = "https://github.com/Anselmoo/spectrafit/blob/main/CHANGELOG.md"
-Issues = "https://github.com/Anselmoo/spectrafit/issues"
 
 [project.scripts]
-spectrafit = "spectrafit.spectrafit:command_line_runner"
-spectrafit-file-converter = "spectrafit.plugins.file_converter:command_line_runner"
-spectrafit-data-converter = "spectrafit.plugins.data_converter:command_line_runner"
-spectrafit-pkl-visualizer = "spectrafit.plugins.pkl_visualizer:command_line_runner"
-spectrafit-pkl-converter = "spectrafit.plugins.pkl_converter:command_line_runner"
-spectrafit-rixs-converter = "spectrafit.plugins.rixs_converter:command_line_runner"
-spectrafit-rixs-visualizer = "spectrafit.plugins.rixs_visualizer:command_line_runner"
-spectrafit-jupyter = "spectrafit.app.app:jupyter"
-spectrafit-pptx-converter = "spectrafit.plugins.pptx_converter:command_line_runner"
+sf = "spectrafit.cli:main"               # the one console script; runs the typer.Typer app `spectrafit.cli.app` with its fixed exit codes
+
+# Extras are optional on purpose: the default install is core + matplotlib + anywidget.
+[project.optional-dependencies]
+arviz = [
+    "arviz>=1.3.0,<2.0.0",               # the ArviZ loader (`from_netcdf`) that opens the export; arviz-base alone has none; Apache-2.0
+    "xarray>=2026.12.0,<2027.0.0",        # the `xarray.DataTree` the export returns; Apache-2.0
+    "h5netcdf[h5py]>=1.8.3,<2.0.0",      # netCDF4 file engine, pulls h5py; BSD-3-Clause (h5netcdf), BSD-3-Clause (h5py)
+]
+doe = [
+    "scipy>=1.18.0,<2.0.0",              # `scipy.stats.qmc.Sobol` behind the Sobol multistart (`fitting/doe.py`), imported inside `sobol_points`; BSD-3-Clause
+]
+hdf5 = [
+    "h5py>=3.16.0,<4.0.0",               # HDF5/NeXus reader (`data_explain`, `read_hyperslab`), imported inside the functions; BSD-3-Clause
+]
+pyarrow = [
+    "pyarrow>=26.0.1,<27.0.0",           # the pyarrow engine behind `orient` (`report/orient.py`), imported inside the engine; Apache-2.0
+]
+polars = [
+    "polars>=1.30.0,<2.0.0",             # the optional second engine behind `orient`, imported inside the engine; MIT
+]
+marimo = [
+    "marimo>=0.14.0,<1.0.0",             # the reactive notebook the adapter serves, imported inside the adapter; Apache-2.0
+]
+image = [
+    "scikit-image>=0.26.0,<0.27.0",      # start peaks of an image (`modules/image_start.py`), imported inside `find_start_peaks`; BSD-3-Clause
+]
+pdf = [
+    "pdfplumber>=0.11.0,<0.12.0",        # parameter tables from PDFs, renders pages for OCR (pypdfium2: BSD-3-Clause/Apache-2.0, PDFium's bundled licences); MIT. OCR runs the tesseract binary, never bundled
+    "pdfminer.six>=20260107,<20260108",  # the bounded text path imports pdfplumber's parser directly and wraps its instances' methods, so the range admits only 20260107 and the lock pins it: a bump is a reviewed change; the version pdfplumber pins; MIT
+]
 
 [dependency-groups]
 dev = [
-  "bandit>=1.7.10",
-  "black[jupyter]>=24.8.0",
-  "bump-pydantic>=0.8.0",
-  "dash[testing]>=2.18.2",
-  "mypy>=1.14.1",
-  "pre-commit>=3.5.0",
-  "pytest>=8.3.5",
-  "pytest-clarity>=1.0.1",
-  "pytest-console-scripts>=1.4.1",
-  "pytest-cov>=5.0.0",
-  "pytest-mock>=3.14.0",
-  "pytest-plt>=1.1.1",
-  "pytest-xdist>=3.6.1",
-  "ruff>=0.9.10",
-  "setuptools<81",
-  "types-mock>=5.1.0.20240425",
-  "types-pyyaml>=6.0.12.20241230",
-  "types-setuptools>=75.8.0.20250110",
-  "types-tabulate>=0.9.0.20241207",
-  "types-toml>=0.10.8.20240310",
+    "packaging>=26.4,<27.0",
+    "pip-audit>=2.10,<3.0",              # the dependency audit
+    "pyyaml>=6.0.4,<7.0.0",              # the tests read YAML configuration files
+    "pytest>=9.2.0,<10.0.0",
+    "pytest-cov>=7.1.0,<8.0.0",
+    "pytest-xdist>=3.8.0,<4.0.0",        # `poe test` runs the parallel pass with -n auto
+    "hypothesis>=6.170.28,<7.0.0",
+    "mutmut>=3.10.0,<4.0.0",              # mutation tests
+    "ruff>=0.17.6,<0.18.0",              # select = ALL gains rules with every release; upgrade via the lock
+    "ty>=1.1.0,<1.2.0",                  # ty 1.x policy: a minor release may add new errors, so the bound is the minor; upgrade the bound with the lock
+    "pyright[nodejs]>=1.1.414,<1.2.0",   # `--verifytypes` next to ty, DEV GROUP ONLY; its wheel holds pyright and the `nodejs` extra the Node program, both hashed in the lock: run it through tools/check_public_types.py, which keeps it from asking the network; MIT
+    "repo-release-tools>=2.0.0,<3.0.0", # rrt: versions, changelog, branch/commit policy, `rrt arch`; 2.0.0 writes lock schema 2 (deterministic, no docs map lock)
+    "poethepoet>=0.49.0,<0.50.0",        # task runner, `uv run poe check`
+    "pre-commit>=4.7.0,<5.0.0",          # git hooks; hooks call the locked rrt (.pre-commit-config.yaml)
+    "import-linter>=2.17,<3.0",          # import contracts
+    "scipy>=1.18.0,<2.0.0",              # oracle engine tests/oracle/engine_scipy.py; BSD-3-Clause
+    "mpmath>=1.4.1,<2.0.0",              # Faddeeva oracle tests/test_true_voigt_oracle.py; BSD-3-Clause
+    "arviz>=1.3.0,<2.0.0",               # the `arviz` extra for CI, which syncs without extras: tests/test_assess_datatree.py; Apache-2.0
+    "xarray>=2026.12.0,<2027.0.0",        # same extra; Apache-2.0
+    "h5netcdf[h5py]>=1.8.3,<2.0.0",      # same extra; BSD-3-Clause
+    "h5py>=3.16.0,<4.0.0",               # the `hdf5` extra for CI, which syncs without extras: tests/test_read_nexus.py; BSD-3-Clause
+    "pyarrow>=26.0.1,<27.0.0",           # the `pyarrow` extra for CI, which syncs without extras: tests/test_orient.py; Apache-2.0
+    "pdfplumber>=0.11.0,<0.12.0",        # the `pdf` extra for CI: tests/test_read_pdf_tables.py; MIT
+    "pdfminer.six>=20260107,<20260108",  # same extra, the range that admits only 20260107; MIT
+    "jsonschema>=4.26.0,<5.0.0",         # tests/test_replay_artefact.py validates the written step list against its committed schema; MIT
+    "sympy>=1.15.0rc3,<1.16.0",          # oracle for the expression derivatives and LaTeX, TEST GROUP ONLY; first release that admits mpmath 1.4 (1.14 needs mpmath<1.4), a pre-release until 1.15 is final; BSD-3-Clause
+    "lark>=1.3.1,<2.0.0",                # sympy `parse_latex(backend="lark")`, no antlr4 pin; MIT
+    "array-api-strict>=2.6.1,<3.0.0",    # Array API standard oracle, api_version 2023.12; BSD-3-Clause
+    "polars>=1.30.0,<2.0.0",             # the `polars` extra for CI, which syncs without extras: tests/test_orient_parity.py; MIT
+    "marimo>=0.14.0,<1.0.0",             # the `marimo` extra for CI: tests/test_marimo_adapter.py; Apache-2.0
+    "scikit-image>=0.26.0,<0.27.0",      # the `image` extra for CI, which syncs without extras: tests/test_prep_2d_start.py; BSD-3-Clause
+    "scikit-learn>=1.6.0,<2.0.0",        # oracle for varimax and k-means, TEST GROUP ONLY; BSD-3-Clause
+    "nbconvert>=7.17.0,<8.0.0",          # tests/test_longhand_notebook.py runs `jupyter nbconvert --execute`, TEST GROUP ONLY; BSD-3-Clause
+    "ipykernel>=7.2.0,<8.0.0",           # the kernel that nbconvert runs the notebook in, TEST GROUP ONLY; BSD-3-Clause
+    "jupyterlab>=4.6.0,<5.0.0",          # the real host of tests/test_promote_jupyterlab.py, TEST GROUP ONLY; BSD-3-Clause
+    "playwright>=1.65.0,<1.66.0",         # same test: drives Chromium; the minor bound and the lock pin the browser build it downloads, TEST GROUP ONLY; Apache-2.0
 ]
-docs = [
-  "jupytext>=1.17.0",
-  "mathjax>=0.1.2",
-  "mike>=2.1.3",
-  "mkdocs-autorefs>=1.2.0",
-  "mkdocs-git-revision-date-localized-plugin>=1.4.5",
-  "mkdocs-glightbox>=0.4.0",
-  "mkdocs-jupyter>=0.24.8",
-  "mkdocs-literate-nav>=0.6.1",
-  "mkdocs-material>=9.6.12",
-  "mkdocs-minify-plugin>=0.8.0",
-  "mkdocs-section-index>=0.3.9",
-  "mkdocs-table-reader-plugin>=3.1.0",
-  "mkdocstrings[python]>=0.26.1",
-]
-
-
-[tool.uv]
-default-groups = ["dev", "docs"]
-
-[tool.hatch.build.targets.sdist]
-include = ["spectrafit", "examples/", "spectrafit/plugins/img/SpectraFit.png"]
-exclude = ["docs/", "tools/", "spectrafit/test/", "spectrafit/**/test/"]
-
-[tool.hatch.build.targets.wheel]
-include = ["spectrafit", "examples/", "spectrafit/plugins/img/SpectraFit.png"]
-exclude = ["docs/", "tools/", "spectrafit/test/", "spectrafit/**/test/"]
 
 [build-system]
-requires = ["hatchling"]
-build-backend = "hatchling.build"
+requires = ["uv_build>=0.13.13,<0.14"]   # minor bound on purpose: no lockfile covers build requirements
+build-backend = "uv_build"
 
+# Allowlist by construction: the sdist holds only the module, pyproject.toml, readme and
+# licence files; the wheel holds only the module and the licence files. No source-include: tests and
+# tools are for the repository, not for an installation.
+[tool.uv.build-backend]
+module-name = "spectrafit"
+module-root = "src"
+# The per-package purpose READMEs (`rrt docs map`) are for readers of the repository, not the
+# distributions, which hold the Python files, py.typed and the report fonts with their licences.
+source-exclude = ["src/spectrafit/**/README.md"]
+
+# ---------------------------------------------------------------- tests
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = ["--strict-markers", "--strict-config", "-ra"]
+# Read by `poe doctest` only: no other run collects doctests.
+doctest_optionflags = "NUMBER ELLIPSIS NORMALIZE_WHITESPACE"
+xfail_strict = true
+filterwarnings = ["error"]
+markers = [
+    "fuzz: reader fuzz tests; run alone by poe fuzz",
+    "replay: full fresh-process replay of 105 fits at 1 and N threads; run alone by poe replay",
+    "structural: checks code structure, not behaviour (inspect, __qualname__/__module__, vars(module), ast over source, settrace/setprofile, repository-tree reads)",
+    "nightly: slow tests (large Monte Carlo and log sizes); every other run selects `and not nightly`, run alone with `pytest -m nightly`",
+    "wheel: tests of a built wheel; poe test runs them on a wheel of its own",
+    "dependencies: the audit and the licence check of the lock files and their planted cases",
+    "terminal_output: the test's subject writes to the terminal (CLI adapter, tools/ and other command lines); not checked by the silent-library check of tests/conftest.py",
+    "serial: runs in the second, single-process pass of poe test, not under pytest-xdist; tests/conftest.py (SERIAL_FILES) applies it by file",
+]
+
+[tool.coverage.run]
+source = ["spectrafit", "tools"]
+branch = true
+
+[tool.coverage.report]
+fail_under = 95                       # hard floor; target 100
+precision = 2                         # without it the total is rounded first and 94.67 % passes
+show_missing = true
+skip_covered = true
+exclude_also = ['if __name__ == "__main__":']   # script entry; main() itself is tested
+
+# ---------------------------------------------------------------- lint
 [tool.ruff]
-fix = true
-include = ["*.py"]
-src = ["spectrafit"]
-target-version = "py39"
+line-length = 100
+target-version = "py313"              # same as spectrafit-core
+src = ["src", "tests", "tools"]
 
 [tool.ruff.lint]
 select = ["ALL"]
-fixable = ["ALL"]
-extend-ignore = [
-  "E721",
-  "E731",
-  "ANN401",
-  "UP006",
-  "UP007",
-  "PLR0913",
-  "S301",
-  "COM812",
-  "FBT001",  # Boolean type hint positional argument
-  "FBT002",  # Boolean default value positional argument
-  "FBT003",  # Boolean positional value in function call
-  "B018",    # Useless expression
-  "PT011",   # Pytest raises too broad
-  "PT012",   # Pytest raises with multiple statements
-  "PGH003",  # Blanket type ignore
-  "PLW2901", # Redefined loop name
-  "ARG001",  # Unused function argument
-  "PERF203", # Try except in loop
-  "S506",    # Unsafe yaml load
-  "PLR0911", # Too many return statements
-  "PLR0912", # Too many branches
-
+# pydoclint rules are preview-only in ruff 0.17.6; select them by exact code so no other
+# preview rule slips in through ALL (explicit-preview-rules).
+preview = true
+explicit-preview-rules = true
+extend-select = ["DOC102", "DOC201", "DOC202", "DOC402", "DOC403", "DOC501", "DOC502"]
+ignore = [
+    "COM812",                            # conflicts with the ruff formatter
+    "D203",                              # incompatible with D211 (no blank line before class docstring)
+    "D213",                              # incompatible with D212 (summary on first line)
+    "CPY001",                            # licence lives in LICENSE; BSD-3 needs no per-file header
 ]
 
 [tool.ruff.lint.per-file-ignores]
-"spectrafit/**/test_*.py" = [
-  "S101",
-  "PLR2004",
-  "PLC0415", # allow in line import of modules
-  "D102",
-  "D101",
-  "ANN201",
-  "ANN001",
-  "ARG001",
+"src/spectrafit/model/ascii_names.py" = [
+    "RUF001",                            # the name table lists ambiguous Unicode characters on purpose
 ]
-"spectrafit/models/moessbauer.py" = ["N813", "PLR0913"]
-"spectrafit/models/builtin.py" = ["PLR0913"]
-"spectrafit/api/*_model.py" = ["TC001", "TC003"]
-"spectrafit/plugins/rixs_visualizer.py" = ["N803"]
-"spectrafit/plugins/color_schemas.py" = ["RUF012"]
-"spectrafit/plugins/test/test_notebook.py" = ["SLF001"]
+"src/spectrafit/_facade.py" = [
+    "PLC0415",                           # generated: each function imports its step module when called, so `import spectrafit` stays light
+    "PLR0913",                           # generated: one keyword parameter per step field
+]
+"tests/**" = [
+    "S101",                              # pytest uses assert
+    "D103",                              # test names are the documentation
+    "PLR2004",                           # literal expected values are the point of a test
+    "RUF001",                            # tests feed ambiguous Unicode characters to the ASCII guard
+]
+"examples/**" = [
+    "D100",                              # a documented example has no docstring line, to keep it short
+    "INP001",                            # an example script is no package
+]
+"tools/**" = [
+    "T201",                              # tools/ are command-line programs
+    "TID251",                            # repo tools are no door; the argparse ban is for src/; tools.check_no_dataclass still bans dataclasses here
+]
+"tests/test_coverage_gate_golden.py" = [
+    "TID251",                            # it drives the argparse parsers of tools/; tools.check_no_dataclass still bans dataclasses here
+]
 
+[tool.ruff.lint.flake8-tidy-imports]
+ban-relative-imports = "all"
+
+[tool.ruff.lint.flake8-tidy-imports.banned-api]
+"dataclasses".msg = "Dataclasses are forbidden; use pydantic.BaseModel."
+"pydantic.dataclasses".msg = "Dataclasses are forbidden; use pydantic.BaseModel."
+"argparse".msg = "No module imports argparse; doors are generated."
+"click".msg = "The CLI is Typer; no module imports click."
+"yaml".msg = "Human-written files are TOML only; no YAML reader."
+"ruamel".msg = "Human-written files are TOML only; no YAML reader."
 
 [tool.ruff.lint.isort]
-force-single-line = true
-lines-between-types = 1
-lines-after-imports = 2
-known-third-party = ["hatchling.build"]
-required-imports = ["from __future__ import annotations"]
-case-sensitive = true
-combine-as-imports = false
-
-[tool.ruff.lint.pycodestyle]
-max-doc-length = 100
-max-line-length = 100
+known-first-party = ["spectrafit", "tools"]
 
 [tool.ruff.lint.pydocstyle]
 convention = "google"
 
+[tool.ruff.lint.pydoclint]
+ignore-one-line-docstrings = false   # a one-line docstring still needs Returns/Raises
 
-[tool.pytest]
-script_launch_mode = "subprocess"
-minversion = "7.0"
-addopts = [
-  "--cov",
-  "--cov-report=xml:coverage.xml",
-  "--junitxml=junit.xml",
-  "-o",
-  "junit_family=legacy",
-  "--diff-symbols",
-  "--plots",
-  "-vv",
+[tool.ruff.format]
+docstring-code-format = true          # format code examples inside docstrings
+docstring-code-line-length = "dynamic"
+
+# ---------------------------------------------------------------- import contracts (import-linter)
+# `poe lint` runs `lint-imports --no-cache` (a cache would dirty the tree). The contracts say which
+# module may import a library; the layer order is `rrt arch check` in [tool.rrt.architecture].
+# tests/test_import_contracts.py plants a fastmcp import in a copy of src/.
+[tool.importlinter]
+root_package = "spectrafit"
+include_external_packages = true
+
+[[tool.importlinter.contracts]]
+id = "fastmcp-adapter-only"
+name = "fastmcp only in the MCP adapter"
+type = "forbidden"
+source_modules = ["spectrafit"]
+forbidden_modules = ["fastmcp"]
+ignore_imports = ["spectrafit.mcp._adapter -> fastmcp"]
+
+[[tool.importlinter.contracts]]
+id = "typer-adapter-only"
+name = "typer, click, rich and shellingham only in the CLI adapter"
+type = "forbidden"
+source_modules = ["spectrafit"]
+forbidden_modules = ["typer", "click", "rich", "shellingham"]
+ignore_imports = ["spectrafit.cli._adapter -> typer"]
+
+[[tool.importlinter.contracts]]
+id = "anywidget-display-only"
+name = "anywidget, ipywidgets and traitlets only in the two widgets"
+type = "forbidden"
+source_modules = ["spectrafit"]
+forbidden_modules = ["anywidget", "ipywidgets", "traitlets"]
+ignore_imports = [
+    "spectrafit.project.promote_display -> anywidget",
+    "spectrafit.project.promote_display -> traitlets",
+    "spectrafit.show.widget -> anywidget",
+    "spectrafit.show.widget -> traitlets",
 ]
-testpaths = ["spectrafit"]
-markers = [
-  "moessbauer: tests for Mössbauer spectroscopy models",
-  "api: tests for API models",
-  "models: tests for model implementations",
-  "performance: tests that check performance characteristics",
-  "integration: tests that check integration between components",
-  "obsolete: obsolete or end-of-life tests",
+
+[[tool.importlinter.contracts]]
+id = "spectrafit-core-adapter-only"
+name = "spectrafit_core only in the fit engine adapter"
+type = "forbidden"
+source_modules = ["spectrafit"]
+forbidden_modules = ["spectrafit_core"]
+ignore_imports = ["spectrafit.fitting._core -> spectrafit_core"]
+
+# ---------------------------------------------------------------- types
+[tool.ty.environment]
+python-version = "3.13"
+
+[tool.ty.src]
+include = ["src", "tests", "tools"]
+exclude = ["tests/typecheck/seed_only_to_fit.py"]   # negative type test: it must fail ty; tests/test_seed_only_typing.py runs it
+
+[tool.ty.rules]
+all = "error"                         # strict on all of src/
+
+# package.json first: rrt bump reads the canonical version from the first target with a
+# strict semver parser and rejects PEP 440 "2.0.0a0".
+# pyproject.toml then receives the semver spelling (2.0.0-alpha.1), which PEP 440 normalises
+# to 2.0.0a1 in the built metadata.
+# One purpose README per package under src/ (`rrt docs map`); `poe lint` runs
+# `rrt docs map --check`, which compares each README with the block it would generate (rrt 2.0.0
+# has no docs map lock); `poe layout` regenerates them and the tree snapshot.
+# ---------------------------------------------------------------- architecture skeleton (rrt arch)
+# The eight activity units between the door `mcp` and the foundation, as one table:
+# `rrt arch check --strict` in `poe lint` reports a unit that is missing, a package nobody
+# declared, a missing README, an existing unit left out of `layers`, and an import against the
+# layer order. It is the only layer check: high to low, `|` makes siblings
+# independent. Accepted findings live in .rrt/architecture.baseline.toml,
+# which only shrinks. `layers` names only the units that exist; a new unit is placed here.
+[tool.rrt.architecture]
+root = "src/spectrafit"
+# `_design_tokens.py`: the colours and fonts used by reports, plots and the terminal.
+top_level_files = ["__init__.py", "__main__.py", "_design_tokens.py", "_facade.py", "errors.py", "expr.py", "py.typed", "README.md"]
+# `report` is above `synthetic`, and `show` stands beside it. `sdk` is a unit without
+# steps. `assess` is between `fit` and the units above it: it imports `fit` and `project`.
+# `modules` holds the technique modules on top of the eight units, a unit without steps.
+layers = [
+    "mcp | cli | notebook",
+    "modules",
+    "report",
+    "show | synthetic | sdk | expr",
+    "assess",
+    "fit",
+    "prepare | read",
+    "model | project",
+    "steps | schema | signal",
+    "errors",
 ]
 
-[tool.coverage.report]
-exclude_lines = [
-  "pragma: no cover",
-  "def __repr__",
-  "if TYPE_CHECKING:",
-  "raise NotImplementedError",
-  "if __name__ == .__main__.:",
-  "pass",
-  "\\.\\.\\.",
-  "if again == \"y\":",
-  "__status__.yes_no()",
+[tool.rrt.architecture.required_files]
+door = ["__init__.py", "README.md"]
+unit = ["__init__.py", "README.md"]
+foundation = ["__init__.py", "README.md"]
+
+[[tool.rrt.architecture.units]]
+name = "mcp"
+role = "door"
+
+[[tool.rrt.architecture.units]]
+name = "cli"
+role = "door"
+
+# The notebook views: the mime bundle of every result type, registered by the door.
+[[tool.rrt.architecture.units]]
+name = "notebook"
+role = "door"
+
+# `model` comes first among the units: `rrt arch new --check-templates` renders unit-bound
+# kinds against the first unit with role "unit", and only an existing unit is a fair sample.
+[[tool.rrt.architecture.units]]
+name = "model"
+
+[[tool.rrt.architecture.units]]
+name = "read"
+package = "reading"
+prefix = "read"
+
+[[tool.rrt.architecture.units]]
+name = "prepare"
+package = "prep"
+prefix = "prep"
+
+[[tool.rrt.architecture.units]]
+name = "fit"
+package = "fitting"
+prefix = "fit"
+
+[[tool.rrt.architecture.units]]
+name = "assess"
+
+[[tool.rrt.architecture.units]]
+name = "show"
+
+[[tool.rrt.architecture.units]]
+name = "report"
+
+[[tool.rrt.architecture.units]]
+name = "project"
+
+[[tool.rrt.architecture.units]]
+name = "synthetic"
+
+[[tool.rrt.architecture.units]]
+name = "sdk"
+
+# The technique modules: above every unit and below the doors, so a module can use
+# all eight units and no door.
+[[tool.rrt.architecture.units]]
+name = "modules"
+
+# The expression namespace `spectrafit.expr` (alias `sx`): one module above `model`, whose
+# tracer it re-exports; `sf` is the facade only.
+[[tool.rrt.architecture.units]]
+name = "expr"
+module = "expr"
+
+[[tool.rrt.architecture.units]]
+name = "steps"
+role = "foundation"
+
+[[tool.rrt.architecture.units]]
+name = "schema"
+role = "foundation"
+
+[[tool.rrt.architecture.units]]
+name = "signal"
+role = "foundation"
+
+[[tool.rrt.architecture.units]]
+name = "errors"
+module = "errors"
+role = "foundation"
+
+[tool.rrt.docs.map]
+root = "src"
+file_name = "README.md"
+on_conflict = "merge"
+tree_max_depth = 1
+
+[tool.rrt.docs.map.purpose]
+"src/spectrafit" = "SpectraFit 2, a Python application on spectrafit-core. The package is laid out as activity units (read, prepare, model, fit, assess, show, report, project) between the doors (`mcp`, `cli`, the notebook facade `_facade.py`, generated by `poe facade`, and the notebook views `notebook`) and the foundation (`steps`, `schema`, `errors`); `rrt arch check` keeps that order. `errors.py` holds the one `SpectraFitError` hierarchy: every failure a user or agent can act on names the problem and the next step."
+"src/spectrafit/mcp" = "The MCP door: a thin adapter over library types. `_adapter.py` is the only module that imports fastmcp; `_generator.py` turns every registered step into a dry-run tool and a confirm-token commit tool named `<unit prefix>_<kind>`. No domain logic lives here."
+"src/spectrafit/cli" = "The CLI door `sf`: a thin Typer adapter over library types. `_adapter.py` is the only module that imports typer; it builds one group per unit and one command `sf <unit> <kind-with-dashes>` per registered step from the generated table `_manifest.py` (`poe cli-manifest`), so `--help` imports no unit module. Each option is one step field; a command validates its options into the step model and runs it with `door=\"cli\"`. `_commands.py` is the plain-data command table; `_exit_codes.py` is the one closed exit-code table. No domain logic lives here."
+"src/spectrafit/notebook" = "The notebook views: one registered mime bundle per result type, so no result shows as a raw Python repr. `views.py` holds the registry and builds each bundle from the `output_model` JSON the MCP tool returns, `text/plain` and `text/html` always, `image/svg+xml` for a figure, every number through the report unit's one `format_value`; `_render.py` holds the renderers of the step outputs and the five top-level result types. `install` registers the views with a running IPython shell (`%load_ext spectrafit.notebook`). No domain logic lives here."
+"src/spectrafit/assess" = "The assess unit: uncertainty methods beyond the T0 covariance that every fit carries (the T1 bound-aware profile likelihood) and the ArviZ DataTree export of an `UncertaintyResult` (`datatree.py`). The frozen result type itself lives in `project/uncertainty.py`. The export holds no posterior and invents no draws; it needs the optional `arviz` extra and says so when it is missing. `audit.py` is the consistency audit of a project's runs for method breaks (calibration, normalisation, recipe, solver) over typed per-run records with a state digest, and `audit_step.py` its view step. `budget.py` is the uncertainty budget of a run (noise, calibration, background choice, model choice), with its types in `budget_types.py` and its formulas in `budget_rules.py`. Imports `fit` and `project`."
+"src/spectrafit/assess/lenses" = "Lenses: read-only views that judge a stored fit without changing it. `_residuals.py` forms the residual vector of a fit (masked points left out, ascending x, normalised by sigma or by_rms) and the runs test the residual lenses share. `residuals.py` is the residual diagnostics of every report (Q-Q pairs, Jarque-Bera, Ljung-Box, versioned thresholds); `correlation.py` the parameter correlation of a batch ensemble (Pearson matrix, bimodality) and of one fit (covariance ellipses). `residual_spectrum.py` holds the Welch PSD of the residuals and the cross spectral density of two fits' residuals, the only CSD in the package; `filter_response.py` the |H(f)| of every linear filtering step of a recipe on the freqz grid. A lens recomputes its verdict from the stored result at every call and never stores one; the Ljung-Box statistic and its level live in `fitting/autocorrelation.py`, where every fit is judged by them too. Imports `fit` and `project`."
+"src/spectrafit/assess/series" = "Series assessments: quantification from a calibration series, multivariate analysis of a series of spectra and control charts of one scalar result over an ordered group key. `quantification.py` fits the calibration line and computes LOD/LOQ through one limit L = k * sigma / S, with the `ich` (default) and `currie` presets as data. The multivariate methods take one spectrum per row: `principal_components.py` is the PCA by the SVD of the centred matrix, `rank.py` the broken-stick count of significant components, `rotation.py` the varimax rotation of loadings and `clustering.py` k-means from given start centres; `_matrix.py` holds the input checks and the error they share. `control_charts.py` judges a result per group against a declared reference (3 sigma limits, a chi-squared consistency test), gives the individuals and moving-range limits once 20 groups exist, and derives the false-alarm and detection rates from its rule; the beamtime chart is its preset. Library functions only: nothing here is a step."
+"src/spectrafit/fitting" = "The fit unit: the `Engine` port to a least-squares solver, its spectrafit-core implementation (`_core.py`, the only importer of `spectrafit_core`), the typed fit request and result, and the SpectraFit 2 stationarity check reported beside the engine's own verdict. The batch driver `run_batch` with its executors (inline, process pool, Slurm; `batch.py`, `executors.py`), one fit per pixel of a stored map with a report that keeps the pixel coordinates (`map_fit.py`), peak seeding as typed spec patches (`seed.py`, `seed_step.py`), declared model-space designs (`design.py`) and designed start values, a full enumeration and a Sobol multistart (`doe.py`, scipy from the `doe` extra). Imports `model`, `project` and `prep`."
+"src/spectrafit/model" = "The model unit: typed model components with their parameter roles (`components.py`), background variants and the static-subtraction flag (`background.py`), 57Fe doublets and sextets lowered to tied lines (`mossbauer.py`), the expression language and the steps that build models. Expression strings are plain ASCII, and the name table (`ascii_names.py`) tells a user or agent the ASCII spelling of every rejected character. Steps here declare `unit = \"model\"` and get the tool prefix `model_`."
+"src/spectrafit/model/ir" = "The own minimal expression IR `sf-ir`: the four node kinds as frozen value models whose identity is their Merkle key, with the rules construction checks (`nodes.py`), the op table of the 17 v0.1 algebra ops with Array API names, `erf` marked as extension (`ops.py`), and the kernel table: a component is an opaque kernel `op` leaf named after its core kind, with `kernel_partial` for its partial derivative (`kernels.py`). The string door parses ASCII text into nodes and renders nodes in display order (`text.py`); every door refuses an expression over the limits (depth, characters, DAG nodes, flattened terms, constant exponent), judged on the canonical form it is stored in (`limits.py`); `canonical.py` rewrites a tree into its canonical form; `hashing.py` is the expression hash, SHA-256 of the IR version salt and the Merkle key of the canonical root; `document.py` is the JSON form, a hash-consed node list in a fixed order whose hashes are checked on load. The Python door traces a function written with the expression namespace `spectrafit.expr` (alias `sx`) into the same tree and canonicalises it once (`trace.py`); that namespace is `src/spectrafit/expr.py`, a subset of the Array API 2023.12 plus listed extras, classified in a generated table. Components enter both doors through one model context, component id to kernel kind: a bare id such as `peak1` is its kernel leaf, `peak1.center` a scalar parameter leaf (`components.py`). `evaluate.py` evaluates the algebra with numpy by IEEE-754 rules and takes the curve of every kernel leaf from an injected function, spectrafit-core's `evaluate_components` behind `spectrafit.fitting._core.kernel_curves`, and the value of `kernel_partial` from core's analytic kernel Jacobian behind `spectrafit.fitting._core.kernel_partials`, so sf-ir writes no kernel body and no kernel derivative. `derivative.py` differentiates the algebra symbolically on a hash-consed DAG, one interned node per Merkle key, and chains through `kernel_partial` at every kernel leaf. `latex.py` renders a tree as math-mode LaTeX for reports, methods text and SI; no door reads LaTeX. It has no runtime dependency on a computer algebra system."
+"src/spectrafit/model/reference_values" = "Published physical reference values as typed records: `records.py` holds the types and explains the sign of an isomer shift, `moessbauer.py` the 13 values for 57Fe of a national laboratory, `literature.py` one measured number of a journal article, quoted with its source and page, `lookup.py` finds a record by its id. No fit, step or door reads this package."
+"src/spectrafit/model/templates" = "The template library of the model unit: a `Template` is a named `FitModel` whose every value carries a `ValueSource` and whose components say whether they are taken from the literature (`library.py`). Module-shipped templates resolve by name without copying; user templates are JSON files in an explicit user directory. Spin-orbit doublets and multiplets lower to plain peaks plus typed ties (`multiplet.py`); `ti_2p.py` ships the Ti 2p doublet of titanium oxide and `techniques.py` the starting values of the XAS, XES, RIXS and Moessbauer modules."
+"src/spectrafit/project" = "The project unit: the object store, content hashes, frozen and nullable arrays, the L0-L3 tier documents with their typed metadata and notes (`metadata.py`), measurement conditions with sigma (`conditions.py`), the stored covariance and `corr` (`uncertainty.py`), the CSV export of a result (`csv_export.py`), the stored map of one spectrum per pixel (`maps.py`), the append-only annotation log, the write approval flow (confirm tokens in `approval.py`, dry run and commit in `operations.py`, the operation log file of a bound project in `operation_log.py`), the bound project (`session.py`: its `.spectrafit/` layout, `init_project`, `open_project`, `ProjectSession` and `resolve_step_paths`), external data listed in a manifest, read in place and hash-checked (`external_data.py`), the sameness of two signals by named aspect (`sameness.py`) and the value(sigma) formatter that every renderer shares (`numbers.py`); `source.py` binds the object store as the `FetchDocument` a door passes to steps; `home.py` resolves the user-level folder (`SPECTRAFIT_HOME`, then `XDG_DATA_HOME`, then `~/.spectrafit`). `settings.py` is the one precedence of effective settings (explicit argument, `SPECTRAFIT_<UNIT>_<NAME>`, the project's `spectrafit.toml`, the user folder's `settings.toml`, built-in default) with the value and source of each; a setting that changes a number is never read from the environment or a file and is refused there with a typed error; `sf config show`, `sf.settings()` and the `spectrafit://project/settings` resource only render it. Imports only from `steps`, `schema` and `errors`."
+"src/spectrafit/sdk" = "Provisional public API for plugin authors, a unit without steps; it is not an activity unit and adds no plugin contract. `testing.py` re-exports `compare_signals`, `compare_stored`, `assert_signal_equal`, `SamenessCheck` and `MixedEpochsError` unchanged from `project/sameness.py`, so a plugin test judges the sameness of two signals as the replay gate does. Imports only `project.sameness`."
+"src/spectrafit/modules" = "The technique modules on top of the eight activity units, a package without steps and without door code. `contract.py` holds `TechniqueModule`, six slots of typed data: kernels (required), readers, prep recipes, starting values and constraints, report lenses, and example data with tests; each slot holds values the existing steps take. `registry.py` registers a module that meets the contract, refuses any other with `ModuleContractError` naming the slot, and lists every installed module with its six slots (`module_entries`). `recipes.py` is a prep recipe without data (PrepSteps with inputs by position) and `examples.py` runs an example of a module through its own slots (`run_example`). `xas.py`, `xes.py` and `rixs.py` are the three reference modules; RIXS fits 1-D cuts; `rixs_map.py` makes them from a stored plane (energy transfer, normalisation, cuts, figure). `image_start.py` finds start values for the peaks of an image with the optional extra `spectrafit[image]`. `loss_axis.py` finds the elastic line of a spectrum and gives the zero of its energy-loss axis with its uncertainty; `detector_axis.py` is the imaging correction of a planar detector, the energy of each pixel from elastic lines at several incident energies. `mossbauer.py` is the Moessbauer module of 57Fe and `mossbauer_sites.py` its numerics: the velocity calibration on alpha-iron and the isomer shift, splittings and field of a fit with typed warnings, each field with its conversion constant, and the comparison of several site models of one spectrum. `stacked.py` fits a series of 1-D spectra together, on an energy-loss axis (RIXS) or without one (MCD), and carries the uncertainty of the zeros into the parameters. Imports every unit, never a door."
+"src/spectrafit/prep" = "The prepare unit: PrepSteps that turn a stored L0/L1 signal, named by content hash, into a prepared signal. `base.py` is the prep pump: the input check, lineage, units, conditions, metadata, mask and preview (one input or several) every PrepStep shares; each step's numerics are a pure module-level function, and `union.py` holds the closed PrepStep union and the TOML reader. The steps: `time.py` (ShiftT0, ChirpCorrect), `mask.py` (Mask: blank, never delete), `smooth.py` (Smooth with the equivalent FWHM), `regrid.py` (Regrid: linear and block binning) and `merge.py` (Merge with per-point scan count and Birge ratio); `velocity.py` (CalibrateVelocity: a velocity axis corrected with a calibration on alpha-iron); `interpolation.py` is the linear interpolation with sigma and mask that Regrid and Merge share. `background_slot.py` (SubtractBackground) is a contract slot that refuses to run in this version. Every preparation a fit can depend on is a PrepStep; steps declare `unit = \"prepare\"` and get the tool prefix `prep_`. Imports `model`, `project`, `signal` and the foundation."
+"src/spectrafit/synthetic" = "Public, seeded synthetic signals with their recorded truth and provenance, for tutorials, tests and the coverage gate. Sits above `fit`: truth curves come from `Engine.evaluate`. Same seed, same bytes on one platform class."
+"src/spectrafit/reading" = "The read unit: library functions that turn the bytes of a data file into L0 `RawSignal`s. `columns.py` reads delimited text in column or row orientation with typed `ColumnsOptions`, capped at `MAX_TABLE_BYTES` and `MAX_TABLE_ROWS` (`TableTooLargeError`); `axis_check.py` warns when the axis of a table looks like the wrong column, and changes nothing; `long.py` converts between long-format XYZ tables and rectangular `Grid2D` maps and cuts a map into signals; `stats.py` computes load statistics once per file content hash and reader options in a `ReadSession`; `digitized.py` holds `DigitizedSignal`, digitized data with its provenance and a derived noise model; `hdf5.py` opens an HDF5 or NeXus file in its own child process (`open_hdf5`: bytes over a pipe, hash computed by the caller, deadline, CPU and memory limits, `Hdf5ProcessError`), whose handle explains the file (`data_explain`: tree, shapes, dtypes, attributes, previews, NXdata signals, links listed and never followed) and reads one line of a signal as a typed hyperslab (`read_hyperslab`, selection kept in the read-time metadata); `nexus.py` holds those reads as private in-process functions and their capped options, run only in the child (`_hdf5_child.py`) and by tests on synthetic files, through the optional `hdf5` extra; HDF4 is not supported; `hdf5_step.py` is the view step `ExplainHdf5` (`sf read explain-hdf5`) behind the `hdf5` extra, which checks the extra in the calling process and raises `Hdf5ExtraMissingError` with the one install hint of every door; `result_h5.py` holds the compression default for HDF5 result arrays; `pdf_tables.py` reads published parameter tables from a PDF's text layer or by OCR; pdfminer parses only in a child process (`_pdf_text.py`, bounded inside by `_pdf_guard.py`), which also builds each page's table, so no glyph reaches the caller, and PDFium renders only in another (`_pdf_render.py`), both with the frames and limits of `_child.py`, and a child's refusal crosses as a typed kind whose text the caller writes (`_pdf_refusal.py`). `kimopack.py` and `skultrafast.py` read the time-resolved files of KiMoPack (`.SIA` text and the HDF5 project, an assumed layout) and of skultrafast (text) as one signal per delay by parsing the bytes, never importing either package (`timeresolved.py` holds their shared options, units and caps); the HDF5 project is read in the `open_hdf5` child, whose in-process pandas-frame read is `_kimopack_hdf5.py`. `detector_map.py` reads a table of detector pixels by column name into a stored map; `detector_spectrum.py` reads reduced spectra of a planar detector in two text layouts, pixel and counts, and a tagged text with a `<DATA>` block. The readers take bytes (or a stream) and open no file; the HDF5 child and the two PDF children are the only subprocesses. Imports `project`, `signal` and the foundation."
+"src/spectrafit/show" = "The show unit: figures as data. A `FigureSpec` is the resolved figure: physical size, ticks, limits, number formats, decimated data and colours are numbers in it, built from at most eight primitive layer kinds. Builders turn a theme-free `FigureDraft` plus a target into a `FigureSpec`, and `equation_text` writes an equation with its fitted values as a `Text` layer; the matplotlib renderer draws it for the CLI and all static export. `widget.py` is the notebook renderer: `figure_view` gives an anywidget whose front end is the d3 bundle built from `plotlib/` by `npm run bundle` into the generated `_widget_esm.py` (base64 lines, sha256 and the licences of the bundled d3 modules); it draws the spec's limits and ticks as given, never its own. `corner.py` draws the corner plot of a parameter ensemble and the covariance ellipses of one fit from the correlation lens. Imports `assess`, `fit`, `prepare` and the units below them."
+"src/spectrafit/signal" = "Coordinates: `_coords.py` is the one module that decides whether an axis is uniform and turns a coordinate into an index, with one documented tie rule; the window, bracket, union-grid and mask-run helpers of the prepare steps live there too. `integral.py` is the sum and the trapezoid integral over a range with their sigma, `roots.py` every root of a polynomial with its multiplicity. Imports only `errors`."
+"src/spectrafit/report" = "The report unit: text for numbers a renderer shows. `numbers.py` re-exports `format_value`, the one rule for the digits of a value that comes with an uncertainty, from `project/numbers.py`, so the renderers here and the figure annotations of `show` call one function; the CSV export never calls it and keeps full precision. `build.py` is the one report builder every door calls, reached from the doors through the view step `build_step.py`: a `FitResult` becomes a `Report` (`model.py`) that carries the consistency audit the build runs first on the bound project's runs and refuses when stale (`StaleAuditError`) and the |H(f)| of every filtering step of the recipe, rendered by `renderers.py` as Markdown, single-file HTML, notebook and JSON oracle, with long-format parameter and statistics CSV tables (`tables.py`) and a bundle with `checksums.sha256`, provenance and a hashed environment lockfile (`bundle.py`). `orient.py` holds the long-format results table (`LongTable` of `LongRow`s on declared `Levels`: one row per item, quantity and sigma method with value, sigma or a no-sigma reason, unit, status and provenance id) and `orient(lattice, OrientSpec)`, the one op that turns it into a wide face and back exactly, with a pure-Python reference engine, the pyarrow engine of the optional `pyarrow` extra or the polars engine of the optional `polars` extra (`PyarrowExtraMissingError` and `PolarsExtraMissingError` name the extra when missing); `pivot` and `unpivot` only build specs (in memory, not stored). Figures belong to the show unit. The data folder `fonts/` holds the standalone report's IBM Plex Sans and JetBrains Mono (subset) woff2 files with their SIL OFL 1.1 licence texts, inlined by `_style.py` as data URIs and pinned by sha256 in its README. Imports `fit`, `model`, `project` and the foundation."
+"src/spectrafit/report/longhand" = "Longhand export: a committed ledger target (a raw signal, a prepared signal or a fit result, `targets.py`) as documented, hard-coded Python. `export.py` holds the one handler every door calls, `export_longhand`, and the writer `write_longhand` (into the project's `longhand` folder, never over a file, never through a link). `program.py` turns the target's lineage into a typed program (`ir.py`) of either flavour: `api` calls SpectraFit's public names and reproduces the stored ResultDigest; `standalone` uses only NumPy, SciPy and the standard library, with the NumPy reference of every kernel it exports (`references.py`; `true_voigt` is refused). `unexposed_references.py` and `kinetic_references.py` hold the references of core kernels that no component builds; only tests call them. `emit.py` writes every code cell as `ast` nodes rendered by `ast.unparse`, never as a string template; `layout.py` joins the cells as a jupytext percent script (`.py`) or an nbformat 4.4 notebook (`.ipynb`). Inputs inside the project are named relative to the project root and outside it by absolute path, each checked by sha256 before any read. `step.py` is the view step `LonghandExport` the CLI, the notebook facade and the MCP tool are generated from; every generated door reaches it through the library runner `run_view_step`. Imports `fit`, `model`, `project`, `read`, `report.verify` and the foundation."
+"src/spectrafit/schema" = "The shared kernel for stored documents: SchemaVer versions, RFC 8785 canonical JSON, the document base class with its registry and migrations, and the reader and writer that keep unknown keys of newer documents. Imports nothing from other spectrafit packages except `errors`."
+"src/spectrafit/steps" = "Typed steps: the `Step` base class, the registry, the unit tables, `FetchDocument`, the function a door passes to `Step.run` to read stored documents by content id, and `Door`, the door a caller injects into `Step.run` beside it (never a step field). A new step is one module in the package of its activity unit with one `@register_step` class that names the unit; every door generates its entry point from the step model. This package holds no steps."
+
+[[tool.rrt.version_targets]]
+path = "package.json"
+kind = "package_json"
+ci_format = "semver_pre"
+
+[[tool.rrt.version_targets]]
+path = "pyproject.toml"
+kind = "pep621"
+ci_format = "pep440"
+
+[tool.poe]
+executor = { type = "uv", locked = true }
+
+[tool.poe.tasks.lint]
+help = "ruff, ty and the repo scanners; runs all, fails if any fails"
+ignore_fail = "return_non_zero"
+sequence = [
+    "ruff check",
+    "ruff format --check",
+    "ty check",
+    "python -m tools.check_no_dataclass src tools tests",
+    "python -m tools.check_docstrings src tools",
+    "python -m tools.check_no_any src tools tests",
+    "lint-imports --no-cache",
+    "python -m tools.gen_doors --check",
+    { shell = "python -m tools.check_schemas ${SCHEMA_BASE:+--base \"$SCHEMA_BASE\"}" },
+    "rrt docs map --check",
+    "rrt arch check --strict",
+    "rrt arch new --check-templates",
+    "python -m tools.release_names",
 ]
-skip_covered = true
-show_missing = true
+default_item_type = "cmd"
 
-[tool.mypy]
-plugins = ["pydantic.mypy", "numpy.typing.mypy_plugin"]
-follow_imports = "silent"
-warn_redundant_casts = true
-warn_unused_ignores = true
-disallow_any_generics = true
-check_untyped_defs = true
-no_implicit_reexport = true
-disallow_untyped_defs = true
-pretty = true
-show_error_context = true
-show_error_codes = true
-exclude = "**/test/test_*.py"
+[tool.poe.tasks.schema-write]
+help = "Regenerate schemas/*.schema.json after a model change; refuses a SchemaVer bump that is too small"
+cmd = "python -m tools.check_schemas --write"
 
-[tool.pydantic-mypy]
-init_forbid_extra = true
-init_typed = true
-warn_required_dynamic_aliases = true
-warn_untyped_fields = true
+[tool.poe.tasks.golden-renew]
+help = "Renew tests/golden/numerics/prep.json and prep-fits.json for this platform class; refuses changed numbers unless NUMERICS_EPOCH was bumped; after a bump also re-pin the digest goldens in tests/test_operation_digest.py and run `uv run --locked python -m tests.replay.digests`"
+cmd = "python -m tools.numerics_golden --renew"
+
+[tool.poe.tasks.layout]
+help = "Regenerate the purpose READMEs and the tree snapshot after adding, moving or removing files"
+sequence = [
+    "rrt docs map",
+]
+default_item_type = "cmd"
+
+[tool.poe.tasks.cli-manifest]
+help = "Regenerate src/spectrafit/cli/_manifest.py, the command table of the sf CLI, from the step registry; `poe lint` fails on drift"
+cmd = "python -m tools.gen_doors --target cli"
+
+[tool.poe.tasks.facade]
+help = "Regenerate src/spectrafit/_facade.py, the typed sf.<kind> notebook functions, from the step registry; `poe lint` fails on drift"
+cmd = "python -m tools.gen_doors --target facade"
+
+[tool.poe.tasks.ocr-doctor]
+help = "Check the external tesseract program for the PDF OCR path: poe ocr-doctor [--lang LANG ...] (default eng) prints its path, version, language data folder and languages; exit 1 when the program, a call or a required language is missing, 2 on a usage error; tesseract is never bundled"
+cmd = "python -m tools.ocr_doctor"
+
+[tool.poe.tasks.fmt]
+help = "Apply ruff fixes and formatting"
+sequence = [
+    "ruff check --fix",
+    "ruff format",
+]
+default_item_type = "cmd"
+
+[tool.poe.tasks.test]
+help = "pytest with branch coverage (floor in [tool.coverage.report]) and JUnit to reports/junit.xml and reports/junit-serial.xml: a parallel pass (pytest-xdist, -n auto), a serial pass for the tests marked serial, one combined coverage report, then the golden numerics check, which prints the worst cross-class ratio per float field when the platform class is not stored, then poe doctest; the slow fuzz tests are poe fuzz, the full replay poe replay"
+sequence = [
+    "pytest -n auto --dist loadgroup --cov --cov-fail-under=0 --junitxml=reports/junit.xml -m 'not fuzz and not replay and not serial and not nightly'",
+    "pytest --cov --cov-append --cov-fail-under=0 --junitxml=reports/junit-serial.xml -m 'serial and not fuzz and not replay and not nightly' tests/test_code_proposals.py tests/test_ledger_lock.py tests/test_read_hdf5_serial.py tests/test_replay.py",
+    "coverage report",
+    "python -m tools.numerics_golden",
+    { ref = "doctest" },
+]
+default_item_type = "cmd"
+
+[tool.poe.tasks.doctest]
+help = "Run the docstring examples of src/spectrafit (--doctest-modules, flags in doctest_optionflags); a module whose optional extra is missing is skipped with its reason (tools/doctest_extras.py); JUnit to reports/junit-doctest.xml"
+cmd = "pytest --doctest-modules --import-mode=importlib -p no:cacheprovider -p tools.doctest_extras --junitxml=reports/junit-doctest.xml src/spectrafit"
+
+[tool.poe.tasks.fuzz]
+help = "Reader fuzz tests alone, with JUnit to reports/junit-fuzz.xml; --profile fuzz-short (500 examples) or fuzz-long (10000); a failure is printed at once and again at the end (tools/fuzz_report.py)"
+cmd = "pytest -m fuzz -p tools.fuzz_report --hypothesis-profile=${profile} --no-cov --junitxml=reports/junit-fuzz.xml"
+args = [{ name = "profile", options = ["--profile"], default = "fuzz-short", help = "Hypothesis profile from tests/conftest.py" }]
+
+[tool.poe.tasks.replay]
+help = "Full fresh-process replay: 105 fits, 3 processes each; SPECTRAFIT_REPLAY_REPORT=<path> keeps the record"
+cmd = "pytest -m replay --no-cov"
+
+[tool.poe.tasks.ts]
+help = "Type-check the TypeScript plot library (needs `npm ci` first)"
+cmd = "npx --no-install tsc --noEmit"
+
+[tool.poe.tasks.release-check]
+help = "The version has an allowed name, and the release notes state the break with v1 and the pin; runs both, fails if one fails"
+ignore_fail = "return_non_zero"
+sequence = [
+    "python -m tools.release_names",
+    "python -m pytest -q -p no:cacheprovider tests/test_package.py::test_the_release_notes_state_the_break_with_v1_and_the_pin",
+]
+default_item_type = "cmd"
+
+[tool.poe.tasks.build]
+help = "Build sdist and wheel into dist/, if the version may appear at the target: poe build [--target pypi|testpypi]"
+sequence = [
+    "python -m tools.release_names --target ${target}",
+    "uv build --clear --out-dir dist",
+]
+default_item_type = "cmd"
+args = [{ name = "target", options = ["--target"], default = "pypi", help = "where the files would go; a state 2.0.0aN.devM is for testpypi only" }]
+
+[tool.poe.tasks.check-metadata]
+help = "Check the metadata of the sdist and the wheel in dist/ with the version of twine that uploads them"
+shell = "uvx --exclude-newer 2026-12-01 --from twine==7.0.0 --with packaging==26.2 twine check --strict dist/*.tar.gz dist/*.whl"
+
+[tool.poe.tasks.compare-package]
+help = "Compare the wheel and the sdist in dist/ with the commit they were built from, file by file: poe compare-package [--commit REV (HEAD)]; a changed tracked file in the checkout is a finding"
+cmd = "python -m tools.compare_package --commit ${commit} dist"
+args = [{ name = "commit", options = ["--commit"], default = "HEAD", help = "the commit the files were built from" }]
+
+[tool.poe.tasks.dist]
+help = "Build sdist and wheel into dist/"
+sequence = [
+    "build",
+]
+
+[tool.poe.tasks.hooks]
+help = "Install the git hooks of .pre-commit-config.yaml"
+sequence = [
+    "pre-commit install",
+]
+default_item_type = "cmd"
+
+[tool.poe.tasks.check]
+help = "Full local gate: lint, ts, test, release-check, dist"
+sequence = [
+    "lint",
+    "ts",
+    "test",
+    "release-check",
+    "dist",
+]

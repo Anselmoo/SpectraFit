@@ -1,0 +1,1 @@
+{"name":"flat","spec":{"axis":{"hi":1,"lo":0,"n":7,"unit":"eV"},"model":{"components":[{"c":{"max":null,"min":null,"value":2,"vary":true},"id":"c","kind":"constant"}]},"noise":{"kind":"gaussian","sigma":0.1},"schema_version":1,"seed":7,"value_unit":"a.u.","x_jitter":0}}

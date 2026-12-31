@@ -1,0 +1,11 @@
+"""Errors of the `${unit}` unit.
+
+Each is a `SpectraFitError` a user or agent can act on: the message names the problem and
+the next step, and it is client-safe.
+"""
+
+from spectrafit.errors import SpectraFitError
+
+
+class ${Name}Error(SpectraFitError, ${builtin}):
+    """The `${name}` failure of the `${unit}` unit."""

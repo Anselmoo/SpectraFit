@@ -1,0 +1,3 @@
+record,name,value,sigma,sigma_method,unit,provenance,sigma_withheld,conditional_on,dependency,dependency_withheld
+parameter,g.amplitude,50.0,0.125,engine_covariance,counts,0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef,,,0.25,
+parameter,g.center,710.5,,,eV,0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef,,,,fixed

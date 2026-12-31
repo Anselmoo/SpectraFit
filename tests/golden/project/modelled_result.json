@@ -1,0 +1,1 @@
+{"body":{"operation":{"digest":"sha256:3333333333333333333333333333333333333333333333333333333333333333","name":"fit"},"parameters":[{"name":"center","sigma":0.05,"unit":"eV","value":7112.25},{"name":"width","unit":"eV","value":1.5}],"parents":["sha256:e48e4eedda03f375b75495627f5daa667e61d069ce1f540d6badf88a349c0bc7"]},"doc_type":"modelled_result","schema_version":"1-0-0"}

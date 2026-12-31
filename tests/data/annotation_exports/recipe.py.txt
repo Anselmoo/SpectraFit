@@ -1,0 +1,9 @@
+"""A SpectraFit recipe in notebook notation; run it in the folder of its project."""
+
+from pathlib import Path
+
+import spectrafit as sf
+from spectrafit.prep.smooth import MovingAverage
+
+project = sf.open_project(Path("."))
+smooth = sf.smooth(source='sha256:e9e0d1fd094518dd5a407ad01826607dd4fd8b9146aee08d746a8667bd96eba4', method=MovingAverage(window=3), project=project)

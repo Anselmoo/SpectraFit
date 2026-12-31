@@ -1,0 +1,106 @@
+{
+ "classes": {
+  "v2-linux-glibc2.35-x86_64-numpy2.5.5-scipy-openblas0.3.34.237.2+py3.13.13+cpu-x86_v3+core0.2.0a1.93b394bf01cd": {
+   "gaussian": {
+    "chi2": "0x1.897947f6d516cp+9",
+    "names": [
+     "peak.amplitude",
+     "peak.center",
+     "peak.sigma",
+     "bg.c"
+    ],
+    "optima": [
+     0
+    ],
+    "sigma": [
+     "0x1.8569ffe975782p-6",
+     "0x1.7ef5e5a31fb69p-8",
+     "0x1.a52f759366537p-8",
+     "0x1.ef334db7699f2p-8"
+    ],
+    "theta": [
+     "0x1.17ec130786ff7p+2",
+     "0x1.bc40082cfd6dcp+12",
+     "0x1.ef7f8db15797dp-1",
+     "0x1.4737c489532bap+3"
+    ]
+   },
+   "lorentzian": {
+    "chi2": "0x1.0dfe63046ff71p+6",
+    "names": [
+     "peak.amplitude",
+     "peak.center",
+     "peak.sigma",
+     "bg.c"
+    ],
+    "optima": [
+     0
+    ],
+    "sigma": [
+     "0x1.d4dd472963efap-6",
+     "0x1.64a1480feee6bp-8",
+     "0x1.42d6f19eddabfp-7",
+     "0x1.32e977efbf5b5p-7"
+    ],
+    "theta": [
+     "0x1.417c3d53e40a3p+2",
+     "0x1.bc4001a3426e9p+12",
+     "0x1.fee03fe55058dp-1",
+     "0x1.3fa11ee7e0571p+3"
+    ]
+   },
+   "two_optima": {
+    "chi2": "0x1.7b239d87820e2p+13",
+    "names": [
+     "peak.amplitude",
+     "peak.center",
+     "peak.sigma",
+     "bg.c"
+    ],
+    "optima": [
+     0,
+     1,
+     0,
+     1
+    ],
+    "sigma": [
+     "0x1.5d9e72eab9923p-5",
+     "0x1.2bd136c749af6p-8",
+     "0x1.dc3fd96b7393bp-8",
+     "0x1.ee32de3699d10p-8"
+    ],
+    "theta": [
+     "0x1.2d155a1bd8dd3p+2",
+     "0x1.bc0010314216bp+12",
+     "0x1.0d3431e9c1f4ep-1",
+     "0x1.52f28bd100809p+3"
+    ]
+   },
+   "width_at_bound": {
+    "chi2": "0x1.80d0eab9f1594p+9",
+    "names": [
+     "peak.amplitude",
+     "peak.center",
+     "peak.sigma",
+     "bg.c"
+    ],
+    "optima": [
+     0
+    ],
+    "sigma": [
+     "0x1.70d5d9423a0acp-6",
+     "0x1.bbab7e85ff89bp-8",
+     "nan",
+     "0x1.09518b251d86bp-7"
+    ],
+    "theta": [
+     "0x1.28ceeb7d19735p+2",
+     "0x1.bc3ffca14ab92p+12",
+     "0x1.4cccccccccccdp+0",
+     "0x1.3aa9584fcad3ap+3"
+    ]
+   }
+  }
+ },
+ "numerics_epoch": 6
+}

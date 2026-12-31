@@ -1,0 +1,17 @@
+{
+  "provenance": {
+    "request_digest": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+    "engine_name": "stub",
+    "engine_version": "0.1",
+    "spectrafit_version": "2.0.0a1",
+    "epoch": 1
+  },
+  "environment": {
+    "python": "3.13.0",
+    "platform": "TestOS-1.0-x86_64",
+    "spectrafit": "2.0.0a1",
+    "spectrafit_core": "0.9.1",
+    "numpy": "2.4.0",
+    "pydantic": "2.13.0"
+  }
+}

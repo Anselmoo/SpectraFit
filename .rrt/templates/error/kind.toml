@@ -1,0 +1,11 @@
+description = "The first error class of one unit, in <unit package>/errors.py: a SpectraFitError with its builtin base."
+requires_unit = true
+next_steps = [
+    "Each unit has one errors.py, so this kind renders once per unit; add later classes there by hand, each with its own test. Never pass --force here: it overwrites errors.py.",
+    "Add the class to the pinned set in tests/test_error_hierarchy.py (test_the_scan_finds_every_defined_exception); that test is red until then.",
+    "Pick the builtin base that fits (ValueError for bad input, RuntimeError for a failed operation) and change it in the class and its test.",
+    "Raise it with a client-safe problem and next step: no absolute paths, no raw OS text, caller text through `shorten()`.",
+]
+
+[variables]
+builtin = "ValueError"

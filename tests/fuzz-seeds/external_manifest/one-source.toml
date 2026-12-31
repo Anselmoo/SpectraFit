@@ -1,0 +1,11 @@
+schema = "spectrafit.data-sources"
+schema_version = "1-0-0"
+root_env = "SPECTRAFIT_DATA_ROOT"
+root_default = "/data/research"
+
+[[source]]
+id = "source-1"
+paper = "synthetic2026"
+path = "source-a/run-1"
+files = 1
+bytes = 1

@@ -1,0 +1,25 @@
+section,key,value
+statistics,n_points,81
+statistics,n_varied,1
+statistics,dof,5
+statistics,rss,2.5
+statistics,chi2,2.5
+statistics,reduced_chi2,0.5
+statistics,success,True
+statistics,message,converged: <tol> & done
+statistics,n_iterations,7
+statistics,n_evaluations,
+statistics,engine_name,stub
+statistics,engine_version,0.1
+statistics,stationarity_passed,True
+statistics,predicted_decrease,0.0
+statistics,tau,1e-06
+statistics,at_rest_here,At rest here: no small change of the parameters lowers chi-squared noticeably. This does not say that it is the best minimum.
+provenance,request_digest,0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
+provenance,engine_name,stub
+provenance,engine_version,0.1
+provenance,spectrafit_version,2.0.0a1
+provenance,epoch,1
+report,title,Pinned <fit> | _report_
+report,format_version,7
+report,door,cli
