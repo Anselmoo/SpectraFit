@@ -29,6 +29,8 @@ import re
 import shutil
 import signal
 import subprocess
+import sys
+import time
 from collections.abc import Callable, Generator, Mapping
 from contextlib import contextmanager
 from pathlib import Path
@@ -901,6 +903,8 @@ def _ops_of(tree: Node) -> set[str]:
 def _deadline(seconds: float, label: str) -> Generator[None]:
     """Fail the running test once a wall-clock deadline passes (SIGALRM, main thread).
 
+    Windows has no such signal: there the work runs to its end, and the test fails afterwards.
+
     Args:
         seconds (float): The deadline.
         label (str): What runs, for the failure message.
@@ -908,9 +912,15 @@ def _deadline(seconds: float, label: str) -> Generator[None]:
     Yields:
         None: While the deadline runs.
     """
+    late = f"{label} ran past its {seconds} s deadline"
+    if sys.platform == "win32":
+        started = time.monotonic()
+        yield
+        assert time.monotonic() - started <= seconds, late
+        return
 
     def _expire(_signum: int, _frame: FrameType | None) -> None:
-        pytest.fail(f"{label} ran past its {seconds} s deadline")
+        pytest.fail(late)
 
     previous = signal.signal(signal.SIGALRM, _expire)
     signal.setitimer(signal.ITIMER_REAL, seconds)

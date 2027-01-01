@@ -10,7 +10,9 @@ cannot be written or read leaves the read committed, with a warning; a fit by la
 reports it as a typed error.
 """
 
+import io
 import logging
+import os
 import shlex
 from pathlib import Path
 from typing import Final, Literal
@@ -129,6 +131,33 @@ def test_a_fallback_label_another_signal_carries_is_not_advertised(
     assert "next: sf fit fit --source b.csv --model" in out
     session = open_project(root, policy=PathPolicy.LOCATE)
     assert [signal.label for signal in labelled_signals(session)] == ["column_2", "column_2"]
+
+
+def test_the_index_has_the_same_line_ends_on_every_system(
+    root: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """A file opened as text without a word about line ends gets those of Windows there."""
+    real = os.fdopen
+
+    def as_on_windows(
+        handle: int,
+        mode: str = "r",
+        *,
+        encoding: str | None = None,
+        newline: str | None = None,
+        closefd: bool = True,
+    ) -> io.IOBase:
+        ends = "\r\n" if newline is None and "b" not in mode else newline
+        opened = real(handle, mode, encoding=encoding, newline=ends, closefd=closefd)
+        assert isinstance(opened, io.IOBase)
+        return opened
+
+    monkeypatch.setattr(label_index.os, "fdopen", as_on_windows)
+    (root / "a.csv").write_text(_table("energy,A", ",", 1), encoding="utf-8")
+    _out(capsys, root, "a.csv", COMMA)
+    written = (root / STATE_FOLDER / LABELS_FILE).read_bytes()
+    assert written.endswith(b"}\n")
+    assert b"\r" not in written
 
 
 def test_a_whitespace_header_shorter_than_the_table_names_no_column_by_position() -> None:

@@ -9,7 +9,6 @@ operation log says whether a user was asked.
 import asyncio
 import json
 import os
-import pty
 import select
 import subprocess
 import sys
@@ -234,6 +233,10 @@ def _at_terminal(args: list[str], answer: str) -> tuple[int, str]:
     Returns:
         tuple[int, str]: The exit code and everything it wrote.
     """
+    if sys.platform == "win32":
+        pytest.skip("Windows has no pseudo-terminal")
+    import pty  # noqa: PLC0415  # not on Windows
+
     master, slave = pty.openpty()
     process = subprocess.Popen(  # noqa: S603  the test runs its own interpreter
         [sys.executable, *CLI, *args], stdin=slave, stdout=slave, stderr=slave, close_fds=True

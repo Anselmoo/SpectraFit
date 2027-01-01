@@ -12,6 +12,7 @@ import os
 import shutil
 import struct
 import subprocess
+import sys
 import tarfile
 import warnings
 import zipfile
@@ -25,6 +26,13 @@ from hypothesis import strategies as st
 
 from tools.compare_package import CompareError, approved, compare_folder, main
 from tools.package_archive import FORM, ArchiveError, read_archive
+
+pytestmark = [
+    pytest.mark.skipif(
+        sys.platform == "win32",
+        reason="the packages are built and compared on Linux; an archive made on Windows says so",
+    )
+]
 
 type Members = list[tuple[str, bytes]]
 """Names and contents; a name with a slash at the end is a folder."""

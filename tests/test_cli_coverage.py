@@ -352,7 +352,10 @@ def test_a_json_file_that_grows_over_the_cap_while_it_is_read_is_refused(
     )
 
 
-@pytest.mark.skipif(os.geteuid() == 0, reason="root reads files without permission")
+@pytest.mark.skipif(
+    sys.platform == "win32" or os.geteuid() == 0,
+    reason="root reads files without permission, and Windows has no such modes",
+)
 def test_a_json_file_without_read_permission_is_bad_input_data(
     capsys: pytest.CaptureFixture[str], tmp_path: Path
 ) -> None:

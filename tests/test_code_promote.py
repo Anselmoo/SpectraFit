@@ -10,7 +10,6 @@ import io
 import json
 import os
 import pkgutil
-import pty
 import select
 import string
 import subprocess
@@ -70,6 +69,10 @@ def _args(project: ProjectSession, proposal_id: str, stem: str, *extra: str) -> 
 def _on_terminal(
     args: list[str], answer: str, *, before_answer: Path | None = None
 ) -> tuple[int, str]:
+    if sys.platform == "win32":
+        pytest.skip("Windows has no pseudo-terminal")
+    import pty  # noqa: PLC0415  # not on Windows
+
     master, slave = pty.openpty()
     process = subprocess.Popen(  # noqa: S603 -- the test runs its own interpreter
         args, stdin=slave, stdout=slave, stderr=slave, close_fds=True

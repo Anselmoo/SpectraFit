@@ -9,6 +9,7 @@ import hashlib
 import importlib
 import json
 import os
+import sys
 from importlib.metadata import version
 from pathlib import Path
 from typing import ClassVar, Final, Literal, override
@@ -557,7 +558,10 @@ def test_an_os_error_while_binding_exits_78_with_one_line(
     assert "cannot be read" in _refused(capsys, ["--project", "relative"])
 
 
-@pytest.mark.skipif(os.geteuid() == 0, reason="root reads a folder of mode 000")
+@pytest.mark.skipif(
+    sys.platform == "win32" or os.geteuid() == 0,
+    reason="root reads a folder of mode 000, and Windows has no such modes",
+)
 def test_an_unreadable_state_folder_exits_78(
     monkeypatch: pytest.MonkeyPatch,
     capsys: pytest.CaptureFixture[str],

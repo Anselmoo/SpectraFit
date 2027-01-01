@@ -125,7 +125,7 @@ def record_labels(
         ]
         if lines:
             handle = os.open(_index_path(project), _APPEND, 0o666)
-            with os.fdopen(handle, "a", encoding="utf-8") as index:
+            with os.fdopen(handle, "a", encoding="utf-8", newline="\n") as index:
                 index.writelines(line.model_dump_json() + "\n" for line in lines)
     except (OSError, ValueError) as error:
         _LOG.warning("the read is committed but its labels were not indexed: %s", error, extra=KEPT)

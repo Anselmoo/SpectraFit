@@ -142,6 +142,7 @@ jobs:
           # shellcheck disable=SC2086  # one argument per file; no name holds a space
           uv run pytest -n auto --dist loadgroup -m 'not fuzz and not replay and not serial and not nightly' $files
       - name: Tests one after the other
+        if: ${{ !cancelled() }}
         run: |
           set -euo pipefail
           files=$(uv run python -m tools.suite_parts 8 "$PART" | tr -d '\r')

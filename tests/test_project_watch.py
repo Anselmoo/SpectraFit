@@ -1046,7 +1046,10 @@ def test_a_file_read_but_never_fitted_is_not_held(root: Path) -> None:
     assert held_hashes(session) == frozenset()
 
 
-@pytest.mark.skipif(os.geteuid() == 0, reason="root reads a file of mode 000")
+@pytest.mark.skipif(
+    sys.platform == "win32" or os.geteuid() == 0,
+    reason="root reads a file of mode 000, and Windows has no such modes",
+)
 def test_a_stable_file_that_cannot_be_read_is_skipped_with_a_reason_and_taken_once_readable(
     root: Path,
 ) -> None:

@@ -76,13 +76,17 @@ def _run(root: Path, *argv: str) -> subprocess.CompletedProcess[str]:
     Returns:
         subprocess.CompletedProcess[str]: The finished process with captured output.
     """
-    env = {**os.environ, "PYTHONPATH": os.pathsep.join([str(root / "src"), str(root)])}
+    env = {
+        **os.environ,
+        "PYTHONPATH": os.pathsep.join([str(root / "src"), str(root)]),
+        "PYTHONUTF8": "1",  # the output of `rrt` has signs a Windows code page lacks
+    }
     return subprocess.run(  # noqa: S603  # fixed argv from this venv
         [str(BIN / argv[0]), *argv[1:]],
         cwd=root,
         env=env,
         capture_output=True,
-        text=True,
+        encoding="utf-8",
         check=False,
     )
 

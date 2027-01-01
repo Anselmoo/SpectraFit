@@ -113,8 +113,9 @@ def _arch(root: Path) -> tuple[int, list[str]]:
     """
     run = subprocess.run(  # noqa: S603  # fixed argv, the venv's own rrt
         [str(RRT), "arch", "check", "--strict", "--root", str(root)],
+        env={**os.environ, "PYTHONUTF8": "1"},  # its output has signs a Windows code page lacks
         capture_output=True,
-        text=True,
+        encoding="utf-8",
         check=False,
     )
     return run.returncode, [str(match["id"]) for match in _NEW.finditer(run.stdout)]

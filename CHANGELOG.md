@@ -184,6 +184,9 @@ Limits of single functions:
 - With a background from `fit_surface` and a large region left out, the background takes a part of the peak. `model_misfit` often names it, but without it the errors of the widths can be too small too. Leave out about three standard widths to each side of the peak, or give a constant from a measurement of the background alone.
 - At about 10 counts in the top on an empty background the last round of an image fit may not have settled: in 8 of 1000 images one more round moved a value by more than 3 errors. A second fit with `refits=20` shows it.
 - On Windows, a symbolic link in the place of `spectrafit.toml` is followed, and the MCP server follows one that replaces a data file between the check of its path and the reading. On Linux and macOS both are refused.
+- On Windows, a file that another program holds open cannot be replaced. `sf project undo` then ends with "Access is denied" and changes nothing; a commit of an already stored merge can end with an internal error, but its result is stored. Close the other program and run the command again.
+- A project kept in git must keep its line ends. Git for Windows changes them at a checkout by default. Stored results stay readable, but notes, undo and proposed code are then refused as damaged, and a text data file counts as another file. Put a file `.gitattributes` with the line `* -text` into the project before the first commit; a copy that is already changed has to be checked out again.
+- `sf project session-export` writes a shell script for `/bin/sh`. On Windows it needs a program that brings such a shell, for example Git Bash.
 
 ### Changed
 

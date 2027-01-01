@@ -7,7 +7,6 @@ while it holds the lock, and a fork inside the locked span.
 
 import ast
 import errno
-import fcntl
 import io
 import json
 import os
@@ -40,7 +39,15 @@ from spectrafit.project.ledger import (
 from spectrafit.project.operation_log import Operation, OperationLog
 from spectrafit.steps import Step, Unit
 
+if sys.platform != "win32":
+    import fcntl
+
 pytestmark = []
+
+posix_lock = pytest.mark.skipif(
+    sys.platform == "win32",
+    reason="the helper thread of flock, signals, forks and links; Windows locks with msvcrt",
+)
 
 ROOT: Final = Path(__file__).resolve().parents[1]
 WRITER: Final = ROOT / "tests" / "ledger_writer.py"
@@ -53,6 +60,24 @@ BUSY: Final = (
 
 def _entry() -> RunEntry:
     return RunEntry(run_id=new_run_id(), status="stored")
+
+
+def _take_lock(descriptor: int) -> None:
+    """Take the lock of a ledger as another process would, without waiting.
+
+    Args:
+        descriptor (int): An own open file of the ledger; its close frees the lock.
+
+    Raises:
+        OSError: Somebody else holds it.
+    """  # noqa: DOC502  # raised by the lock call
+    if sys.platform == "win32":
+        import msvcrt  # noqa: PLC0415  # Windows only
+
+        os.lseek(descriptor, 2**40, os.SEEK_SET)
+        msvcrt.locking(descriptor, msvcrt.LK_NBLCK, 1)
+    else:
+        fcntl.flock(descriptor, fcntl.LOCK_EX | fcntl.LOCK_NB)
 
 
 @pytest.fixture
@@ -74,7 +99,7 @@ def held(runs: RunLedger) -> Iterator[int]:
     """
     runs.path.touch()
     descriptor = os.open(runs.path, os.O_RDWR)
-    fcntl.flock(descriptor, fcntl.LOCK_EX)
+    _take_lock(descriptor)
     try:
         yield descriptor
     finally:
@@ -96,7 +121,8 @@ def test_a_held_lock_gives_ledger_busy_after_the_timeout_and_writes_nothing(
         runs.append(_entry())
     waited = time.monotonic() - started
     assert str(caught.value) == BUSY.format(seconds="0.3")
-    assert 0.3 <= waited < 5.0
+    longest = 15.0 if sys.platform == "win32" else 5.0  # msvcrt itself tries for about 10 s
+    assert 0.3 <= waited < longest
     assert runs.path.read_bytes() == b""
 
 
@@ -131,14 +157,15 @@ def _join_lock_threads(seconds: float = 30.0) -> None:
 def _is_free(path: Path) -> bool:
     descriptor = os.open(path, os.O_RDWR)
     try:
-        fcntl.flock(descriptor, fcntl.LOCK_EX | fcntl.LOCK_NB)
-    except BlockingIOError:
+        _take_lock(descriptor)
+    except (BlockingIOError, PermissionError):  # the second one is the answer of Windows
         return False
     finally:
         os.close(descriptor)
     return True
 
 
+@posix_lock
 def test_an_abandoned_helper_releases_the_lock_and_ends_once_the_holder_lets_go(
     runs: RunLedger, monkeypatch: pytest.MonkeyPatch
 ) -> None:
@@ -160,6 +187,7 @@ def test_an_abandoned_helper_releases_the_lock_and_ends_once_the_holder_lets_go(
     assert runs.path.read_bytes() == b""
 
 
+@posix_lock
 def test_a_late_lock_is_released_even_while_a_copy_of_the_descriptor_lives(
     runs: RunLedger, monkeypatch: pytest.MonkeyPatch
 ) -> None:
@@ -195,7 +223,7 @@ def test_a_lock_freed_while_waiting_is_taken_in_the_order_of_the_kernel(
     before = _threads_now()
     runs.path.touch()
     holder = os.open(runs.path, os.O_RDWR)
-    fcntl.flock(holder, fcntl.LOCK_EX)
+    _take_lock(holder)
     monkeypatch.setattr(ledger, "LEDGER_LOCK_TIMEOUT_SECONDS", 30.0)
     timer = threading.Timer(0.3, os.close, args=(holder,))
     timer.start()
@@ -252,6 +280,7 @@ def _read_all(descriptor: int) -> bytes:
     return os.pread(descriptor, 1 << 20, 0)
 
 
+@posix_lock
 @pytest.mark.parametrize("how", ["replace", "rename_aside", "gone"])
 def test_an_append_waiting_while_the_ledger_is_swapped_writes_to_the_file_at_the_path(
     runs: RunLedger, monkeypatch: pytest.MonkeyPatch, how: str
@@ -305,6 +334,7 @@ def test_an_append_waiting_while_the_ledger_is_swapped_writes_to_the_file_at_the
     assert _is_free(runs.path)
 
 
+@posix_lock
 def test_a_ledger_swapped_at_every_attempt_gives_ledger_busy_at_the_one_deadline(
     runs: RunLedger, monkeypatch: pytest.MonkeyPatch
 ) -> None:
@@ -334,6 +364,7 @@ def test_a_ledger_swapped_at_every_attempt_gives_ledger_busy_at_the_one_deadline
     assert _is_free(runs.path)
 
 
+@posix_lock
 @pytest.mark.parametrize(
     "error",
     [PermissionError(errno.EACCES, os.strerror(errno.EACCES)), KeyboardInterrupt()],
@@ -363,6 +394,7 @@ def test_an_error_while_the_lock_is_held_frees_the_lock_and_the_descriptor(
     assert runs.path.read_bytes() == b""
 
 
+@posix_lock
 def test_a_failing_open_of_the_locked_ledger_frees_the_lock_and_the_descriptor(
     runs: RunLedger, monkeypatch: pytest.MonkeyPatch
 ) -> None:
@@ -383,6 +415,7 @@ def test_a_failing_open_of_the_locked_ledger_frees_the_lock_and_the_descriptor(
     assert runs.path.read_bytes() == b""
 
 
+@posix_lock
 def test_a_ledger_swapped_for_a_link_is_refused_on_the_reopen(
     runs: RunLedger, monkeypatch: pytest.MonkeyPatch, tmp_path: Path
 ) -> None:
@@ -404,6 +437,7 @@ def test_a_ledger_swapped_for_a_link_is_refused_on_the_reopen(
     assert elsewhere.read_bytes() == b""
 
 
+@posix_lock
 def test_a_failing_lock_call_reaches_the_caller_and_writes_nothing(
     runs: RunLedger, monkeypatch: pytest.MonkeyPatch
 ) -> None:
@@ -420,6 +454,7 @@ def test_a_failing_lock_call_reaches_the_caller_and_writes_nothing(
     assert _lock_threads(before) == []
 
 
+@posix_lock
 def test_the_helper_locks_a_duplicate_of_the_ledger_descriptor(
     runs: RunLedger, monkeypatch: pytest.MonkeyPatch
 ) -> None:
@@ -438,6 +473,7 @@ def test_the_helper_locks_a_duplicate_of_the_ledger_descriptor(
     assert lock[0] != unlock[0]
 
 
+@posix_lock
 def test_the_lock_is_released_explicitly_before_the_close(
     runs: RunLedger, monkeypatch: pytest.MonkeyPatch
 ) -> None:
@@ -470,11 +506,12 @@ def test_the_lock_is_released_when_the_write_fails(
     monkeypatch.undo()
     descriptor = os.open(runs.path, os.O_RDWR)
     try:
-        fcntl.flock(descriptor, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        _take_lock(descriptor)
     finally:
         os.close(descriptor)
 
 
+@posix_lock
 def test_the_descriptor_is_opened_close_on_exec_and_not_inheritable(
     runs: RunLedger, monkeypatch: pytest.MonkeyPatch
 ) -> None:
@@ -876,7 +913,7 @@ def test_a_writer_killed_while_it_holds_the_lock_frees_it_at_once(
 ) -> None:
     holder = spawn("hold", str(runs.path), "-1")
     _wait_for(holder, "locked")
-    holder.send_signal(signal.SIGKILL)
+    holder.kill()
     holder.wait(timeout=60)
     assert _is_free(runs.path)  # freed by the kill itself: a non-blocking lock gets it, no wait
     runs.append(_entry())
@@ -884,6 +921,7 @@ def test_a_writer_killed_while_it_holds_the_lock_frees_it_at_once(
     assert len(runs.entries()) == 2  # the killed writer's line was written before its fsync
 
 
+@posix_lock
 def test_a_stopped_holder_gives_ledger_busy_and_the_append_succeeds_after_it_resumes(
     runs: RunLedger, monkeypatch: pytest.MonkeyPatch, spawn: Spawn
 ) -> None:
@@ -910,6 +948,7 @@ def test_a_stopped_holder_gives_ledger_busy_and_the_append_succeeds_after_it_res
     assert len(runs.entries()) == 3
 
 
+@posix_lock
 def test_a_fork_inside_the_span_does_not_keep_the_lock_after_the_explicit_unlock(
     runs: RunLedger,
     spawn: Spawn,
@@ -928,6 +967,7 @@ def test_a_fork_inside_the_span_does_not_keep_the_lock_after_the_explicit_unlock
     assert len(runs.entries()) == 2
 
 
+@posix_lock
 def test_a_holder_killed_after_a_fork_leaves_the_lock_to_its_child_until_it_exits(
     runs: RunLedger, monkeypatch: pytest.MonkeyPatch, spawn: Spawn
 ) -> None:

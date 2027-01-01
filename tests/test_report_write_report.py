@@ -6,6 +6,7 @@ import json
 import os
 import shlex
 import shutil
+import sys
 from collections.abc import Callable
 from datetime import UTC, datetime
 from pathlib import Path
@@ -459,7 +460,10 @@ def test_a_folder_name_is_refused_from_201_bytes_on(
         sf.write_report(folder=name, project=project)
 
 
-@pytest.mark.skipif(os.geteuid() == 0, reason="root may write everywhere")
+@pytest.mark.skipif(
+    sys.platform == "win32" or os.geteuid() == 0,
+    reason="root may write everywhere, and Windows has no such modes",
+)
 @pytest.mark.parametrize(("folder", "mode"), [("", 0o555), ("report", 0o555), ("report", 0o000)])
 def test_a_folder_without_write_permission_is_a_clear_refusal(
     project: ProjectSession, capsys: pytest.CaptureFixture[str], folder: str, mode: int

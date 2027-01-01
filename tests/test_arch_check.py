@@ -9,6 +9,7 @@ README.
 """
 
 import ast
+import os
 import re
 import shutil
 import subprocess
@@ -53,8 +54,9 @@ def _check(root: Path) -> tuple[int, list[tuple[str, str]]]:
     """
     result = subprocess.run(  # noqa: S603  # fixed argv, the venv's own rrt
         [str(RRT), "arch", "check", "--strict", "--root", str(root)],
+        env={**os.environ, "PYTHONUTF8": "1"},  # its output has signs a Windows code page lacks
         capture_output=True,
-        text=True,
+        encoding="utf-8",
         check=False,
     )
     found = [(str(match["kind"]), str(match["id"])) for match in _NEW.finditer(result.stdout)]
