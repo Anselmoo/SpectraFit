@@ -1,0 +1,270 @@
+{
+  "width_mm": 120.0,
+  "height_mm": 80.0,
+  "dpi": 300,
+  "rows": 1,
+  "cols": 1,
+  "row_ratios": [
+    1.0
+  ],
+  "panels": [
+    {
+      "x": {
+        "label": "energy",
+        "unit": "eV",
+        "scale": "linear",
+        "lo": -0.4,
+        "hi": 8.4,
+        "ticks": [
+          0.0,
+          2.0,
+          4.0,
+          6.0,
+          8.0
+        ],
+        "tick_labels": [
+          "0",
+          "2",
+          "4",
+          "6",
+          "8"
+        ],
+        "secondary": null
+      },
+      "y": {
+        "label": "intensity",
+        "unit": "counts",
+        "scale": "linear",
+        "lo": -0.9,
+        "hi": 18.9,
+        "ticks": [
+          0.0,
+          10.0
+        ],
+        "tick_labels": [
+          "0",
+          "10"
+        ],
+        "secondary": null
+      },
+      "layers": [
+        {
+          "kind": "line",
+          "label": null,
+          "x": [
+            0.0,
+            1.0,
+            2.0,
+            3.0,
+            4.0,
+            5.0,
+            6.0,
+            7.0,
+            8.0
+          ],
+          "y": [
+            0.0,
+            0.25,
+            0.5,
+            0.75,
+            1.0,
+            1.25,
+            1.5,
+            1.75,
+            2.0
+          ],
+          "color": "#0072b2",
+          "dash": "solid",
+          "scale": 1.0,
+          "offset": 0.0,
+          "transform_label": null,
+          "n_source": null
+        },
+        {
+          "kind": "line",
+          "label": null,
+          "x": [
+            0.0,
+            1.0,
+            2.0,
+            3.0,
+            4.0,
+            5.0,
+            6.0,
+            7.0,
+            8.0
+          ],
+          "y": [
+            4.0,
+            4.25,
+            4.5,
+            4.75,
+            5.0,
+            5.25,
+            5.5,
+            5.75,
+            6.0
+          ],
+          "color": "#d55e00",
+          "dash": "dashed",
+          "scale": 1.0,
+          "offset": 0.0,
+          "transform_label": null,
+          "n_source": null
+        },
+        {
+          "kind": "line",
+          "label": null,
+          "x": [
+            0.0,
+            1.0,
+            2.0,
+            3.0,
+            4.0,
+            5.0,
+            6.0,
+            7.0,
+            8.0
+          ],
+          "y": [
+            8.0,
+            8.25,
+            8.5,
+            8.75,
+            9.0,
+            9.25,
+            9.5,
+            9.75,
+            10.0
+          ],
+          "color": "#009e73",
+          "dash": "dotted",
+          "scale": 1.0,
+          "offset": 0.0,
+          "transform_label": null,
+          "n_source": null
+        },
+        {
+          "kind": "points",
+          "label": null,
+          "x": [
+            0.0,
+            1.0,
+            2.0,
+            3.0,
+            4.0,
+            5.0,
+            6.0,
+            7.0,
+            8.0
+          ],
+          "y": [
+            12.0,
+            12.25,
+            12.5,
+            12.75,
+            13.0,
+            13.25,
+            13.5,
+            13.75,
+            14.0
+          ],
+          "color": "#cc79a7",
+          "marker": "circle",
+          "size": 3.0,
+          "scale": 1.0,
+          "offset": 0.0,
+          "transform_label": null,
+          "x_err": null,
+          "y_err": null
+        },
+        {
+          "kind": "points",
+          "label": null,
+          "x": [
+            0.0,
+            1.0,
+            2.0,
+            3.0,
+            4.0,
+            5.0,
+            6.0,
+            7.0,
+            8.0
+          ],
+          "y": [
+            16.0,
+            16.25,
+            16.5,
+            16.75,
+            17.0,
+            17.25,
+            17.5,
+            17.75,
+            18.0
+          ],
+          "color": "#a0522d",
+          "marker": "square",
+          "size": 3.0,
+          "scale": 1.0,
+          "offset": 0.0,
+          "transform_label": null,
+          "x_err": null,
+          "y_err": null
+        },
+        {
+          "kind": "text",
+          "label": null,
+          "x": 8.00064490056365,
+          "y": 2.573997260810018,
+          "text": "cold",
+          "color": "#0072b2",
+          "anchor": "center"
+        },
+        {
+          "kind": "text",
+          "label": null,
+          "x": 8.00064490056365,
+          "y": 6.327998434748583,
+          "text": "warm",
+          "color": "#d55e00",
+          "anchor": "center"
+        },
+        {
+          "kind": "text",
+          "label": null,
+          "x": 8.076712538551527,
+          "y": 10.573997260810017,
+          "text": "hot",
+          "color": "#009e73",
+          "anchor": "center"
+        },
+        {
+          "kind": "text",
+          "label": null,
+          "x": 7.620306710624268,
+          "y": 14.481747701036975,
+          "text": "first run",
+          "color": "#cc79a7",
+          "anchor": "center"
+        },
+        {
+          "kind": "text",
+          "label": null,
+          "x": 7.091783020810469,
+          "y": 18.231747701036976,
+          "text": "second run",
+          "color": "#a0522d",
+          "anchor": "center"
+        }
+      ],
+      "row": 0,
+      "col": 0
+    }
+  ],
+  "target_id": "neutral",
+  "target_version": "1",
+  "font_size_pt": 8.0,
+  "line_width_pt": 1.0,
+  "description": "five series told apart without colour"
+}

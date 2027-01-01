@@ -1,0 +1,26 @@
+"""The `${name}` step of the `${unit}` unit.
+
+A step is one typed model with a `run` method. The doors generate their entry points from
+it; the MCP door names the tools after the unit prefix and the kind:
+`${unit_prefix}_${name}` and `${unit_prefix}_${name}_commit`.
+"""
+
+from pydantic import BaseModel, ConfigDict
+
+from spectrafit.steps import Step, register_step
+
+
+class ${Name}Result(BaseModel):
+    """Result of the `${name}` step."""
+
+    model_config = ConfigDict(frozen=True, extra="forbid")
+
+
+@register_step
+class ${Name}Step(Step):
+    """The `${name}` step; its parameters are the model fields."""
+
+    unit = "${unit}"
+    kind = "${name}"
+    summary = ""
+    output_model = ${Name}Result

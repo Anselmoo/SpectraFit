@@ -1,0 +1,40 @@
+{
+ "cells": [
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "# Verification of fit result sha256:5c1d1c98e50a73d0ae22c6ba5bfcb28d9ad6d5a747cfc52a015b9419e9a8fcec\n",
+    "\n",
+    "Run all cells from the folder of this notebook or from any folder of its project. The cell checks the hash of every input file before the fit, re-runs the preparation and the fit, and fails unless the recomputed ResultDigest equals the expected one in the same platform class.\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "import os\n",
+    "import sys\n",
+    "\n",
+    "_CWD = os.path.realpath(os.curdir)\n",
+    "sys.path[:] = [p for p in sys.path if os.path.realpath(p or os.curdir) != _CWD]\n",
+    "\n",
+    "from pathlib import Path\n",
+    "\n",
+    "from spectrafit.report.verify import verify_notebook\n",
+    "\n",
+    "PLAN = '{\"format\":2,\"project_root\":\"..\",\"platform_class\":\"linux-glibc2.35-x86_64-numpy2.5.5-scipy-openblas0.3.34.237.2\",\"epoch\":4,\"inputs\":[{\"locator\":{\"where\":\"inside\",\"relative\":\"data/fe_k.dat\"},\"source_path\":\"data/fe_k.dat\",\"sha256\":\"sha256:edee23d4a576be0f433e2276586ee43eecfd4c048336529987a32921ea92f033\",\"options\":{\"table\":{\"delimiter\":\"whitespace\",\"decimal\":\".\",\"comment_prefix\":\"#\",\"header_rows\":0,\"max_bytes\":67108864,\"max_rows\":2097152,\"max_signals\":4096},\"orientation\":\"columns\",\"axis_index\":0,\"value_indices\":null,\"sigma_indices\":null,\"label_index\":null,\"label_name\":null,\"label_unit\":null,\"axis_unit\":\"eV\",\"value_unit\":\"a.u.\"},\"signal\":0,\"content_id\":\"sha256:c749e72081b1fd03a27653facd43fc8a764783bfc0200f39af7ca2aa64a5fe2b\"}],\"steps\":[{\"kind\":\"regrid\",\"parameters\":{\"step\":\"regrid\",\"method\":\"linear\",\"target\":{\"kind\":\"uniform\",\"start\":7105.0,\"stop\":7135.0,\"step\":0.25,\"max_points\":1000000},\"edge\":\"drop\"},\"inputs\":[{\"field\":\"source\",\"nodes\":[{\"root\":0}],\"many\":false}],\"name\":null}],\"fitted\":\"sha256:e92243a88baeba2d4bb5ddd7dc84aca29fc7d99afb171e7c5f04573afbe25a1e\",\"model\":{\"components\":[{\"kind\":\"gaussian\",\"id\":\"g\",\"amplitude\":{\"value\":1.2,\"min\":0.0,\"max\":null,\"vary\":true},\"center\":{\"value\":7118.5,\"min\":null,\"max\":null,\"vary\":true},\"sigma\":{\"value\":1.8,\"min\":0.1,\"max\":null,\"vary\":true}},{\"kind\":\"linear\",\"id\":\"bg\",\"slope\":{\"value\":0.0,\"min\":null,\"max\":null,\"vary\":true},\"intercept\":{\"value\":0.0,\"min\":null,\"max\":null,\"vary\":true}}]},\"settings\":{\"kind\":\"trf\",\"iteration_limit\":200,\"convergence_tolerance\":1e-8},\"parents\":[\"sha256:e92243a88baeba2d4bb5ddd7dc84aca29fc7d99afb171e7c5f04573afbe25a1e\"],\"operation\":{\"name\":\"fit\",\"digest\":\"sha256:cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd\"},\"units\":{\"g.amplitude\":\"a.u.\",\"g.center\":\"eV\",\"g.sigma\":\"eV\",\"bg.slope\":\"a.u./eV\",\"bg.intercept\":\"a.u.\"},\"conditions\":[],\"expected\":\"sha256:5c1d1c98e50a73d0ae22c6ba5bfcb28d9ad6d5a747cfc52a015b9419e9a8fcec\"}'\n",
+    "\n",
+    "outcome = verify_notebook(PLAN, \"seed.ipynb\", Path.cwd())\n",
+    "sys.stderr.write(outcome.message + \"\\n\")\n",
+    "if outcome.exit_code:\n",
+    "    sys.exit(outcome.exit_code)"
+   ]
+  }
+ ],
+ "metadata": {},
+ "nbformat": 4,
+ "nbformat_minor": 4
+}

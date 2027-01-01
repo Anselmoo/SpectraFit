@@ -1,0 +1,11 @@
+version = 1
+
+[[package]]
+name = "local-package"
+version = "1.0.0"
+source = { directory = "../local-package" }
+
+[[package]]
+name = "spectrafit-core"
+version = "@VERSION@"
+source = { registry = "https://registry.invalid/simple" }

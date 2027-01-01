@@ -1,0 +1,5 @@
+map_id,coordinate,coordinate_unit,second_coordinate,second_unit,pixel_count,coordinate_value,second_value,points_used,scale_sigma,unit,index,label,run_id,status,reason,patches_digest,name,value,sigma,sigma_method,vary,sigma_withheld,conditional_on,kind,row_count
+sha256:abababababababababababababababababababababababababababababababab,x,mm,,,2,0.1,,0,0.0,,0,pixel 0,01JD0000000000000000000000,failed,"a ""quoted"", reason
+over two lines",,,,,,,,,parameter,2
+sha256:abababababababababababababababababababababababababababababababab,x,mm,,,2,0.3333333333333333,,1,0.5,,1,pixel 1,01JD0000000000000000000000,failed,"a ""quoted"", reason
+over two lines",,,,,,,,,parameter,2

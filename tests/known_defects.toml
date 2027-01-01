@@ -1,0 +1,8 @@
+# Known spectrafit-core defects, each pinned by a strict-xfail test.
+#
+# Shrink-only: `max_entries` equals the number of entries. Adding an entry means raising it in
+# review; removing one (its test XPASSes and turns red) means lowering it. Every entry names
+# its test as `<file>::<function>`; every xfail under tests/ names an entry id in its reason
+# (tests/test_known_defects.py checks both directions).
+
+max_entries = 0

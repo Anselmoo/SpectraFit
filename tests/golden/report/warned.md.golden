@@ -1,0 +1,117 @@
+# Pinned \<fit\> \| \_report\_
+
+## Warnings
+
+Read these before you use the numbers below.
+
+| kind | message |
+| --- | --- |
+| non_stationary_endpoint | the endpoint is not stationary |
+
+## Parameters
+
+Each parameter of the model with its standard error, or the reason why it has none.
+
+| name | value | dependency | unit | at bound |
+| --- | --- | --- | --- | --- |
+| g.amplitude | 50.00 ± 0.12 | 0.25 | counts | none |
+| g.center | 710.5 (σ not available: fixed) | not available (fixed) | eV | lower |
+
+## Statistics
+
+How well the model describes the data, and how the fit ended.
+
+| field | value |
+| --- | --- |
+| n_points | 81 |
+| n_varied | 1 |
+| dof | 5 |
+| rss | 2.5 |
+| chi2 | 2.5 |
+| reduced_chi2 | 0.5 |
+| success | True |
+| message | converged: \<tol\> \& done |
+| n_iterations | 7 |
+| n_evaluations | not available |
+| engine_name | stub |
+| engine_version | 0.1 |
+| stationarity_passed | True |
+| predicted_decrease | 0.0 |
+| tau | 1e-06 |
+| at_rest_here | At rest here: no small change of the parameters lowers chi-squared noticeably. This does not say that it is the best minimum. |
+
+## Residual diagnostics
+
+Whether the residuals, data minus model, look like noise: tests of their distribution and of their correlation along the axis.
+
+| field | value |
+| --- | --- |
+| status | computed |
+| reason | not available |
+| normalised | sigma |
+| n_points | 81 |
+| normality_test | jarque_bera |
+| normality_statistic | 2.0 |
+| normality_p_value | 0.36787944117144233 |
+| skewness | 0.5 |
+| excess_kurtosis | 0.25 |
+| autocorrelation_test | ljung_box |
+| autocorrelation_lags | 10 |
+| autocorrelation_lag1 | 0.5 |
+| autocorrelation_statistic | 40.0 |
+| autocorrelation_p_value | 0.001 |
+| qq_max_deviation | 1.0 |
+| thresholds_version | residual-diagnostics-1 |
+| normality_alpha | 0.005 |
+| autocorrelation_alpha | 0.005 |
+| max_lags | 10 |
+| thresholds_status | provisional |
+| flags | AUTOCORRELATED |
+
+## Residual Q-Q
+
+The residuals in order of size beside what a normal distribution gives; equal columns mean normally distributed residuals.
+
+| theoretical | sample |
+| --- | --- |
+| -1.5 | -1.25 |
+| 0.0 | 0.125 |
+| 1.5 | 2.5 |
+
+## Consistency audit
+
+Whether the fits that are compared were made in the same way; a single fit has nothing to compare.
+
+| field | value |
+| --- | --- |
+| version | consistency-audit-1 |
+| scope | single_request |
+| runs | 0 |
+| state_digest | bb238b5daa1c0536ee8b41eafc0e8f644325c38c37b6a22bf296afc556ee660a |
+| kinds | calibration, normalisation, recipe, solver |
+| breaks | 0 |
+
+## Method breaks
+
+No method breaks.
+
+## Provenance
+
+The fit this report is about, and the versions of the programs.
+
+| field | value |
+| --- | --- |
+| request_digest | 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef |
+| engine_name | stub |
+| engine_version | 0.1 |
+| spectrafit_version | 2.0.0a1 |
+| epoch | 1 |
+
+## Metadata
+
+The version of the report format, and where the report was asked for.
+
+| field | value |
+| --- | --- |
+| format_version | 7 |
+| door | cli |

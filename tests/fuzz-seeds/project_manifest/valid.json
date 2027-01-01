@@ -1,0 +1,1 @@
+{"body":{"logs":[{"name":"runs","path":"runs.jsonl","version":"1-0-0"},{"name":"operations","path":"operations.jsonl","version":"7-0-0"},{"name":"annotations","path":"annotations.jsonl","version":"1-0-0"}],"store":{"name":"store","path":"store","version":"1-0-0"}},"doc_type":"project_manifest","schema_version":"1-0-0"}

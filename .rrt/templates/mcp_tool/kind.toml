@@ -1,0 +1,8 @@
+description = "The door test of a step's generated MCP tools: tools are never written by hand, so this kind renders a test, not a tool."
+requires_unit = true
+next_steps = [
+    "The step must exist first: `uv run rrt arch new step <kind> --unit <unit>` with the same name and unit.",
+    "Add a call of the view tool with real parameters once the step's `run` is written.",
+]
+
+[variables]

@@ -1,1 +1,0 @@
-"""SpectraFit App module."""

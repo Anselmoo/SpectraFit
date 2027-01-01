@@ -1,0 +1,8 @@
+index,label,run_id,status,tau_status,reason,patches_digest,name,value,stderr,sigma_method,vary,withheld,conditional_on,kind
+0,s0,01MAHDGTZPE20B4EVV6PFJEKM0,ok,provisional,,,g.amplitude,2.0092870231160807,0.024305616576074086,engine_covariance,true,,,parameter
+0,s0,01MAHDGTZPE20B4EVV6PFJEKM0,ok,provisional,,,g.center,0.10472863758559782,0.010590925328308623,engine_covariance,true,,,parameter
+0,s0,01MAHDGTZPE20B4EVV6PFJEKM0,ok,provisional,,,g.sigma,0.8026509188035756,0.012359181955856115,engine_covariance,true,,,parameter
+0,s0,01MAHDGTZPE20B4EVV6PFJEKM0,ok,provisional,,,bg.c,0.5104854642300215,0.011276494512199156,engine_covariance,true,,,parameter
+0,s0,01MAHDGTZPE20B4EVV6PFJEKM0,ok,provisional,,,g.height,,,,,not_estimated,,derived
+0,s0,01MAHDGTZPE20B4EVV6PFJEKM0,ok,provisional,,,g.area,4.0425799782900915,,,,at_bound,,derived
+0,s0,01MAHDGTZPE20B4EVV6PFJEKM0,ok,provisional,,,g.fwhm,1.890098472761169,0.029103649409834793,engine_covariance,,,,derived

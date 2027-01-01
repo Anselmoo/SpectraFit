@@ -1,0 +1,68 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >>  >> >>
+endobj
+4 0 obj
+<< /Length 1525  >>
+stream
+BT /F1 10 Tf 60.00 740.00 Td (Table 1. Fit parameters \(synthetic\).) Tj ET
+BT /F1 10 Tf 60.00 700.00 Td (Parameter) Tj ET
+BT /F1 10 Tf 142.00 700.00 Td (Value) Tj ET
+BT /F1 10 Tf 242.00 700.00 Td (Unit) Tj ET
+BT /F1 10 Tf 60.00 680.00 Td (E0) Tj ET
+BT /F1 10 Tf 142.00 680.00 Td (7112.3 ± 0.2) Tj ET
+BT /F1 10 Tf 242.00 680.00 Td (eV) Tj ET
+BT /F1 10 Tf 60.00 660.00 Td (FWHM) Tj ET
+BT /F1 10 Tf 142.00 660.00 Td (1.234\(5\)) Tj ET
+BT /F1 10 Tf 242.00 660.00 Td (eV) Tj ET
+BT /F1 10 Tf 60.00 640.00 Td (Area) Tj ET
+BT /F1 10 Tf 142.00 640.00 Td (0.82 ± 0.03) Tj ET BT /F1 7 Tf 4 Ts 192.82 640.00 Td (a) Tj 0 Ts ET
+BT /F1 10 Tf 242.00 640.00 Td () Tj ET
+BT /F1 10 Tf 60.00 620.00 Td (Shift) Tj ET
+BT /F1 10 Tf 142.00 620.00 Td (-0.45\(12\)) Tj ET
+BT /F1 10 Tf 242.00 620.00 Td (eV) Tj ET
+BT /F1 10 Tf 60.00 600.00 Td (Amplitude) Tj ET
+BT /F1 10 Tf 142.00 600.00 Td (12.6\(4\)†) Tj ET
+BT /F1 10 Tf 242.00 600.00 Td () Tj ET
+BT /F1 10 Tf 60.00 580.00 Td (Distance) Tj ET
+BT /F1 10 Tf 142.00 580.00 Td (2.015\(3\) Å) Tj ET
+BT /F1 10 Tf 242.00 580.00 Td () Tj ET
+BT /F1 10 Tf 60.00 550.00 Td (a Held fixed in the fit.) Tj ET
+0.5 w
+54.00 714.00 m 54.00 574.00 l S
+136.00 714.00 m 136.00 574.00 l S
+236.00 714.00 m 236.00 574.00 l S
+288.00 714.00 m 288.00 574.00 l S
+54.00 714.00 m 288.00 714.00 l S
+54.00 694.00 m 288.00 694.00 l S
+54.00 674.00 m 288.00 674.00 l S
+54.00 654.00 m 288.00 654.00 l S
+54.00 634.00 m 288.00 634.00 l S
+54.00 614.00 m 288.00 614.00 l S
+54.00 594.00 m 288.00 594.00 l S
+54.00 574.00 m 288.00 574.00 l S
+
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000242 00000 n 
+0000001820 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+1917
+%%EOF

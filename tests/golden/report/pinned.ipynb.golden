@@ -1,0 +1,171 @@
+{
+ "nbformat": 4,
+ "nbformat_minor": 4,
+ "metadata": {},
+ "cells": [
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "# Pinned \\<fit\\> \\| \\_report\\_"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "## Warnings\n",
+    "\n",
+    "No warnings."
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "## Parameters\n",
+    "\n",
+    "Each parameter of the model with its standard error, or the reason why it has none.\n",
+    "\n",
+    "| name | value | dependency | unit | at bound |\n",
+    "| --- | --- | --- | --- | --- |\n",
+    "| g.amplitude | 50.00 ± 0.12 | 0.25 | counts | none |\n",
+    "| g.center | 710.5 (σ not available: fixed) | not available (fixed) | eV | lower |"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "## Statistics\n",
+    "\n",
+    "How well the model describes the data, and how the fit ended.\n",
+    "\n",
+    "| field | value |\n",
+    "| --- | --- |\n",
+    "| n_points | 81 |\n",
+    "| n_varied | 1 |\n",
+    "| dof | 5 |\n",
+    "| rss | 2.5 |\n",
+    "| chi2 | 2.5 |\n",
+    "| reduced_chi2 | 0.5 |\n",
+    "| success | True |\n",
+    "| message | converged: \\<tol\\> \\& done |\n",
+    "| n_iterations | 7 |\n",
+    "| n_evaluations | not available |\n",
+    "| engine_name | stub |\n",
+    "| engine_version | 0.1 |\n",
+    "| stationarity_passed | True |\n",
+    "| predicted_decrease | 0.0 |\n",
+    "| tau | 1e-06 |\n",
+    "| at_rest_here | At rest here: no small change of the parameters lowers chi-squared noticeably. This does not say that it is the best minimum. |"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "## Residual diagnostics\n",
+    "\n",
+    "Whether the residuals, data minus model, look like noise: tests of their distribution and of their correlation along the axis.\n",
+    "\n",
+    "| field | value |\n",
+    "| --- | --- |\n",
+    "| status | computed |\n",
+    "| reason | not available |\n",
+    "| normalised | sigma |\n",
+    "| n_points | 81 |\n",
+    "| normality_test | jarque_bera |\n",
+    "| normality_statistic | 2.0 |\n",
+    "| normality_p_value | 0.36787944117144233 |\n",
+    "| skewness | 0.5 |\n",
+    "| excess_kurtosis | 0.25 |\n",
+    "| autocorrelation_test | ljung_box |\n",
+    "| autocorrelation_lags | 10 |\n",
+    "| autocorrelation_lag1 | 0.5 |\n",
+    "| autocorrelation_statistic | 40.0 |\n",
+    "| autocorrelation_p_value | 0.001 |\n",
+    "| qq_max_deviation | 1.0 |\n",
+    "| thresholds_version | residual-diagnostics-1 |\n",
+    "| normality_alpha | 0.005 |\n",
+    "| autocorrelation_alpha | 0.005 |\n",
+    "| max_lags | 10 |\n",
+    "| thresholds_status | provisional |\n",
+    "| flags | AUTOCORRELATED |"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "## Residual Q-Q\n",
+    "\n",
+    "The residuals in order of size beside what a normal distribution gives; equal columns mean normally distributed residuals.\n",
+    "\n",
+    "| theoretical | sample |\n",
+    "| --- | --- |\n",
+    "| -1.5 | -1.25 |\n",
+    "| 0.0 | 0.125 |\n",
+    "| 1.5 | 2.5 |"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "## Consistency audit\n",
+    "\n",
+    "Whether the fits that are compared were made in the same way; a single fit has nothing to compare.\n",
+    "\n",
+    "| field | value |\n",
+    "| --- | --- |\n",
+    "| version | consistency-audit-1 |\n",
+    "| scope | single_request |\n",
+    "| runs | 0 |\n",
+    "| state_digest | bb238b5daa1c0536ee8b41eafc0e8f644325c38c37b6a22bf296afc556ee660a |\n",
+    "| kinds | calibration, normalisation, recipe, solver |\n",
+    "| breaks | 0 |"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "## Method breaks\n",
+    "\n",
+    "No method breaks."
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "## Provenance\n",
+    "\n",
+    "The fit this report is about, and the versions of the programs.\n",
+    "\n",
+    "| field | value |\n",
+    "| --- | --- |\n",
+    "| request_digest | 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef |\n",
+    "| engine_name | stub |\n",
+    "| engine_version | 0.1 |\n",
+    "| spectrafit_version | 2.0.0a1 |\n",
+    "| epoch | 1 |"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "## Metadata\n",
+    "\n",
+    "The version of the report format, and where the report was asked for.\n",
+    "\n",
+    "| field | value |\n",
+    "| --- | --- |\n",
+    "| format_version | 7 |\n",
+    "| door | cli |"
+   ]
+  }
+ ]
+}

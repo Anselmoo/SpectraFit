@@ -1,0 +1,239 @@
+name: Release
+
+# A tag v2.* builds the files once and uploads the same files twice: to TestPyPI, and after an
+# installation from there and an approval to PyPI. The SHA-256 is compared at each station.
+# Later jobs fetch the files by the number that the build got for them, not by a name: a file set
+# that is stored again under the same name gets another number, so nobody can exchange the files.
+# Alphas go to PyPI too; pip installs one only when it is named. Tags v1.* belong to the branch of
+# version 1 and start nothing here.
+
+on:
+  push:
+    tags: ["v2.*"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  UV_VERSION: "0.14.0"
+
+jobs:
+  build:
+    name: Build once
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      TAG: ${{ github.ref_name }}
+      UV_NO_SYNC: "1"
+    outputs:
+      version: ${{ steps.files.outputs.version }}
+      artifact-id: ${{ steps.artifact.outputs.artifact-id }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: The tagged commit must be on main
+        run: |
+          if ! git merge-base --is-ancestor HEAD origin/main; then
+            echo "::error::the tag $TAG is not on main; only a state that main holds is released"
+            exit 1
+          fi
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
+        with:
+          version: ${{ env.UV_VERSION }}
+          enable-cache: false
+      - name: Install the tools
+        run: uv sync --frozen --no-install-project --no-install-package spectrafit-core
+      - name: The tag must have an allowed name
+        run: uv run python -m tools.release_names --target pypi --tag "$TAG"
+      - name: The needed core package must be on PyPI
+        run: uv run python -m tools.index_state core --index pypi
+      - name: Build
+        run: uv build --no-create-gitignore
+      - name: The program that uploads must accept the metadata
+        run: uv run poe check-metadata
+      - name: The files must carry the version of the tag
+        id: files
+        run: |
+          set -euo pipefail
+          uv run python -m tools.release_names --target pypi --tag "$TAG" dist/*
+          line=$(uv run python -m tools.index_state requirements dist)
+          version=${line%% *}
+          version=${version#*==}
+          if [ "v$version" != "$TAG" ]; then
+            echo "::error::the tag is $TAG, but the files carry the version $version"
+            exit 1
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+      - name: The files must hold what the tagged commit holds
+        run: uv run python -m tools.compare_package --commit "$GITHUB_SHA" dist
+      - name: No index may hold other files of this version
+        run: |
+          set -euo pipefail
+          for index in testpypi pypi; do
+            state=0
+            uv run python -m tools.index_state compare --index "$index" dist || state=$?
+            case "$state" in
+              0) echo "$index holds these files already." ;;
+              3) echo "$index lacks files of this version, and holds no other ones." ;;
+              *) exit "$state" ;;
+            esac
+          done
+      - name: Write the SHA-256 of the files
+        run: sha256sum dist/* | tee SHA256SUMS
+      - id: artifact
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: distributions
+          path: |
+            dist/
+            SHA256SUMS
+          if-no-files-found: error
+
+  publish-testpypi:
+    name: Upload to TestPyPI
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: testpypi
+      url: https://test.pypi.org/project/SpectraFit/
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333  # v8.0.2
+        with:
+          artifact-ids: ${{ needs.build.outputs.artifact-id }}
+      - name: The files must be the built ones
+        run: sha256sum --check --strict SHA256SUMS
+      - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086  # v1.14.3
+        with:
+          repository-url: https://test.pypi.org/legacy/
+          skip-existing: true
+
+  check-testpypi:
+    name: Install from TestPyPI on ${{ matrix.os }}
+    needs: [build, publish-testpypi]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy: &systems
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-latest, bin: bin }
+          - { os: macos-latest, bin: bin }
+          - { os: windows-latest, bin: Scripts }
+    env:
+      BIN: check-env/${{ matrix.bin }}
+      NEWER_PYTHONS: "3.14 3.15"
+      INDEX: testpypi
+      INDEX_URL: https://test.pypi.org/simple/
+      UV_NO_SYNC: "1"
+      VERSION: ${{ needs.build.outputs.version }}
+    steps: &check-steps
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
+        with:
+          version: ${{ env.UV_VERSION }}
+          enable-cache: false
+      - name: Install the tools
+        run: uv sync --frozen --no-install-project --no-install-package spectrafit-core
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333  # v8.0.2
+        with:
+          artifact-ids: ${{ needs.build.outputs.artifact-id }}
+      - name: The index must hold exactly the built files
+        run: |
+          set -euo pipefail
+          for attempt in {1..15}; do
+            state=0
+            uv run python -m tools.index_state compare --index "$INDEX" dist || state=$?
+            [ "$state" -eq 3 ] || break
+            echo "attempt $attempt of 15: not there yet"
+            sleep 20
+          done
+          exit "$state"
+      # Each command asks one index only. The wheel comes by its SHA-256 and without dependencies;
+      # these come from PyPI, because anybody can take a free name on TestPyPI.
+      - name: Install by version and SHA-256
+        run: |
+          set -euo pipefail
+          uv run python -m tools.index_state requirements dist > spectrafit.txt
+          for python in 3.13 $NEWER_PYTHONS; do
+            folder="check-env-$python"
+            [ "$python" != 3.13 ] || folder=check-env
+            uv venv --seed --python "$python" "$folder"
+            bin="$folder/${BIN#check-env/}"
+            for attempt in {1..6}; do
+              if "$bin/python" -m pip install --no-cache-dir --no-deps --require-hashes --only-binary ":all:" \
+                --index-url "$INDEX_URL" -r spectrafit.txt; then break; fi
+              [ "$attempt" -lt 6 ] || { echo "::error::$VERSION cannot be installed from $INDEX"; exit 1; }
+              sleep 20
+            done
+            "$bin/python" -m pip install --only-binary ":all:" --index-url https://pypi.org/simple/ "SpectraFit==$VERSION"
+            "$bin/python" -m pip check
+          done
+      - name: Fit a small spectrum and start the MCP server
+        run: |
+          set -euo pipefail
+          root="$PWD"
+          for python in 3.13 $NEWER_PYTHONS; do
+            folder="check-env-$python"
+            [ "$python" != 3.13 ] || folder=check-env
+            bin="$root/$folder/${BIN#check-env/}"
+            mkdir "check-run-$python"
+            cp examples/minimal_fit/minimal_fit.py examples/minimal_fit/spectrum.csv "check-run-$python/"
+            cd "check-run-$python"
+            "$bin/sf" --version
+            "$bin/sf" project init .
+            "$bin/python" -I minimal_fit.py
+            "$bin/sf" verify --project .
+            "$bin/python" -I "$root/tools/check_mcp_start.py"
+            cd "$root"
+          done
+
+  # The environment "pypi" holds this job until a maintainer approves it.
+  publish-pypi:
+    name: Upload to PyPI
+    needs: [build, check-testpypi]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: pypi
+      url: https://pypi.org/project/SpectraFit/
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333  # v8.0.2
+        with:
+          artifact-ids: ${{ needs.build.outputs.artifact-id }}
+      - name: The files must be the built ones
+        run: sha256sum --check --strict SHA256SUMS
+      - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086  # v1.14.3
+        with:
+          skip-existing: true
+
+  check-pypi:
+    name: Install from PyPI on ${{ matrix.os }}
+    needs: [build, publish-pypi]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy: *systems
+    env:
+      BIN: check-env/${{ matrix.bin }}
+      NEWER_PYTHONS: "3.14 3.15"
+      INDEX: pypi
+      INDEX_URL: https://pypi.org/simple/
+      UV_NO_SYNC: "1"
+      VERSION: ${{ needs.build.outputs.version }}
+    steps: *check-steps

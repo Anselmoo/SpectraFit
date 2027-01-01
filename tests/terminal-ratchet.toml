@@ -1,0 +1,48 @@
+# Shrink-only ratchet of the terminal check (tests/conftest.py).
+#
+# The report hook fails a test whose library calls write to standard output or standard error. The
+# tests below are not checked: their subject is a command line of tools/ or of the
+# CLI adapter, the log of the MCP door on standard error, a child process that inherits the
+# streams, or the test prints a summary of its own. Nothing is ever added: a new test reads its
+# output with a capture fixture. tests/test_library_silent.py holds the largest counts; lower them
+# with every row that goes.
+
+files = [
+    "test_check_docstrings.py",
+    "test_check_golden_base.py",
+    "test_coverage_gate_golden.py",
+    "test_mcp_agent_code.py",
+    "test_mcp_binding.py",
+    "test_mcp_bounds.py",
+    "test_mcp_elicitation.py",
+    "test_mcp_launch.py",
+    "test_mcp_project_resources.py",
+    "test_mcp_prompts.py",
+    "test_mcp_proposal.py",
+    "test_mcp_resources.py",
+    "test_mcp_server.py",
+    "test_no_dataclass.py",
+    "test_numerics_epoch.py",
+]
+
+# Single tests of files that are otherwise checked; parameters are left off.
+tests = [
+    "test_client_safe_errors.py::test_a_content_id_of_10000_characters_comes_back_bounded_from_a_tool_and_a_resource",
+    "test_code_promote.py::test_the_cli_refuses_an_empty_project_with_78_and_no_terminal_with_77",
+    "test_code_promote_notebook.py::test_no_generated_door_tool_promotes_with_fixture_or_hypothesis_arguments",
+    "test_dataset_revisions.py::test_a_label_names_the_dataset_of_a_file",
+    "test_door_errors.py::test_a_huge_content_id_comes_back_bounded",
+    "test_door_errors.py::test_log_error_reaches_the_client_with_a_next_step",
+    "test_door_errors.py::test_malformed_content_id_is_a_schema_error_not_a_validation_error",
+    "test_door_errors.py::test_programming_errors_stay_masked",
+    "test_door_errors.py::test_schema_error_reaches_the_client_with_a_next_step",
+    "test_door_errors.py::test_store_error_reaches_the_client_with_a_next_step",
+    "test_expression_latex.py::test_the_mcp_door_refuses_latex",
+    "test_expression_limits.py::test_the_mcp_door_refuses_with_the_string_door_text",
+    "test_prep_time.py::test_mcp_shift_t0_without_a_project_returns_the_english_error",
+    "test_read_detect.py::test_the_mcp_tool_refuses_an_unclear_file_naming_the_candidates",
+    "test_seed_only_doors.py::test_the_mcp_tool_refuses_a_seed_only_input",
+    "test_sf_ir_gates.py::test_k1_door_parity_on_trees_without_constant_only_parts",
+    "test_spec_errors.py::test_a_missing_or_mistyped_step_argument_is_named_step",
+    "test_undo.py::test_two_undos_after_two_commands_restore_the_state_before_both",
+]

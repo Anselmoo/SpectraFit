@@ -1,0 +1,8 @@
+version = 1
+
+[steps.regrid]
+kind = "regrid"
+inputs = ["sha256:c749e72081b1fd03a27653facd43fc8a764783bfc0200f39af7ca2aa64a5fe2b"]
+method = "linear"
+target = { kind = "uniform", start = 7105.0, stop = 7135.0, step = 0.25, max_points = 1000000 }
+edge = "drop"

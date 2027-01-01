@@ -1,46 +1,21 @@
-# Security Policy
+# Security policy
 
-This document describes the security policy for [SpectraFit][1].
+## Supported versions
 
-## Supported Versions
+Only the newest version of SpectraFit gets security fixes. While version 2 is an alpha, that is the
+newest alpha. SpectraFit 1 is at its end of life and gets no further fixes.
 
-Our current policy is to support the latest version of [SpectraFit][2] and the
-last two minor releases.
+## Report a vulnerability
 
-## Security Checks
+Please report it privately, not in an issue: open the
+[Security tab](https://github.com/Anselmoo/SpectraFit/security) and choose "Report a vulnerability".
+Say which version you use (`sf --version`), what happens and how to repeat it. A made-up file that
+shows the fault helps more than your own data.
 
-Currently, the following security checks are implemented in the CI pipelines or
-as third-party services:
+## What to know when you use SpectraFit
 
-| Tool                     | Checks                                                                        |       Implemented as        |
-| :----------------------- | :---------------------------------------------------------------------------- | :-------------------------: |
-| [GitHub's CodeQL][3]     | Used to check for potential vulnerabilities in the code.                      |     :hammer_and_wrench:     |
-| [Synk][4]                | Used to check for known vulnerabilities in the dependencies.                  |           :robot:           |
-| [SonarCloud][5]          | Used to find code quality issues and potential vulnerabilities.               |           :robot:           |
-| [GitHub's Dependabot][6] | Used to check for outdated dependencies.                                      |           :robot:           |
-| [Pre-commit][7]          | Used to check for code quality and formatting issues.                         | :hammer_and_wrench: :robot: |
-| [Codecov][8]             | Used to check for coverage rate to ensure that the code is completely tested. | :hammer_and_wrench: :robot: |
-
-Additionally, branch protection rules are used to ensure that the code is
-reviewed before it is merged into the main branch.
-
-## Reporting a Vulnerability
-
-If you find a vulnerability, please report it by opening an issue [here][9].
-Please use the `vulnerability` template and provide as much information as
-possible.
-
-> Current Python vulnerabilities can be found at the [:link:GitHub's Advisory
-> Database][10]. See also: [:link:GitHub's Security Lab][11].
-
-[1]: https://github.com/Anselmoo/SpectraFit/
-[2]: https://github.com/Anselmoo/SpectraFit/releases
-[3]: https://securitylab.github.com/tools/codeql/
-[4]: https://synk.io/
-[5]: https://sonarcloud.io/
-[6]: https://github.com/dependabot
-[7]: https://pre-commit.com/
-[8]: https://codecov.io/
-[9]: https://github.com/Anselmoo/SpectraFit/issues/new/choose
-[10]: https://github.com/advisories?query=type%3Areviewed+ecosystem%3Apip
-[11]: https://securitylab.github.com/
+- Data files are read as data. No file you read is run as code.
+- `sf mcp` gives an assistant access to the project folder it was started for. Saving asks you
+  first, unless you start it with `--allow-agent-commits`.
+- A report holds your data, your notes and the versions of the packages used. Look through it before
+  you pass it on.

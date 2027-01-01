@@ -1,0 +1,387 @@
+{
+  "colours": [
+    {
+      "name": "surface-page",
+      "light": "#f2f2f7",
+      "dark": "#000000",
+      "use": "background of a page"
+    },
+    {
+      "name": "surface-card",
+      "light": "#ffffff",
+      "dark": "#1c1c1e",
+      "use": "background of a card, a note or a figure"
+    },
+    {
+      "name": "border-subtle",
+      "light": "rgba(60,60,67,.29)",
+      "dark": "rgba(84,84,88,.65)",
+      "use": "line between rows, edge of a card"
+    },
+    {
+      "name": "border-strong",
+      "light": "#c7c7cc",
+      "dark": "#48484a",
+      "use": "line under a table head, edge of a button, axes and grid of a figure"
+    },
+    {
+      "name": "text-primary",
+      "light": "#000000",
+      "dark": "#ffffff",
+      "use": "text, and the measured data of a figure"
+    },
+    {
+      "name": "text-secondary",
+      "light": "rgba(60,60,67,.60)",
+      "dark": "rgba(235,235,245,.60)",
+      "use": "labels, table heads, side notes"
+    },
+    {
+      "name": "success",
+      "light": "#34c759",
+      "dark": "#30d158",
+      "use": "a finished step in the terminal"
+    },
+    {
+      "name": "warning",
+      "light": "#7f5c1d",
+      "dark": "#cda76b",
+      "use": "a warning; a sand colour, so that it is not taken for an error"
+    },
+    {
+      "name": "warning-soft",
+      "light": "rgba(127,92,29,.10)",
+      "dark": "rgba(205,167,107,.16)",
+      "use": "background of a warning label"
+    },
+    {
+      "name": "danger",
+      "light": "#ff3b30",
+      "dark": "#ff453a",
+      "use": "an error in the terminal"
+    }
+  ],
+  "plot": [
+    {
+      "name": "plot-1",
+      "light": "#007aff",
+      "dark": "#0a84ff",
+      "use": "a curve"
+    },
+    {
+      "name": "plot-2",
+      "light": "#ae5fd4",
+      "dark": "#9e3ed0",
+      "use": "a curve"
+    },
+    {
+      "name": "plot-3",
+      "light": "#04769b",
+      "dark": "#64d2ff",
+      "use": "a curve"
+    },
+    {
+      "name": "plot-4",
+      "light": "#ff2d55",
+      "dark": "#ff375f",
+      "use": "a curve"
+    },
+    {
+      "name": "plot-5",
+      "light": "#59a362",
+      "dark": "#49ef6c",
+      "use": "a curve"
+    },
+    {
+      "name": "plot-6",
+      "light": "#b38f0a",
+      "dark": "#ffd60a",
+      "use": "a curve"
+    },
+    {
+      "name": "plot-7",
+      "light": "#4c4dcc",
+      "dark": "#4e57f8",
+      "use": "a curve"
+    },
+    {
+      "name": "plot-8",
+      "light": "#8e8e93",
+      "dark": "#8e8e93",
+      "use": "a curve"
+    }
+  ],
+  "scientific": [
+    {
+      "name": "scientific-ink",
+      "light": "#111111",
+      "dark": "#111111",
+      "use": "text, axes and measured data"
+    },
+    {
+      "name": "scientific-series-1",
+      "light": "#0072b2",
+      "dark": "#0072b2",
+      "use": "a curve"
+    },
+    {
+      "name": "scientific-series-2",
+      "light": "#d55e00",
+      "dark": "#d55e00",
+      "use": "a curve"
+    },
+    {
+      "name": "scientific-series-3",
+      "light": "#008060",
+      "dark": "#008060",
+      "use": "a curve"
+    },
+    {
+      "name": "scientific-series-4",
+      "light": "#a8558a",
+      "dark": "#a8558a",
+      "use": "a curve"
+    },
+    {
+      "name": "scientific-series-5",
+      "light": "#b07800",
+      "dark": "#b07800",
+      "use": "a curve"
+    },
+    {
+      "name": "scientific-series-6",
+      "light": "#2f8ac4",
+      "dark": "#2f8ac4",
+      "use": "a curve"
+    }
+  ],
+  "values": [
+    {
+      "name": "font-body",
+      "group": "font",
+      "value": "'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif",
+      "use": "text and titles"
+    },
+    {
+      "name": "font-mono",
+      "group": "font",
+      "value": "'JetBrains Mono','IBM Plex Mono',ui-monospace,'SFMono-Regular',monospace",
+      "use": "numbers, tables, code and labels"
+    },
+    {
+      "name": "text-xs",
+      "group": "text size",
+      "value": "0.75rem",
+      "use": "tables and notes"
+    },
+    {
+      "name": "text-sm",
+      "group": "text size",
+      "value": "0.8125rem",
+      "use": "the sentence in place of an empty table"
+    },
+    {
+      "name": "text-base",
+      "group": "text size",
+      "value": "1rem",
+      "use": "running text"
+    },
+    {
+      "name": "text-2xl",
+      "group": "text size",
+      "value": "1.875rem",
+      "use": "title of a page"
+    },
+    {
+      "name": "leading-tight",
+      "group": "line height",
+      "value": "1.1",
+      "use": "titles"
+    },
+    {
+      "name": "leading-normal",
+      "group": "line height",
+      "value": "1.55",
+      "use": "running text"
+    },
+    {
+      "name": "tracking-tight",
+      "group": "letter spacing",
+      "value": "-0.02em",
+      "use": "titles"
+    },
+    {
+      "name": "tracking-wide",
+      "group": "letter spacing",
+      "value": "0.04em",
+      "use": "table heads in capitals"
+    },
+    {
+      "name": "weight-regular",
+      "group": "weight",
+      "value": "400",
+      "use": "text"
+    },
+    {
+      "name": "weight-semibold",
+      "group": "weight",
+      "value": "600",
+      "use": "titles, table heads, labels"
+    },
+    {
+      "name": "space-2",
+      "group": "spacing",
+      "value": "8px",
+      "use": "inside a small element, below a heading"
+    },
+    {
+      "name": "space-3",
+      "group": "spacing",
+      "value": "12px",
+      "use": "between a heading and its content, inside a button"
+    },
+    {
+      "name": "space-4",
+      "group": "spacing",
+      "value": "16px",
+      "use": "side margin of a page"
+    },
+    {
+      "name": "space-5",
+      "group": "spacing",
+      "value": "24px",
+      "use": "below a title"
+    },
+    {
+      "name": "space-6",
+      "group": "spacing",
+      "value": "32px",
+      "use": "above a section, top and bottom of a page"
+    },
+    {
+      "name": "radius-md",
+      "group": "radius",
+      "value": "10px",
+      "use": "buttons and fields"
+    },
+    {
+      "name": "radius-lg",
+      "group": "radius",
+      "value": "16px",
+      "use": "cards"
+    },
+    {
+      "name": "radius-full",
+      "group": "radius",
+      "value": "999px",
+      "use": "round labels"
+    },
+    {
+      "name": "layout-content",
+      "group": "width",
+      "value": "1120px",
+      "use": "largest width of the content of a page"
+    },
+    {
+      "name": "shadow-sm",
+      "group": "shadow",
+      "value": "0 1px 3px hsl(0 0% 0% / 0.08),0 1px 2px hsl(0 0% 0% / 0.05)",
+      "use": "a card that lies on the page"
+    }
+  ],
+  "figures": [
+    {
+      "name": "scientific",
+      "width_mm": 84.0,
+      "height_mm": 63.0,
+      "dpi": 600,
+      "text_pt": 7.0,
+      "small_text_pt": 6.0,
+      "curve_pt": 1.0,
+      "axis_pt": 0.5,
+      "grid_pt": null,
+      "tick_pt": 2.0,
+      "ink": "#111111",
+      "axis": "#111111",
+      "grid": null,
+      "fonts": [
+        "Arial",
+        "Helvetica",
+        "Arimo",
+        "Liberation Sans",
+        "Nimbus Sans"
+      ],
+      "palette": [
+        "#111111",
+        "#d55e00",
+        "#0072b2",
+        "#008060",
+        "#a8558a",
+        "#b07800",
+        "#2f8ac4"
+      ]
+    },
+    {
+      "name": "scientific-spectrafit",
+      "width_mm": 84.0,
+      "height_mm": 63.0,
+      "dpi": 600,
+      "text_pt": 7.0,
+      "small_text_pt": 6.0,
+      "curve_pt": 1.0,
+      "axis_pt": 0.5,
+      "grid_pt": null,
+      "tick_pt": 2.0,
+      "ink": "#000000",
+      "axis": "#000000",
+      "grid": null,
+      "fonts": [
+        "Arial",
+        "Helvetica",
+        "Arimo",
+        "Liberation Sans",
+        "Nimbus Sans"
+      ],
+      "palette": [
+        "#000000",
+        "#007aff",
+        "#ae5fd4",
+        "#04769b",
+        "#ff2d55",
+        "#59a362",
+        "#b38f0a",
+        "#4c4dcc",
+        "#8e8e93"
+      ]
+    },
+    {
+      "name": "spectrafit",
+      "width_mm": 120.0,
+      "height_mm": 80.0,
+      "dpi": 300,
+      "text_pt": 8.0,
+      "small_text_pt": 7.2,
+      "curve_pt": 1.2,
+      "axis_pt": 0.8,
+      "grid_pt": 0.4,
+      "tick_pt": 0.0,
+      "ink": "#000000",
+      "axis": "#c7c7cc",
+      "grid": "#c7c7cc",
+      "fonts": [
+        "IBM Plex Sans"
+      ],
+      "palette": [
+        "#000000",
+        "#007aff",
+        "#ae5fd4",
+        "#04769b",
+        "#ff2d55",
+        "#59a362",
+        "#b38f0a",
+        "#4c4dcc",
+        "#8e8e93"
+      ]
+    }
+  ]
+}

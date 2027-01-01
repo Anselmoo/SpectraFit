@@ -1,0 +1,1 @@
+{"format":1,"kind":"smooth","parameters":{"mask_policy":"raise","method":{"method":"moving_average","window":5},"short_run":"copy_unsmoothed","source":"sha256:cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd","step":"smooth"}}

@@ -1,0 +1,113 @@
+{
+  "format_version": 7,
+  "title": "Pinned <fit> | _report_",
+  "parameters": [
+    {
+      "name": "g.amplitude",
+      "value": 50.0,
+      "sigma": 0.125,
+      "sigma_method": "engine_covariance",
+      "vary": true,
+      "unit": "counts",
+      "at_bound": null,
+      "text": "50.00 ± 0.12 counts"
+    },
+    {
+      "name": "g.center",
+      "value": 710.5,
+      "sigma": null,
+      "sigma_method": null,
+      "vary": false,
+      "unit": "eV",
+      "at_bound": "lower",
+      "text": "710.5 (σ not available: fixed) eV"
+    }
+  ],
+  "conditions": [],
+  "statistics": {
+    "n_points": 81,
+    "n_varied": 1,
+    "dof": 5,
+    "rss": 2.5,
+    "chi2": 2.5,
+    "reduced_chi2": 0.5,
+    "success": true,
+    "message": "converged: <tol> & done",
+    "n_iterations": 7,
+    "n_evaluations": null,
+    "engine_name": "stub",
+    "engine_version": "0.1",
+    "stationarity_passed": true,
+    "predicted_decrease": 0.0,
+    "tau": 1e-6
+  },
+  "warnings": [],
+  "residual_diagnostics": {
+    "status": "computed",
+    "reason": null,
+    "normalised": "sigma",
+    "n_points": 81,
+    "qq": [
+      {
+        "theoretical": -1.5,
+        "sample": -1.25
+      },
+      {
+        "theoretical": 0.0,
+        "sample": 0.125
+      },
+      {
+        "theoretical": 1.5,
+        "sample": 2.5
+      }
+    ],
+    "qq_max_deviation": 1.0,
+    "normality": {
+      "statistic": 2.0,
+      "skewness": 0.5,
+      "excess_kurtosis": 0.25,
+      "p_value": 0.36787944117144233
+    },
+    "autocorrelation": {
+      "lags": 10,
+      "lag1": 0.5,
+      "statistic": 40.0,
+      "p_value": 0.001
+    },
+    "thresholds": {
+      "version": "residual-diagnostics-1",
+      "normality_alpha": 0.005,
+      "autocorrelation_alpha": 0.005,
+      "max_lags": 10,
+      "status": "provisional"
+    },
+    "flags": [
+      "AUTOCORRELATED"
+    ]
+  },
+  "audit": {
+    "version": "consistency-audit-1",
+    "scope": "single_request",
+    "runs": [],
+    "state_digest": "bb238b5daa1c0536ee8b41eafc0e8f644325c38c37b6a22bf296afc556ee660a",
+    "kinds": [
+      "calibration",
+      "normalisation",
+      "recipe",
+      "solver"
+    ],
+    "breaks": [],
+    "groups": [],
+    "notes": []
+  },
+  "provenance": {
+    "request_digest": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+    "engine_name": "stub",
+    "engine_version": "0.1",
+    "spectrafit_version": "2.0.0a1",
+    "epoch": 1
+  },
+  "door": {
+    "door": "cli"
+  }
+}

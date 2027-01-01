@@ -1,0 +1,17 @@
+{
+  "source": "inspect.signature(lmfit.minimize).parameters without **fit_kws, lmfit 1.3.4 from PyPI, 2026-12-19",
+  "command": "uv run --no-project --with lmfit==1.3.4 python -c 'import inspect, lmfit; print([n for n, p in inspect.signature(lmfit.minimize).parameters.items() if p.kind is not p.VAR_KEYWORD])'",
+  "names": [
+    "fcn",
+    "params",
+    "method",
+    "args",
+    "kws",
+    "iter_cb",
+    "scale_covar",
+    "nan_policy",
+    "reduce_fcn",
+    "calc_covar",
+    "max_nfev"
+  ]
+}

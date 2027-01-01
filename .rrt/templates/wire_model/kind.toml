@@ -1,0 +1,8 @@
+description = "A wire model of one unit: frozen, extra=\"forbid\", not strict."
+requires_unit = true
+next_steps = [
+    "Add the fields with an Attributes section that names each field and its type (tools/check_docstrings.py, SFD007).",
+    "tests/test_model_config.py covers the new model on its own; add an exception there only with a reason (the table only shrinks).",
+]
+
+[variables]

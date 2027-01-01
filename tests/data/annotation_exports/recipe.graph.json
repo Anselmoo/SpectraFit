@@ -1,0 +1,22 @@
+{
+  "roots": [
+    {
+      "id": "raw:0",
+      "content_id": "sha256:e9e0d1fd094518dd5a407ad01826607dd4fd8b9146aee08d746a8667bd96eba4"
+    }
+  ],
+  "steps": [
+    {
+      "id": "smooth",
+      "kind": "smooth"
+    }
+  ],
+  "edges": [
+    {
+      "producer": "raw:0",
+      "consumer": "smooth",
+      "field": "source",
+      "slot": 0
+    }
+  ]
+}

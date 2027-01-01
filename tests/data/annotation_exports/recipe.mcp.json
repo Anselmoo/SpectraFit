@@ -1,0 +1,17 @@
+[
+  {
+    "tool": "prep_smooth_commit",
+    "arguments": {
+      "step": {
+        "step": "smooth",
+        "source": "sha256:e9e0d1fd094518dd5a407ad01826607dd4fd8b9146aee08d746a8667bd96eba4",
+        "method": {
+          "method": "moving_average",
+          "window": 3
+        },
+        "mask_policy": "raise",
+        "short_run": "copy_unsmoothed"
+      }
+    }
+  }
+]

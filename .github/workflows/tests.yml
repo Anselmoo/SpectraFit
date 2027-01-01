@@ -1,0 +1,265 @@
+name: Tests
+
+# Checks every pull request and every push to main. "All checks" at the end needs every job that
+# may block a merge, so it is the only one a branch rule has to name.
+# No secret is used, so a pull request from a fork is checked in the same way.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+# A newer push to a pull request stops the older run. A run on main has a group of its own.
+concurrency:
+  group: tests-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  UV_VERSION: "0.14.0"
+  NODE_VERSION: "26.14.0"
+
+jobs:
+  lint:
+    name: Lint
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      UV_NO_SYNC: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
+        with:
+          version: ${{ env.UV_VERSION }}
+      - name: Install the tools
+        run: uv sync --frozen --no-install-project --no-install-package spectrafit-core
+      - name: Ruff
+        run: uv run ruff check
+      - name: Format
+        run: uv run ruff format --check
+      - name: Import contracts
+        env:
+          PYTHONPATH: src
+        run: uv run lint-imports --no-cache
+      - name: Docstrings
+        run: uv run python -m tools.check_docstrings src tools
+      - name: No dataclass
+        run: uv run python -m tools.check_no_dataclass src tools tests
+      - name: No Any
+        run: uv run python -m tools.check_no_any src tools tests
+      - name: Workflows
+        run: uv run python -m tools.check_workflows
+      - name: Version name
+        run: uv run python -m tools.release_names
+
+  types:
+    name: Types and generated files
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      UV_NO_SYNC: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
+        with:
+          version: ${{ env.UV_VERSION }}
+      - name: Install the locked environment
+        run: uv sync --locked
+      - name: Types
+        run: uv run ty check
+      - name: Command line and notebook functions
+        run: uv run python -m tools.gen_doors --check
+      - name: Schemas
+        run: uv run python -m tools.check_schemas
+      - name: Types of the public names
+        run: uv run python -m tools.check_public_types
+
+  typescript:
+    name: TypeScript
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce  # v7.2.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - name: Install the locked packages
+        run: npm ci --ignore-scripts
+      - name: Types
+        run: npm run typecheck
+
+  test:
+    name: Tests on Linux (part ${{ matrix.part }} of 8)
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2, 3, 4, 5, 6, 7, 8]
+    env:
+      PART: ${{ matrix.part }}
+      UV_NO_SYNC: "1"
+      # With these two a test that lacks its program fails instead of being skipped.
+      SF_REQUIRE_KATEX: "1"
+      SF_REQUIRE_OCR: "1"
+    steps: &test-steps
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
+        with:
+          version: ${{ env.UV_VERSION }}
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce  # v7.2.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - name: Install the text recognition program
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends tesseract-ocr tesseract-ocr-eng
+      - name: Install the locked environments
+        run: |
+          npm ci --ignore-scripts
+          uv sync --locked
+      - name: Tests in parallel
+        run: |
+          set -euo pipefail
+          files=$(uv run python -m tools.suite_parts 8 "$PART" | tr -d '\r')
+          # shellcheck disable=SC2086  # one argument per file; no name holds a space
+          uv run pytest -n auto --dist loadgroup -m 'not fuzz and not replay and not serial and not nightly' $files
+      - name: Tests one after the other
+        if: ${{ !cancelled() }}
+        run: |
+          set -euo pipefail
+          files=$(uv run python -m tools.suite_parts 8 "$PART" | tr -d '\r')
+          code=0
+          # shellcheck disable=SC2086  # one argument per file; no name holds a space
+          uv run pytest -m 'serial and not fuzz and not replay and not nightly' $files || code=$?
+          if [ "$code" -eq 5 ]; then
+            echo "This part has no test that must run alone."
+            code=0
+          fi
+          exit "$code"
+
+  wheel:
+    name: Wheel on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-latest, bin: bin }
+          - { os: macos-latest, bin: bin }
+          - { os: windows-latest, bin: Scripts }
+    env:
+      BIN: check-env/${{ matrix.bin }}
+      NEWER_PYTHONS: "3.14 3.15"
+      UV_NO_SYNC: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
+        with:
+          version: ${{ env.UV_VERSION }}
+      - name: Install the tools
+        run: uv sync --frozen --no-install-project --no-install-package spectrafit-core
+      - name: Build
+        run: uv build --no-create-gitignore
+      # One system does the comparison.
+      - name: The files must hold what this commit holds
+        if: runner.os == 'Linux'
+        run: uv run python -m tools.compare_package --commit "$GITHUB_SHA" dist
+      - name: The program that uploads must accept the metadata
+        if: runner.os == 'Linux'
+        run: uv run poe check-metadata
+      - name: Find the core package
+        run: |
+          set -euo pipefail
+          uv run python -m tools.index_state core | tr -d '\r' | sed -n 's/^core-index=/CORE_INDEX=/p' >> "$GITHUB_ENV"
+      - name: Install the wheel into an empty environment for each Python
+        run: |
+          set -euo pipefail
+          case "$CORE_INDEX" in
+            pypi) core_url=https://pypi.org/simple/ ;;
+            testpypi) core_url=https://test.pypi.org/simple/ ;;
+            *) echo "::error::the index of the core package is not known"; exit 1 ;;
+          esac
+          uv export --frozen --no-dev --no-emit-project --no-header --no-annotate \
+            | tr -d '\r' | sed -n '/^spectrafit-core==/,/[^\\]$/p' > core.txt
+          for python in 3.13 $NEWER_PYTHONS; do
+            folder="check-env-$python"
+            [ "$python" != 3.13 ] || folder=check-env
+            uv venv --seed --python "$python" "$folder"
+            bin="$folder/${BIN#check-env/}"
+            "$bin/python" -m pip install --no-deps --require-hashes --only-binary ":all:" --index-url "$core_url" -r core.txt
+            "$bin/python" -m pip install --only-binary ":all:" --index-url https://pypi.org/simple/ dist/*.whl
+            "$bin/python" -m pip check
+          done
+      - name: Fit a small spectrum and start the MCP server
+        run: |
+          set -euo pipefail
+          root="$PWD"
+          for python in 3.13 $NEWER_PYTHONS; do
+            folder="check-env-$python"
+            [ "$python" != 3.13 ] || folder=check-env
+            bin="$root/$folder/${BIN#check-env/}"
+            mkdir "check-run-$python"
+            cp examples/minimal_fit/minimal_fit.py examples/minimal_fit/spectrum.csv "check-run-$python/"
+            cd "check-run-$python"
+            "$bin/sf" --version
+            "$bin/sf" project init .
+            "$bin/python" -I minimal_fit.py
+            "$bin/sf" verify --project .
+            "$bin/python" -I "$root/tools/check_mcp_start.py"
+            cd "$root"
+          done
+
+  # Tests on macOS and Windows only report: a failure is shown, but blocks nothing.
+  test-report:
+    name: Tests on ${{ matrix.os }} (part ${{ matrix.part }} of 8, report only)
+    needs: wheel
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 90
+    continue-on-error: true
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, windows-latest]
+        part: [1, 2, 3, 4, 5, 6, 7, 8]
+    env:
+      PART: ${{ matrix.part }}
+      UV_NO_SYNC: "1"
+    steps: *test-steps
+
+  all-checks:
+    name: All checks
+    if: always()
+    needs: [lint, types, typescript, test, wheel]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Every blocking job must have passed
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          set -euo pipefail
+          echo "Results of lint, types, typescript, test and wheel: $RESULTS"
+          for result in $RESULTS; do
+            [ "$result" = success ] || { echo "::error::a blocking job ended with '$result'"; exit 1; }
+          done

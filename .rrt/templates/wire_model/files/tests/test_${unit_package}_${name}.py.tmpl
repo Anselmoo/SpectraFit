@@ -1,0 +1,17 @@
+"""Wire model `${Name}`: frozen, no unknown fields, not strict."""
+
+import pytest
+from pydantic import ValidationError
+
+from spectrafit.${unit_package}.${name} import ${Name}
+
+
+def test_the_model_is_frozen_and_not_strict() -> None:
+    assert ${Name}.model_config.get("frozen") is True
+    assert ${Name}.model_config.get("extra") == "forbid"
+    assert ${Name}.model_config.get("strict") is not True
+
+
+def test_the_model_rejects_an_unknown_field() -> None:
+    with pytest.raises(ValidationError, match="unknown_field"):
+        ${Name}.model_validate({"unknown_field": 1})

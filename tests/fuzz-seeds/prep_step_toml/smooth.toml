@@ -1,0 +1,6 @@
+step = "smooth"
+source = "sha256:abababababababababababababababababababababababababababababababab"
+
+[method]
+method = "moving_average"
+window = 3

@@ -1,0 +1,1 @@
+{"body":{"axis":[7000,7001,7002.5],"axis_unit":"eV","operation":{"digest":"sha256:2222222222222222222222222222222222222222222222222222222222222222","name":"smooth"},"parents":["sha256:d9c956f28990dec9367e91fc79b998a5ceddd2826e7d9694888fb22f78b314ac"],"value_unit":"a.u.","values":[0.05,0.2,0.45]},"doc_type":"prepared_signal","schema_version":"1-0-0"}

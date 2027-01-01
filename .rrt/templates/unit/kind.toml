@@ -1,0 +1,10 @@
+description = "An activity unit package below src/spectrafit, with its unit test."
+requires_unit = false
+next_steps = [
+    "If the package is new to [[tool.rrt.architecture.units]], declare it there (a unit whose package differs from its name sets `package` and `prefix`, as prepare -> prep does).",
+    "Place the unit in `layers` of [tool.rrt.architecture]; `rrt arch check` reports `unplaced` until then.",
+    "Write its purpose under [tool.rrt.docs.map.purpose], then run `uv run poe layout`; that writes the README the unit role requires.",
+    "Run `uv run rrt arch baseline` so the resolved missing-unit entry leaves the baseline.",
+]
+
+[variables]

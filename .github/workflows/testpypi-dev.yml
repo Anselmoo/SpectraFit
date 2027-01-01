@@ -1,0 +1,220 @@
+name: TestPyPI development version
+
+# A state of main whose commit carries a source mark goes to TestPyPI as
+# <next version>.dev<time of the commit in UTC>. The mark is described in tools/dev_version.py.
+# Any other commit ends green after the first job, and nothing is uploaded.
+# A second run for the same commit builds the same files, so it finds its own upload and passes.
+# Once the alpha itself is released, a development version of it would sort before the release, so
+# the first job stops until pyproject.toml names the next version.
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: testpypi-dev
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  UV_VERSION: "0.14.0"
+
+jobs:
+  resolve:
+    name: Decide on the upload and the version
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      UV_NO_SYNC: "1"
+    outputs:
+      upload: ${{ steps.version.outputs.upload }}
+      version: ${{ steps.version.outputs.version }}
+      core-index: ${{ steps.core.outputs.core-index }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
+        with:
+          version: ${{ env.UV_VERSION }}
+          enable-cache: false
+      - name: Install the tools
+        run: uv sync --frozen --no-install-project --no-install-package spectrafit-core
+      - name: Read the commit
+        id: version
+        run: uv run python -m tools.dev_version >> "$GITHUB_OUTPUT"
+      - name: Say that nothing is uploaded
+        if: steps.version.outputs.upload != 'true'
+        run: echo "::notice::This commit carries no source mark, so nothing is uploaded."
+      - name: The needed core package must be public
+        id: core
+        if: steps.version.outputs.upload == 'true'
+        run: uv run python -m tools.index_state core >> "$GITHUB_OUTPUT"
+
+  build:
+    name: Build
+    needs: resolve
+    if: needs.resolve.outputs.upload == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      UV_NO_SYNC: "1"
+      VERSION: ${{ needs.resolve.outputs.version }}
+    outputs:
+      artifact-id: ${{ steps.artifact.outputs.artifact-id }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
+        with:
+          version: ${{ env.UV_VERSION }}
+          enable-cache: false
+      - name: Install the tools
+        run: uv sync --frozen --no-install-project --no-install-package spectrafit-core
+      - name: Write the version
+        run: env -u UV_NO_SYNC uv version --frozen "$VERSION"
+      - name: Build
+        run: uv build --no-create-gitignore
+      - name: The program that uploads must accept the metadata
+        run: uv run poe check-metadata
+      - name: Check the names of the files
+        run: uv run python -m tools.release_names --target testpypi dist/*
+      - name: The files must hold what this commit holds
+        run: uv run python -m tools.compare_package --development --commit "$GITHUB_SHA" dist
+      - name: TestPyPI must not hold other files of this version
+        run: |
+          set -euo pipefail
+          state=0
+          uv run python -m tools.index_state compare --index testpypi dist || state=$?
+          case "$state" in
+            0) echo "TestPyPI holds these files already." ;;
+            3) echo "TestPyPI lacks files of this version, and holds no other ones." ;;
+            *) exit "$state" ;;
+          esac
+      - name: Write the SHA-256 of the files
+        run: sha256sum dist/* | tee SHA256SUMS
+      - id: artifact
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: distributions
+          path: |
+            dist/
+            SHA256SUMS
+          if-no-files-found: error
+
+  publish:
+    name: Upload to TestPyPI
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: testpypi-dev
+      url: https://test.pypi.org/project/SpectraFit/
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333  # v8.0.2
+        with:
+          artifact-ids: ${{ needs.build.outputs.artifact-id }}
+      - name: The files must be the built ones
+        run: sha256sum --check --strict SHA256SUMS
+      - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086  # v1.14.3
+        with:
+          repository-url: https://test.pypi.org/legacy/
+          skip-existing: true
+
+  check:
+    name: Install from TestPyPI on ${{ matrix.os }}
+    needs: [resolve, build, publish]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-latest, bin: bin }
+          - { os: macos-latest, bin: bin }
+          - { os: windows-latest, bin: Scripts }
+    env:
+      BIN: check-env/${{ matrix.bin }}
+      NEWER_PYTHONS: "3.14 3.15"
+      CORE_INDEX: ${{ needs.resolve.outputs.core-index }}
+      UV_NO_SYNC: "1"
+      VERSION: ${{ needs.resolve.outputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
+        with:
+          version: ${{ env.UV_VERSION }}
+          enable-cache: false
+      - name: Install the tools
+        run: uv sync --frozen --no-install-project --no-install-package spectrafit-core
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333  # v8.0.2
+        with:
+          artifact-ids: ${{ needs.build.outputs.artifact-id }}
+      - name: TestPyPI must hold exactly the built files
+        run: |
+          set -euo pipefail
+          for attempt in {1..15}; do
+            state=0
+            uv run python -m tools.index_state compare --index testpypi dist || state=$?
+            [ "$state" -eq 3 ] || break
+            echo "attempt $attempt of 15: not there yet"
+            sleep 20
+          done
+          exit "$state"
+      # Each command asks one index only. Our two packages come by their SHA-256 and without
+      # dependencies; the others come from PyPI, because anybody can take a free name on TestPyPI.
+      - name: Install by version and SHA-256
+        run: |
+          set -euo pipefail
+          case "$CORE_INDEX" in
+            pypi) core_url=https://pypi.org/simple/ ;;
+            testpypi) core_url=https://test.pypi.org/simple/ ;;
+            *) echo "::error::the index of the core package is not known"; exit 1 ;;
+          esac
+          uv export --frozen --no-dev --no-emit-project --no-header --no-annotate \
+            | tr -d '\r' | sed -n '/^spectrafit-core==/,/[^\\]$/p' > core.txt
+          uv run python -m tools.index_state requirements dist > spectrafit.txt
+          for python in 3.13 $NEWER_PYTHONS; do
+            folder="check-env-$python"
+            [ "$python" != 3.13 ] || folder=check-env
+            uv venv --seed --python "$python" "$folder"
+            bin="$folder/${BIN#check-env/}"
+            "$bin/python" -m pip install --no-deps --require-hashes --only-binary ":all:" --index-url "$core_url" -r core.txt
+            for attempt in {1..6}; do
+              if "$bin/python" -m pip install --no-cache-dir --no-deps --require-hashes --only-binary ":all:" \
+                --index-url https://test.pypi.org/simple/ -r spectrafit.txt; then break; fi
+              [ "$attempt" -lt 6 ] || { echo "::error::$VERSION cannot be installed from TestPyPI"; exit 1; }
+              sleep 20
+            done
+            "$bin/python" -m pip install --only-binary ":all:" --index-url https://pypi.org/simple/ "SpectraFit==$VERSION"
+            "$bin/python" -m pip check
+          done
+      - name: Fit a small spectrum and start the MCP server
+        run: |
+          set -euo pipefail
+          root="$PWD"
+          for python in 3.13 $NEWER_PYTHONS; do
+            folder="check-env-$python"
+            [ "$python" != 3.13 ] || folder=check-env
+            bin="$root/$folder/${BIN#check-env/}"
+            mkdir "check-run-$python"
+            cp examples/minimal_fit/minimal_fit.py examples/minimal_fit/spectrum.csv "check-run-$python/"
+            cd "check-run-$python"
+            "$bin/sf" --version
+            "$bin/sf" project init .
+            "$bin/python" -I minimal_fit.py
+            "$bin/sf" verify --project .
+            "$bin/python" -I "$root/tools/check_mcp_start.py"
+            cd "$root"
+          done

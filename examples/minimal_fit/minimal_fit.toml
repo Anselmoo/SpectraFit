@@ -1,0 +1,10 @@
+version = 1
+
+[steps.fit]
+kind = "fit"
+inputs = ["sha256:09c0fd81e2785499a82635ba6cb96a331ababa139f1bee8402cab5fcc7b9648e"]
+
+[steps.fit.model]
+components = [
+  { kind = "gaussian", id = "p1", amplitude = { value = 4.0 }, center = { value = 7110.0 }, sigma = { value = 1.0 } },
+]
