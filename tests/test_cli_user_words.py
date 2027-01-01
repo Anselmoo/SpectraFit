@@ -1,12 +1,16 @@
 """What a user who takes a wrong turn with ``sf`` is told, and where the next line leads."""
 
 import json
+import os
 import shlex
+import sys
 from pathlib import Path
+from types import SimpleNamespace
 from typing import Final
 
 import numpy as np
 import pytest
+import typer
 
 from spectrafit.cli import _exit_codes as codes
 from spectrafit.cli import app, run_cli
@@ -283,3 +287,24 @@ def test_after_the_commit_of_a_prepared_signal_the_next_line_stays(
     code, out, err = _cli(capsys, *args)
     assert code == codes.OK, err
     assert "next: sf fit fit --source scan1 --model" in out
+
+
+def test_an_argument_arrives_as_it_was_typed_on_windows_too(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    """Typer replaces patterns, home folders and variables there, also in quotes."""
+    monkeypatch.setattr("typer.core.os", SimpleNamespace(**{**vars(os), "name": "nt"}))
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setenv("PLANTED", "value of the variable")
+    for name in ("one.csv", "two.csv"):
+        (tmp_path / name).touch()
+    typed = ["*.csv", "[ot]*.csv", "~", "sample $PLANTED"]
+    monkeypatch.setattr(sys, "argv", ["sf", *typed])
+    small, arrived = typer.Typer(), list[str]()
+
+    @small.command()
+    def words(given: list[str]) -> None:
+        arrived.extend(given)
+
+    assert run_cli(small) == codes.OK
+    assert arrived == typed

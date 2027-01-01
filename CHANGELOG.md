@@ -183,6 +183,7 @@ Limits of single functions:
 - `fit_image` mostly does not warn about a peak with a flat top. The height is then wrong by many of its errors, also where the residual image shows nothing; the centre was right in the tests. Do not use the height or the widths of such a peak.
 - With a background from `fit_surface` and a large region left out, the background takes a part of the peak. `model_misfit` often names it, but without it the errors of the widths can be too small too. Leave out about three standard widths to each side of the peak, or give a constant from a measurement of the background alone.
 - At about 10 counts in the top on an empty background the last round of an image fit may not have settled: in 8 of 1000 images one more round moved a value by more than 3 errors. A second fit with `refits=20` shows it.
+- On Windows, a symbolic link in the place of `spectrafit.toml` is followed, and the MCP server follows one that replaces a data file between the check of its path and the reading. On Linux and macOS both are refused.
 
 ### Changed
 
@@ -192,3 +193,4 @@ Limits of single functions:
 
 - On Windows, output of `sf` into a pipe or a file is UTF-8 with unchanged line ends. Development builds wrote it in the encoding of the system: a character such as a Greek mu ended the command without any output, and an accented letter or a plus-minus sign arrived as a byte that is not UTF-8.
 - On Windows, a proposed and a promoted code file keep their exact bytes. Development builds changed each line end when they wrote the file.
+- On Windows, `sf` takes every argument as it was typed. In development builds `*`, `~` and the name of a variable such as `$NAME` were replaced even in quotes, so `sf watch --pattern '*.csv'` could look for one wrong file, store nothing and end without an error.

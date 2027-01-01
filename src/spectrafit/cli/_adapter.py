@@ -2849,13 +2849,13 @@ def run_cli(app: typer.Typer, args: Sequence[str] | None = None) -> int:
             exception that ended the run; its message is one line on standard error.
     """
     command = typer.main.get_command(app)
+    # Typer would read sys.argv itself and on Windows replace *, ~ and $NAME, also in quotes.
+    given = list(sys.argv[1:] if args is None else args)
     debug = _DEBUG.set(False)
     settings_root = SETTINGS_ROOT.set(None)
-    named_root = NAMED_ROOT.set(_named_project(sys.argv[1:] if args is None else args))
+    named_root = NAMED_ROOT.set(_named_project(given))
     try:
-        returned = command.main(
-            args=None if args is None else list(args), prog_name=PROGRAM, standalone_mode=False
-        )
+        returned = command.main(args=given, prog_name=PROGRAM, standalone_mode=False)
     except (Exception, KeyboardInterrupt) as error:  # noqa: BLE001  every exception gets a code
         _report_error(error)
         return exit_code(error)
