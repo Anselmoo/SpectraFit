@@ -34,6 +34,7 @@ import subprocess
 import sys
 from collections.abc import Callable, Iterable, Mapping, Sequence
 from contextvars import ContextVar
+from io import TextIOWrapper
 from pathlib import Path
 from types import MappingProxyType
 from typing import TYPE_CHECKING, Annotated, Final
@@ -174,6 +175,10 @@ _CORE_DISTRIBUTION: Final = "spectrafit-core"
 def _send(text: str) -> None:
     """Send a text to standard output as it is; only text made safe for a terminal goes here.
 
+    A pipe or a file gets UTF-8 with the line ends of the text on every system. Python would use
+    the system's encoding and line ends there, which on Windows cannot hold every character. A
+    terminal keeps its encoding, and a character it does not have is shown as its escape.
+
     Args:
         text (str): The text with its line ends.
 
@@ -181,7 +186,14 @@ def _send(text: str) -> None:
         OutputWriteError: Standard output cannot be written.
     """
     try:
-        sys.stdout.write(text)
+        if not isinstance(sys.stdout, TextIOWrapper):
+            sys.stdout.write(text)
+        elif _shows_on_a_terminal():
+            encoding = sys.stdout.encoding
+            sys.stdout.write(text.encode(encoding, "backslashreplace").decode(encoding))
+        else:
+            sys.stdout.flush()
+            sys.stdout.buffer.write(text.encode("utf-8", sys.stdout.errors or "strict"))
         sys.stdout.flush()
     except OSError as error:
         problem = "the output cannot be written to standard output"

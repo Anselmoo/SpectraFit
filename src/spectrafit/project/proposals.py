@@ -87,6 +87,7 @@ _READ_FLAGS: Final = (
     | getattr(os, "O_NOFOLLOW", 0)
     | getattr(os, "O_NONBLOCK", 0)
     | getattr(os, "O_CLOEXEC", 0)
+    | getattr(os, "O_BINARY", 0)  # Windows would change the line ends
 )
 _CREATE_FLAGS: Final = (
     os.O_WRONLY
@@ -94,6 +95,7 @@ _CREATE_FLAGS: Final = (
     | os.O_EXCL
     | getattr(os, "O_NOFOLLOW", 0)
     | getattr(os, "O_CLOEXEC", 0)
+    | getattr(os, "O_BINARY", 0)  # Windows would change the line ends
 )
 _PROPOSE_LINE: Final = b'"kind":"propose_code"'
 _PARAMETERS: Final = TypeAdapter(dict[str, JsonValue])

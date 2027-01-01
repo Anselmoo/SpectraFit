@@ -9,6 +9,8 @@ import ast
 import io
 import json
 import logging
+import os
+import subprocess
 import sys
 import warnings
 from collections.abc import Callable
@@ -395,6 +397,8 @@ of its parent, and the handler of the notebook shows fixed words and a count."""
 WRITING: Final = (
     "sys.stdout.write",
     "sys.stderr.write",
+    "sys.stdout.buffer.write",
+    "sys.stderr.buffer.write",
     "sys.__std",
     "traceback.print_",
     "logging.StreamHandler",
@@ -417,3 +421,81 @@ def test_no_other_function_writes_to_a_standard_stream() -> None:
                     name = top.name if isinstance(top, ast.FunctionDef) else ""
                     found.setdefault(path.relative_to(root).as_posix(), set()).add(name)
     assert found == WRITERS
+
+
+# What reaches a pipe or a file is the same on every system: UTF-8, line ends unchanged.
+
+_TEXT: Final = "\u03bc = 1 \u00b1 0.1, \u00e9\r\nnext\n"
+"""A Greek mu, which cp1252 does not have, two characters it writes as one byte, both line ends."""
+
+
+class _ByteTerminal(io.BytesIO):
+    """Bytes that say they are a terminal."""
+
+    @override
+    def isatty(self) -> bool:
+        return True
+
+
+def _sent(monkeypatch: pytest.MonkeyPatch, raw: io.BytesIO, encoding: str) -> bytes:
+    """Send `_TEXT` through a standard output as Windows has it.
+
+    Returns:
+        bytes: What arrived.
+    """
+    stream = io.TextIOWrapper(raw, encoding=encoding, newline="\r\n")
+    with monkeypatch.context() as patched:
+        patched.setattr(sys, "stdout", stream)
+        stream.write("before ")
+        _adapter._send(_TEXT)  # noqa: SLF001  the one place that writes to standard output
+    return raw.getvalue()
+
+
+@pytest.mark.parametrize("encoding", ["cp1252", "ascii", "utf-8"])
+def test_a_pipe_gets_utf8_and_unchanged_line_ends(
+    monkeypatch: pytest.MonkeyPatch, encoding: str
+) -> None:
+    assert _sent(monkeypatch, io.BytesIO(), encoding) == b"before " + _TEXT.encode()
+
+
+def test_a_terminal_without_a_character_shows_its_escape(monkeypatch: pytest.MonkeyPatch) -> None:
+    shown = _sent(monkeypatch, _ByteTerminal(), "cp1252").decode("cp1252")
+    assert shown.startswith("before \\u03bc = 1 \u00b1 0.1, \u00e9")
+
+
+def test_the_command_line_writes_utf8_where_the_system_has_cp1252(tmp_path: Path) -> None:
+    label = "\u03bc \u00e9 \u00b1"
+    target = tmp_path / "out.json"
+    run = [sys.executable, "-c", _ECHO, label]
+    with target.open("wb") as out:
+        subprocess.run(  # noqa: S603  this interpreter, fixed arguments
+            run, stdout=out, check=True, env={**os.environ, "PYTHONIOENCODING": "cp1252"}
+        )
+    assert json.loads(target.read_bytes()) == {"label": label}
+
+
+def test_the_replay_process_writes_its_error_as_utf8() -> None:
+    problem = "the unit \u00e9"
+    script = (
+        "import runpy, sys, spectrafit.project.replay as replay\n"
+        "replay.main = lambda _request: (65, '', sys.argv[1])\n"
+        "runpy.run_module('spectrafit.project._replay', run_name='__main__')\n"
+    )
+    run = subprocess.run(  # noqa: S603  this interpreter, fixed arguments
+        [sys.executable, "-c", script, problem],
+        input=b"",
+        capture_output=True,
+        check=False,
+        env={**os.environ, "PYTHONIOENCODING": "cp1252"},
+    )
+    assert (run.returncode, run.stderr) == (65, problem.encode())
+
+
+_ECHO: Final = """\
+import json
+import sys
+
+from spectrafit.cli import _adapter
+
+_adapter._write_json(json.dumps({"label": sys.argv[1]}, ensure_ascii=False))
+"""

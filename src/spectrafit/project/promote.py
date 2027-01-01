@@ -55,6 +55,7 @@ _CREATE_FLAGS: Final = (
     | os.O_EXCL
     | getattr(os, "O_NOFOLLOW", 0)
     | getattr(os, "O_CLOEXEC", 0)
+    | getattr(os, "O_BINARY", 0)  # Windows would change the line ends
 )
 
 

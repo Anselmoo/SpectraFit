@@ -8,6 +8,7 @@ bytes.
 import hashlib
 import json
 import os
+import subprocess
 import sys
 import time
 import unicodedata
@@ -427,3 +428,82 @@ def test_a_malformed_promote_line_is_a_typed_refusal_that_echoes_nothing(
         _propose(mcp_project, "x = 1\n")
     assert "IGNORE" not in str(refused.value)
     assert "Next step" in str(refused.value)
+
+
+_LIKE_WINDOWS: Final = """\
+import os
+import sys
+
+os.O_BINARY = 1 << 30
+text_mode = set()
+real_open, real_write, real_read, real_close = os.open, os.write, os.read, os.close
+
+
+def open_(path, flags, mode=0o777, *, dir_fd=None):
+    descriptor = real_open(path, flags & ~os.O_BINARY, mode, dir_fd=dir_fd)
+    text_mode.discard(descriptor)  # the number of a file that Python itself has closed
+    if not flags & os.O_BINARY:
+        text_mode.add(descriptor)
+    return descriptor
+
+
+def write(descriptor, data):
+    if descriptor not in text_mode:
+        return real_write(descriptor, data)
+    real_write(descriptor, bytes(data).replace(b"\\n", b"\\r\\n"))
+    return len(data)
+
+
+def read(descriptor, size):
+    data = real_read(descriptor, size)
+    return data.replace(b"\\r\\n", b"\\n") if descriptor in text_mode else data
+
+
+def close(descriptor):
+    text_mode.discard(descriptor)
+    real_close(descriptor)
+
+
+os.open, os.write, os.read, os.close = open_, write, read, close
+"""
+"""`os` as on Windows, for the other systems: without O_BINARY the line ends of a file change."""
+
+_STORE_AND_PROMOTE: Final = """
+import hashlib
+import sys
+from pathlib import Path
+
+from spectrafit.project.approval import HumanApproval
+from spectrafit.project.operations import commit_step
+from spectrafit.project.promote import _write_promoted, promote_preview
+from spectrafit.project.proposals import ProposeCode, blob_path, read_proposal
+from spectrafit.project.session import init_project, open_project
+from spectrafit.steps.paths import PathPolicy
+
+root = Path(sys.argv[1])
+code = "x = 1\\r\\n\\ty = 2\\n"
+root.mkdir()
+init_project(root)
+project = open_project(root, policy=PathPolicy.STRICT)
+step = ProposeCode(code=code, missing_kind="probe_reader")
+approval = HumanApproval(preview_digest=None)
+commit_step(step, approval=approval, project=project, gate=None, door="library")
+name = hashlib.sha256(code.encode()).hexdigest()
+stored = blob_path(project, name).read_bytes() == code.encode()
+read_proposal(project, name)
+preview = promote_preview(project, name, "probe")
+_write_promoted(project, preview, door="cli")
+promoted = (root / preview.target).read_bytes() == code.encode()
+print("stored", stored, "promoted", promoted)
+"""
+
+
+def test_a_proposal_and_its_promoted_file_keep_their_bytes_on_windows_too(tmp_path: Path) -> None:
+    system = "" if sys.platform == "win32" else _LIKE_WINDOWS
+    run = subprocess.run(  # noqa: S603  this interpreter, fixed arguments
+        [sys.executable, "-c", system + _STORE_AND_PROMOTE, str(tmp_path / "project")],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert (run.returncode, run.stdout) == (0, "stored True promoted True\n"), run.stderr

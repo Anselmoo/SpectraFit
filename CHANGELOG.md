@@ -187,3 +187,8 @@ Limits of single functions:
 ### Changed
 
 - Breaking change from SpectraFit v1: no v1 configuration, option name, output file or Python call works in 2.0, and whoever needs v1 pins `SpectraFit<2`.
+
+### Fixed
+
+- On Windows, output of `sf` into a pipe or a file is UTF-8 with unchanged line ends. Development builds wrote it in the encoding of the system: a character such as a Greek mu ended the command without any output, and an accented letter or a plus-minus sign arrived as a byte that is not UTF-8.
+- On Windows, a proposed and a promoted code file keep their exact bytes. Development builds changed each line end when they wrote the file.
