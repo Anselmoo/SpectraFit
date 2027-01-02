@@ -1,10 +1,11 @@
 """The ``"auto"`` delimiter: commas for a ``.csv`` file, white space otherwise.
 
-``"auto"`` is the default of `TableFormat.delimiter`. On a ``.csv`` path it reads commas, and
-at ``header_rows=0`` a first line that the parse would refuse is one header row; the test is the
-parse itself, with its own blank and comment rules. An explicit ``"whitespace"`` (which every step
-stored before ``"auto"`` carries) is honoured, so old projects replay unchanged. The standalone
-Longhand file reads with the table the read actually used.
+``"auto"`` is the default of `TableFormat.delimiter`. On a ``.csv`` path it reads commas, and at
+``header_rows=0`` a first line with a cell of text is one header row; an empty cell, ``nan`` and
+``inf`` are missing values and no text, so a first row with them is refused like any other row. An
+explicit ``"whitespace"`` (which every step stored before ``"auto"`` carries) is honoured, so old
+projects replay unchanged. The standalone Longhand file reads with the table the read actually
+used.
 """
 
 import math
@@ -76,27 +77,25 @@ def test_a_line_the_parse_skips_as_blank_does_not_eat_the_first_row(first: bytes
     assert tuple(signal.axis) == (1.0, 3.0, 5.0)
 
 
-_LINE = st.text(alphabet="0123456789.,+-eE \t\x1cx", max_size=12)
+_LINE = st.text(alphabet="0123456789.,+-eE \t\x1cxnaif", max_size=12)
 
 
-def _refused(line: str, orientation: Orientation | None) -> bool:
+def _is_text(cell: str) -> bool:
+    if not cell.strip():
+        return False
     try:
-        parse_table(line.encode(), TableFormat(delimiter=","), orientation=orientation)
-    except ReadError:
+        float(cell.strip())
+    except ValueError:
         return True
     return False
 
 
-@pytest.mark.parametrize("orientation", [None, "columns", "rows"])
 @given(line=_LINE)
-def test_the_header_test_is_the_parse_of_the_first_line(
-    *, line: str, orientation: Orientation | None
-) -> None:
-    """A first line is a header exactly when the comma parse refuses it, in every orientation.
+def test_a_first_line_is_a_header_exactly_when_a_cell_is_text(line: str) -> None:
+    """The oracle is Python's `float` on each cell: a blank cell, ``nan`` and ``inf`` are no text.
 
-    The oracle is `parse_table` on that line alone with ``delimiter=","``, the parser the read
-    itself runs, with each orientation `read_columns` passes. A blank line is skipped by the
-    parse and is no header; a line without a comma makes the ``.csv`` a white-space table.
+    A blank line is skipped by the parse and is no header; a line without a comma makes the
+    ``.csv`` a white-space table.
     """
     raw = line.encode() + b"\n1.0,2.0\n3.0,4.0\n"
     resolved = resolve_table(raw, "a.csv", TableFormat())
@@ -106,7 +105,73 @@ def test_the_header_test_is_the_parse_of_the_first_line(
         assert (resolved.delimiter, resolved.header_rows) == ("whitespace", 0)
     else:
         assert resolved.delimiter == ","
-        assert resolved.header_rows == int(_refused(line, orientation))
+        assert resolved.header_rows == int(any(_is_text(cell) for cell in line.split(",")))
+
+
+_MISSING_CELLS = ("", " ", "nan", "NaN", "-nan", "inf", "-Inf", "+infinity")
+_LONG = LongOptions(
+    x_index=0,
+    y_index=1,
+    z_index=2,
+    x_name="incident",
+    y_name="emitted",
+    x_unit="eV",
+    y_unit="eV",
+    z_unit="1",
+)
+
+
+@pytest.mark.parametrize("cell", _MISSING_CELLS)
+@pytest.mark.parametrize("orientation", ["columns", "rows"])
+def test_a_missing_value_in_the_first_row_is_refused_as_in_any_other_row(
+    cell: str, orientation: Orientation
+) -> None:
+    options = _UNITS.model_copy(update={"orientation": orientation})
+    gap, good = f"400.0,{cell},7", ["401.0,5,8", "402.0,6,9", "403.0,7,10"]
+    for line in (1, 3):
+        rows = [*good[: line - 1], gap, *good[line - 1 :]]
+        with pytest.raises(ReadError) as refused:
+            read_columns("\n".join(rows).encode(), path="a.csv", options=options)
+        assert refused.value.problem == f"line {line}: cell {cell.strip()!r} is not a number"
+        assert refused.value.next_step == (
+            "non-finite and empty cells are not read; remove or repair the row"
+        )
+
+
+@pytest.mark.parametrize("cell", _MISSING_CELLS)
+def test_the_long_reader_refuses_a_missing_value_in_the_first_row(cell: str) -> None:
+    raw = f"1.0,10.0,{cell}\n1.0,20.0,0.6\n2.0,10.0,0.7\n2.0,20.0,0.8\n".encode()
+    with pytest.raises(ReadError, match=r"line 1: cell .* is not a number"):
+        read_long(raw, path="map.csv", options=_LONG)
+
+
+def test_a_number_beyond_float64_in_the_first_row_is_refused() -> None:
+    with pytest.raises(ReadError, match="line 1: cell '1e999' is too large for float64"):
+        read_columns(b"1e999,2\n3,4\n5,6\n", path="a.csv", options=_UNITS)
+
+
+def test_a_comment_above_does_not_make_the_first_row_a_header() -> None:
+    raw = b"# energy,counts\n\n400.0,nan\n401.0,5\n402.0,6\n"
+    with pytest.raises(ReadError, match="line 3: cell 'nan' is not a number"):
+        read_columns(raw, path="a.csv", options=_UNITS)
+
+
+@pytest.mark.parametrize("head", [",cold,warm", "energy,,", "energy,nan,300", " ,10 K,300 K"])
+def test_a_header_with_an_empty_cell_or_a_number_stays_a_header(head: str) -> None:
+    raw = f"{head}\n700,10,11\n701,14,13\n".encode()
+    signals = read_columns(raw, path="a.csv", options=_UNITS).signals
+    assert [tuple(signal.axis) for signal in signals] == [(700.0, 701.0)] * 2
+    assert [tuple(signal.values) for signal in signals] == [(10.0, 14.0), (11.0, 13.0)]
+
+
+def test_a_header_of_numbers_over_an_unnamed_axis_needs_header_rows() -> None:
+    raw = b",10,300\n700,10,11\n701,14,13\n"
+    with pytest.raises(ReadError, match="line 1: cell '' is not a number"):
+        read_columns(raw, path="a.csv", options=_UNITS)
+    options = _UNITS.model_copy(update={"table": TableFormat(header_rows=1)})
+    read = read_columns(raw, path="a.csv", options=options)
+    assert read.labels == ("10", "300")
+    assert tuple(read.signals[0].axis) == (700.0, 701.0)
 
 
 @pytest.mark.parametrize(
@@ -120,6 +185,8 @@ def test_the_header_test_is_the_parse_of_the_first_line(
         (TableFormat(), "a.csv", b"1 2\n", ("whitespace", 0)),
         (TableFormat(), "a.csv", b"x,y\n", (",", 1)),
         (TableFormat(), "a.csv", b"1,2\n", (",", 0)),
+        (TableFormat(), "a.csv", b"1,,nan\n", (",", 0)),
+        (TableFormat(), "a.csv", b"x,,nan\n", (",", 1)),
         (TableFormat(header_rows=2), "a.csv", b"x,y\n", (",", 2)),
         (TableFormat(), "A.CSV", b"# only a comment\n\n", (",", 0)),
         (TableFormat(), "a.csv", b"\xff,y\n", (",", 0)),
@@ -133,15 +200,17 @@ def test_resolve_table_decision_table(
     ========== ===== ======= ===================== =========== ==================
     delimiter  .csv  decimal first content line    header_rows result
     ========== ===== ======= ===================== =========== ==================
-    whitespace yes   .       comma, refused        0           whitespace, 0
-    ,          no    .       comma, refused        0           ``,``, 0
-    auto       no    .       comma, refused        0           whitespace, 0
-    auto       none  .       comma, refused        0           whitespace, 0
-    auto       yes   ,       comma, refused        0           whitespace, 0
+    whitespace yes   .       comma, text           0           whitespace, 0
+    ,          no    .       comma, text           0           ``,``, 0
+    auto       no    .       comma, text           0           whitespace, 0
+    auto       none  .       comma, text           0           whitespace, 0
+    auto       yes   ,       comma, text           0           whitespace, 0
     auto       yes   .       no comma              0           whitespace, 0
-    auto       yes   .       comma, refused        0           ``,``, 1
-    auto       yes   .       comma, parses         0           ``,``, 0
-    auto       yes   .       comma, refused        2           ``,``, 2
+    auto       yes   .       comma, text           0           ``,``, 1
+    auto       yes   .       comma, numbers        0           ``,``, 0
+    auto       yes   .       comma, missing value  0           ``,``, 0
+    auto       yes   .       text, missing value   0           ``,``, 1
+    auto       yes   .       comma, text           2           ``,``, 2
     auto       yes   .       none (comments only)  0           ``,``, 0
     auto       yes   .       not UTF-8             0           ``,``, 0
     ========== ===== ======= ===================== =========== ==================
@@ -159,18 +228,8 @@ def test_a_first_line_that_is_not_utf8_is_left_to_the_parse() -> None:
 
 
 def test_the_long_reader_reads_a_csv_with_a_header_by_itself() -> None:
-    options = LongOptions(
-        x_index=0,
-        y_index=1,
-        z_index=2,
-        x_name="incident",
-        y_name="emitted",
-        x_unit="eV",
-        y_unit="eV",
-        z_unit="1",
-    )
     raw = b"x,y,z\n1.0,10.0,0.5\n1.0,20.0,0.6\n2.0,10.0,0.7\n2.0,20.0,0.8\n"
-    grid = read_long(raw, path="map.csv", options=options)
+    grid = read_long(raw, path="map.csv", options=_LONG)
     assert tuple(grid.x) == (1.0, 2.0)
     assert tuple(grid.y) == (10.0, 20.0)
 

@@ -165,21 +165,30 @@ jobs:
           exit "$state"
       # Each command asks one index only. The wheel comes by its SHA-256 and without dependencies;
       # these come from PyPI, because anybody can take a free name on TestPyPI.
+      # pip comes in version 26.2.2, by its SHA-256. On Windows with Python 3.14.11 or newer, pip 26.3
+      # and 26.3.1 stop in the middle of a package that brings a program ("Blocked import of
+      # 'encodings.cp437'"). Once a newer pip is right there, pip.txt and its line can go.
+      # Only the download is tried again: the index may need a moment. An installation that stops
+      # halfway ends the job, because pip would take the rest of it for installed.
       - name: Install by version and SHA-256
         run: |
           set -euo pipefail
           uv run python -m tools.index_state requirements dist > spectrafit.txt
+          echo "pip==26.2.2 --hash=sha256:fd7f4dfa8190e014013b9f08f3e973f4e4c26ffd179a204895533a7254813a70" > pip.txt
           for python in 3.13 $NEWER_PYTHONS; do
             folder="check-env-$python"
             [ "$python" != 3.13 ] || folder=check-env
             uv venv --seed --python "$python" "$folder"
             bin="$folder/${BIN#check-env/}"
+            uv --no-config pip install --python "./$folder" --no-deps --require-hashes --only-binary ":all:" \
+              --default-index https://pypi.org/simple/ -r pip.txt
             for attempt in {1..6}; do
-              if "$bin/python" -m pip install --no-cache-dir --no-deps --require-hashes --only-binary ":all:" \
-                --index-url "$INDEX_URL" -r spectrafit.txt; then break; fi
-              [ "$attempt" -lt 6 ] || { echo "::error::$VERSION cannot be installed from $INDEX"; exit 1; }
+              if "$bin/python" -m pip download --no-cache-dir --no-deps --require-hashes --only-binary ":all:" \
+                --index-url "$INDEX_URL" --dest "$folder-wheel" -r spectrafit.txt; then break; fi
+              [ "$attempt" -lt 6 ] || { echo "::error::$VERSION cannot be downloaded from $INDEX"; exit 1; }
               sleep 20
             done
+            "$bin/python" -m pip install --no-deps --require-hashes --no-index --find-links "$folder-wheel" -r spectrafit.txt
             "$bin/python" -m pip install --only-binary ":all:" --index-url https://pypi.org/simple/ "SpectraFit==$VERSION"
             "$bin/python" -m pip check
           done

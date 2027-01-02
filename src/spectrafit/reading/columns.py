@@ -6,8 +6,9 @@ matrix: a row of wavelengths, then one row per delay). The reader takes the byte
 which delimiter, decimal mark, header lines and indices to use is the caller's `ColumnsOptions`,
 which a door fills from a TOML table. The one choice it derives is the default delimiter
 ``"auto"`` (`resolve_table`): a ``.csv`` file whose first line holds a comma reads with
-commas, and that line is one header row when the parse refuses it; anything else reads as white
-space. An explicit delimiter is always honoured.
+commas, and that line is one header row when a cell of it is text; anything else reads as white
+space. An empty cell, ``nan`` and ``inf`` are missing values and no text, so a first row with one
+is refused like any other row. An explicit delimiter is always honoured.
 
 Beyond that the reader never guesses: a cell that is not a plain ASCII decimal number, a ragged
 row, a non-finite value and a file that is not UTF-8 are a `ReadError` that names the 1-based
@@ -1044,25 +1045,22 @@ def _first_content_line(raw: bytes, comment_prefix: str) -> str | None:
         start = match.end()
 
 
-def _is_row(line: str, table: TableFormat) -> bool:
-    """Tell whether `parse_numbers` takes a line as a first row of numbers.
+def _has_text(line: str, table: TableFormat) -> bool:
+    """Tell whether a cell of a line with a decimal point is text, as in a header.
 
-    The line is converted by `_cell_values`, the conversion of the parse; the ``"rows"``
-    orientation's `_row_values` accepts the same lines, falling back to it when its fast pattern
-    does not match.
+    A plain decimal number is no text, whatever its size, and neither is a cell that stands for a
+    missing value (`_MISSING`): a row of data with a gap is left to the parse, which refuses it
+    and names its line.
 
     Args:
         line (str): One line of the table, without its line end.
-        table (TableFormat): The resolved delimiter and decimal mark.
+        table (TableFormat): The resolved delimiter.
 
     Returns:
-        bool: True if every cell is a finite plain decimal number; False otherwise.
+        bool: True if at least one cell is neither a number nor a missing value.
     """
-    try:
-        _cell_values(line, table, 1, None, columns=False)
-    except ReadError:
-        return False
-    return True
+    cells = (cell.strip() for cell in _iter_cells(line, table))
+    return any(not _NUMBER.fullmatch(cell) and not _MISSING.fullmatch(cell) for cell in cells)
 
 
 def resolve_table(raw: bytes, path: str | None, table: TableFormat) -> TableFormat:
@@ -1070,9 +1068,9 @@ def resolve_table(raw: bytes, path: str | None, table: TableFormat) -> TableForm
 
     A table with any other delimiter is returned as given, so an explicit ``"whitespace"`` keeps
     its meaning. ``"auto"`` is the comma for a path whose suffix is ``.csv`` in any case and a
-    decimal point; there, at ``header_rows=0``, a first line that the parse would refuse is one
-    header row. A ``.csv`` whose first content line holds no comma, everywhere else, and without a
-    path, ``"auto"`` is white space.
+    decimal point; there, at ``header_rows=0``, a first line with a cell of text is one header row
+    (`_has_text`). A ``.csv`` whose first content line holds no comma, everywhere else, and without
+    a path, ``"auto"`` is white space.
 
     Args:
         raw (bytes): The file's bytes.
@@ -1089,7 +1087,7 @@ def resolve_table(raw: bytes, path: str | None, table: TableFormat) -> TableForm
     if not csv or table.decimal != "." or (first is not None and "," not in first):
         return table.model_copy(update={"delimiter": "whitespace"})
     comma = table.model_copy(update={"delimiter": ","})
-    if table.header_rows == 0 and first is not None and not _is_row(first, comma):
+    if table.header_rows == 0 and first is not None and _has_text(first, comma):
         return comma.model_copy(update={"header_rows": 1})
     return comma
 

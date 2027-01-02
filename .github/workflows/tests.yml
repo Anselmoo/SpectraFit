@@ -115,7 +115,7 @@ jobs:
       # With these two a test that lacks its program fails instead of being skipped.
       SF_REQUIRE_KATEX: "1"
       SF_REQUIRE_OCR: "1"
-    steps: &test-steps
+    steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           persist-credentials: false
@@ -192,6 +192,11 @@ jobs:
         run: |
           set -euo pipefail
           uv run python -m tools.index_state core | tr -d '\r' | sed -n 's/^core-index=/CORE_INDEX=/p' >> "$GITHUB_ENV"
+      # The same commands as in testpypi-dev.yml and release.yml, so that what stops an installation
+      # there stops it here, before a merge. Only the wheel comes from dist, by its SHA-256.
+      # pip comes in version 26.2.2, by its SHA-256. On Windows with Python 3.14.11 or newer, pip 26.3
+      # and 26.3.1 stop in the middle of a package that brings a program ("Blocked import of
+      # 'encodings.cp437'"). Once a newer pip is right there, pip.txt and its line can go.
       - name: Install the wheel into an empty environment for each Python
         run: |
           set -euo pipefail
@@ -202,13 +207,19 @@ jobs:
           esac
           uv export --frozen --no-dev --no-emit-project --no-header --no-annotate \
             | tr -d '\r' | sed -n '/^spectrafit-core==/,/[^\\]$/p' > core.txt
+          uv run python -m tools.index_state requirements dist > spectrafit.txt
+          read -r package _ < spectrafit.txt
+          echo "pip==26.2.2 --hash=sha256:fd7f4dfa8190e014013b9f08f3e973f4e4c26ffd179a204895533a7254813a70" > pip.txt
           for python in 3.13 $NEWER_PYTHONS; do
             folder="check-env-$python"
             [ "$python" != 3.13 ] || folder=check-env
             uv venv --seed --python "$python" "$folder"
             bin="$folder/${BIN#check-env/}"
+            uv --no-config pip install --python "./$folder" --no-deps --require-hashes --only-binary ":all:" \
+              --default-index https://pypi.org/simple/ -r pip.txt
             "$bin/python" -m pip install --no-deps --require-hashes --only-binary ":all:" --index-url "$core_url" -r core.txt
-            "$bin/python" -m pip install --only-binary ":all:" --index-url https://pypi.org/simple/ dist/*.whl
+            "$bin/python" -m pip install --no-deps --require-hashes --no-index --find-links dist -r spectrafit.txt
+            "$bin/python" -m pip install --only-binary ":all:" --index-url https://pypi.org/simple/ "$package"
             "$bin/python" -m pip check
           done
       - name: Fit a small spectrum and start the MCP server
@@ -229,23 +240,6 @@ jobs:
             "$bin/python" -I "$root/tools/check_mcp_start.py"
             cd "$root"
           done
-
-  # Tests on macOS and Windows only report: a failure is shown, but blocks nothing.
-  test-report:
-    name: Tests on ${{ matrix.os }} (part ${{ matrix.part }} of 8, report only)
-    needs: wheel
-    runs-on: ${{ matrix.os }}
-    timeout-minutes: 90
-    continue-on-error: true
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [macos-latest, windows-latest]
-        part: [1, 2, 3, 4, 5, 6, 7, 8]
-    env:
-      PART: ${{ matrix.part }}
-      UV_NO_SYNC: "1"
-    steps: *test-steps
 
   all-checks:
     name: All checks

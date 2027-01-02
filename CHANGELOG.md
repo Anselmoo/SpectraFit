@@ -195,6 +195,7 @@ Limits of single functions:
 
 ### Fixed
 
+- A `.csv` file without a header line whose first row has an empty cell, `nan` or `inf` is refused, as with a missing value in any other row. Development builds took such a row for the header and left it out without a word. A header of numbers alone over an unnamed first column, such as `,10,300`, now needs `table.header_rows = 1`.
 - On Windows, standard output of `sf` into a pipe or a file is UTF-8 with unchanged line ends. Development builds wrote it in the encoding of the system: a character such as a Greek mu ended the command without any output, and an accented letter or a plus-minus sign arrived as a byte that is not UTF-8.
 - On Windows, a proposed and a promoted code file keep their exact bytes. Development builds changed each line end when they wrote the file.
 - On Windows, `sf` takes every argument as it was typed. In development builds `*`, `~` and the name of a variable such as `$NAME` were replaced even in quotes, so `sf watch --pattern '*.csv'` could look for one wrong file, store nothing and end without an error.

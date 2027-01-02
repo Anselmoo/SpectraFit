@@ -77,7 +77,7 @@ The warning can also come for a file that is right: the axis is a loop or holds 
 
 ## Header lines
 
-A header line is skipped by itself only in a file whose name ends in `.csv`, when its first line holds a comma and you name no delimiter. Every other file needs `table.header_rows`, the number of header lines. This example reads a file with tabs.
+A header line is skipped by itself only in a file whose name ends in `.csv`, when its first line holds a comma and at least one text, and you name no delimiter. Every other file needs `table.header_rows`, the number of header lines. An empty cell, `nan` and `inf` are no text: a first line of these and numbers is a row with a missing value, and the file is refused. So a header of numbers alone, such as `,10,300`, needs `table.header_rows` too. This example reads a file with tabs.
 
 ```python
 Path("tabs.dat").write_text("energy\tcounts\n700\t10\n701\t14\n702\t11\n", encoding="utf-8")
@@ -95,7 +95,7 @@ A unit or a condition name must not start with `=`, `+`, `-`, `@`, a tab or a re
 
 ## Cells that are not read
 
-`nan`, `inf` and empty cells are not read: the file is refused, and the message names the line. Remove the row, or repair the cell. Some programs write `nan` for a missing point.
+`nan`, `inf` and empty cells are not read: the file is refused, and the message names the line. This holds for the first row too. Remove the row, or repair the cell. Some programs write `nan` for a missing point.
 
 ## A condition for each spectrum
 

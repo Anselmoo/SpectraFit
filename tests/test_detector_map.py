@@ -221,6 +221,13 @@ def test_the_names_are_found_in_either_kind_of_header(
     assert read.map.plane().tolist() == [[3.0, 4.0], [5.0, 6.0]]
 
 
+@pytest.mark.parametrize("cell", ["", "nan", "-inf"])
+def test_a_missing_count_in_the_first_row_of_a_csv_is_refused_with_its_line(cell: str) -> None:
+    raw = f"#Energy,Step,Flux\n10.0,1,1.0,{cell},4\n11.0,2,1.0,5,6\n12.0,3,1.0,7,8\n".encode()
+    with pytest.raises(ReadError, match=f"line 2: cell {cell!r} is not a number"):
+        _read(raw, path="a.csv")
+
+
 @pytest.mark.parametrize(
     ("head", "message"),
     [
